@@ -1,6 +1,6 @@
 // Downloads the 3D model of every ship listed by the site into public/ships/, simplified and packed with Draco, with an
 // index.json that maps lowercase class names to files. Models already there are kept.
-//   VITE_CITADELLE_APP_KEY   signs the request for the ship list
+//   VITE_CITADEL_APP_KEY   signs the request for the ship list
 //   SHIPS_LIST=<file.json>   uses [{ cls, holo }] from a file instead, no key needed
 //   --check                  only checks that the models are there, before an installer is built
 import { createHmac } from 'node:crypto'
@@ -14,9 +14,9 @@ import { MeshoptSimplifier } from 'meshoptimizer'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const OUT = `${root}public/ships/`
-const SITE = process.env.CITADELLE_SITE || 'https://www.citadelsc.com'
+const SITE = process.env.CITADEL_SITE || 'https://www.citadelsc.com'
 const VERSION = JSON.parse(readFileSync(`${root}package.json`, 'utf8')).version
-const KEY = process.env.VITE_CITADELLE_APP_KEY
+const KEY = process.env.VITE_CITADEL_APP_KEY
 const MAX_TRIS = 150_000
 const AT_ONCE = 4
 const FEWEST = 100
@@ -25,14 +25,14 @@ if (process.argv.includes('--check')) {
   const index = `${OUT}index.json`
   const n = existsSync(index) ? Object.keys(JSON.parse(readFileSync(index, 'utf8'))).length : 0
   if (n < FEWEST) {
-    console.error(`public/ships/ holds ${n} ship models. Run npm run ships (with VITE_CITADELLE_APP_KEY) before building the installer.`)
+    console.error(`public/ships/ holds ${n} ship models. Run npm run ships (with VITE_CITADEL_APP_KEY) before building the installer.`)
     process.exit(1)
   }
   console.log(`public/ships/ holds ${n} ship models`)
   process.exit(0)
 }
 
-const HEADERS = { 'x-citadelle-app': VERSION, 'user-agent': `CitadelleApp/${VERSION}` }
+const HEADERS = { 'x-citadelle-app': VERSION, 'user-agent': `CitadelApp/${VERSION}` }
 
 // Must match the app's own signature: an HMAC of the time and the path.
 function signed(path) {
@@ -44,7 +44,7 @@ function signed(path) {
 
 async function shipList() {
   if (process.env.SHIPS_LIST) return JSON.parse(readFileSync(process.env.SHIPS_LIST, 'utf8'))
-  if (!KEY) throw new Error('VITE_CITADELLE_APP_KEY is missing: the site only answers signed requests')
+  if (!KEY) throw new Error('VITE_CITADEL_APP_KEY is missing: the site only answers signed requests')
   const path = '/api/fr/desktop'
   const r = await fetch(`${SITE}${path}`, { headers: signed(path) })
   if (!r.ok) throw new Error(`ship list: HTTP ${r.status}`)

@@ -64,7 +64,7 @@ export const demoParty = (now: number): Party => ({
   wounds: [{ part: 'leftArm', tier: 2, at: now - 5 * 60_000 }],
   gear: DEMO_GEAR,
   helmetWhere: 'on',
-  handle: 'Citadelle_Pilot',
+  handle: 'Citadel_Pilot',
   shard: 'pub_euw1b_90421_140',
   atcAt: now - 6 * 60_000,
   navTarget: 'Stanton2_Orison',

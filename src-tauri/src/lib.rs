@@ -119,7 +119,7 @@ pub fn run() {
             commands::phone_remove,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Citadelle");
+        .expect("error while running Citadel");
 }
 
 fn setup(app: &App) -> tauri::Result<()> {

@@ -15,7 +15,7 @@ export default mergeConfig(
           target: 'https://www.citadelsc.com',
           changeOrigin: true,
           rewrite: (p) => p.replace(/^\/__site/, ''),
-          headers: { 'x-citadelle-app': process.env.npm_package_version ?? '', 'user-agent': 'CitadelleApp' },
+          headers: { 'x-citadelle-app': process.env.npm_package_version ?? '', 'user-agent': 'CitadelApp' },
           // The site refuses images requested from another site's page.
           configure: (proxy) => {
             proxy.on('proxyReq', (req) => {

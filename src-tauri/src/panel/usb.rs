@@ -56,7 +56,7 @@ pub async fn open() -> Result<(Usb, Model), String> {
 }
 
 fn busy(step: &str, e: impl std::fmt::Display) -> String {
-    eprintln!("citadelle: panel {step}: {e}");
+    eprintln!("citadel: panel {step}: {e}");
     "busy".into()
 }
 

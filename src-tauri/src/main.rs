@@ -60,7 +60,7 @@ fn main() {
             eprintln!("{info}");
         }));
     }
-    citadelle_lib::run()
+    citadel_lib::run()
 }
 
 /// Works around WebKitGTK and Wayland problems. Values set by the player win.

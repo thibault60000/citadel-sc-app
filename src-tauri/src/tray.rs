@@ -36,7 +36,7 @@ pub fn create(app: &App) -> tauri::Result<()> {
     let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&open, &overlay, &quit])?;
     let mut icon = TrayIconBuilder::with_id(ID)
-        .tooltip("Citadelle")
+        .tooltip("Citadel")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id().as_ref() {
@@ -62,8 +62,8 @@ pub fn create(app: &App) -> tauri::Result<()> {
     // The app works without it.
     match catch_unwind(AssertUnwindSafe(|| icon.build(app))) {
         Ok(Ok(_)) => {}
-        Ok(Err(e)) => eprintln!("citadelle: no tray icon: {e}"),
-        Err(_) => eprintln!("citadelle: no tray icon (its library panicked)"),
+        Ok(Err(e)) => eprintln!("citadel: no tray icon: {e}"),
+        Err(_) => eprintln!("citadel: no tray icon (its library panicked)"),
     }
     app.manage(Tray {
         open,

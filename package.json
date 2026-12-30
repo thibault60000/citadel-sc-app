@@ -1,5 +1,5 @@
 {
-  "name": "citadelle-app",
+  "name": "citadel-app",
   "private": true,
   "license": "MIT",
   "version": "1.5.3",
@@ -56,7 +56,7 @@
   "description": "Star Citizen cockpit instruments for your screens, phone and tablet",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thibault60000/citadelle-app.git"
+    "url": "git+https://github.com/thibault60000/citadel-app.git"
   },
   "peerDependencies": {
     "react": "^19.1.0",

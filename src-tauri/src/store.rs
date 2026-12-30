@@ -84,7 +84,7 @@ mod tests {
 
     #[test]
     fn a_file_is_replaced_whole() {
-        let dir = std::env::temp_dir().join(format!("citadelle-store-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("citadel-store-{}", std::process::id()));
         let path = dir.join("settings.json");
         write_whole(&path, "{\"lang\":\"fr\"}").unwrap();
         write_whole(&path, "{\"lang\":\"de\"}").unwrap();

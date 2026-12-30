@@ -9,7 +9,7 @@ use crate::gear::{HelmetWhere, Worn};
 use crate::phones::Hub;
 use crate::telemetry::Telemetry;
 use crate::wounds::Wound;
-use citadelle_telemetry::supervisor::{now_ms, Phase};
+use citadel_telemetry::supervisor::{now_ms, Phase};
 use serde::Serialize;
 use std::path::Path;
 use std::sync::atomic::{AtomicU64, Ordering};

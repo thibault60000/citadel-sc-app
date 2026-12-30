@@ -39,7 +39,7 @@ export function Phone() {
       <div className="ph-word">
         <Icon name="i-logo" size={44} className="brand-mark" />
         <strong>{t('Looking for your PC…')}</strong>
-        <p>{t('Start Citadelle on your PC, on the same Wi-Fi as this phone.')}</p>
+        <p>{t('Start Citadel on your PC, on the same Wi-Fi as this phone.')}</p>
       </div>
     )
   return <Pages t={t} phone={phone} hello={phone.hello} />

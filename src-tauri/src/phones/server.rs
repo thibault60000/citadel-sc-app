@@ -12,8 +12,8 @@ use axum::response::sse::{Event, KeepAlive, Sse};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
-use citadelle_telemetry::policy;
-use citadelle_telemetry::supervisor::now_ms;
+use citadel_telemetry::policy;
+use citadel_telemetry::supervisor::now_ms;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::convert::Infallible;
@@ -24,7 +24,7 @@ use tokio::sync::oneshot;
 use tokio_stream::wrappers::BroadcastStream;
 use tokio_stream::StreamExt;
 
-const KEY_HEADER: &str = "x-citadelle-key";
+const KEY_HEADER: &str = "x-citadel-key";
 const MAX_BODY: usize = 256 * 1024;
 /// Screen sizes a device may report, in CSS pixels.
 const ROOM_RANGE: std::ops::RangeInclusive<u32> = 160..=4000;

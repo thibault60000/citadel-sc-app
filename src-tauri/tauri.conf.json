@@ -1,6 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Citadelle",
+  "mainBinaryName": "citadelle",
   "version": "1.5.3",
   "identifier": "com.citadelsc.compagnon",
   "build": {
@@ -14,7 +15,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "Citadelle",
+        "title": "Citadel",
         "width": 1120,
         "height": 760,
         "minWidth": 860,
@@ -25,7 +26,7 @@
       {
         "label": "overlay",
         "create": false,
-        "title": "Citadelle overlay",
+        "title": "Citadel overlay",
         "width": 200,
         "height": 44,
         "decorations": false,
@@ -64,7 +65,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZBQTc2QUY5ODk0RUVFNkEKUldScTdrNkorV3FuYXV0bkxKRWkrWjZ1cmdpL2ZRekd2Smx3MWNLaWpWQko5Z1Ivemt4KzFTaUIK",
       "endpoints": [
-        "https://github.com/thibault60000/citadelle-app/releases/latest/download/latest.json"
+        "https://github.com/thibault60000/citadel-app/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"

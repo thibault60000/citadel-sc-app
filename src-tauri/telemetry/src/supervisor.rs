@@ -185,7 +185,7 @@ impl Handle {
         }
         let file = std::fs::File::create(&path).map_err(|e| e.to_string())?;
         let mut out = std::io::BufWriter::new(file);
-        let head = json!({ "kind": "citadelle-telemetry-capture", "started": now_ms(), "schema": self.schema().info });
+        let head = json!({ "kind": "citadel-telemetry-capture", "started": now_ms(), "schema": self.schema().info });
         writeln!(out, "{head}").map_err(|e| e.to_string())?;
         let shown = path.to_string_lossy().into_owned();
         *self.0.recorder.lock().unwrap() = Some(Recorder { path, out });

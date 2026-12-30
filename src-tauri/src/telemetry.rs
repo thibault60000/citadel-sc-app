@@ -2,11 +2,11 @@
 use crate::game;
 use crate::party::Watch;
 use crate::phones::Hub;
-use citadelle_telemetry::client::grpc_code;
-use citadelle_telemetry::diagnosis::{diagnose, local_address, LogDiagnosis};
-use citadelle_telemetry::policy::{self, Request};
-use citadelle_telemetry::supervisor::{now_ms, start, Config, Handle, Report, Sink};
-use citadelle_telemetry::{normalize_passphrase, GameAction, Schema, SchemaInfo, TriggerOutcome};
+use citadel_telemetry::client::grpc_code;
+use citadel_telemetry::diagnosis::{diagnose, local_address, LogDiagnosis};
+use citadel_telemetry::policy::{self, Request};
+use citadel_telemetry::supervisor::{now_ms, start, Config, Handle, Report, Sink};
+use citadel_telemetry::{normalize_passphrase, GameAction, Schema, SchemaInfo, TriggerOutcome};
 use serde::Serialize;
 use serde_json::Value;
 use std::collections::{HashSet, VecDeque};
@@ -460,7 +460,7 @@ fn addresses(channel: &str, remote: Option<&str>) -> Vec<String> {
             out.push(format!("127.0.0.1:{p}"));
         }
     }
-    out.push(citadelle_telemetry::DEFAULT_ADDR.to_string());
+    out.push(citadel_telemetry::DEFAULT_ADDR.to_string());
     let mut seen = HashSet::new();
     out.retain(|a| seen.insert(a.clone()));
     out

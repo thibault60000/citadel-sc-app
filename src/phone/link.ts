@@ -46,7 +46,7 @@ let stream: EventSource | null = null
 let timer: ReturnType<typeof setTimeout> | undefined
 
 function api(path: string, body?: unknown) {
-  const headers = { 'x-citadelle-key': key }
+  const headers = { 'x-citadel-key': key }
   if (body === undefined) return fetch(`/api/${path}`, { headers })
   return fetch(`/api/${path}`, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify(body) })
 }

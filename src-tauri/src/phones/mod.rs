@@ -8,7 +8,7 @@ mod pairing;
 mod server;
 
 use crate::store;
-use citadelle_telemetry::supervisor::now_ms;
+use citadel_telemetry::supervisor::now_ms;
 use pairing::{same_secret, Pairing, CODE_MS};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -189,7 +189,7 @@ impl Phones {
         let text = serde_json::to_string_pretty(&*self.cfg.lock().unwrap());
         if let (Some(f), Ok(t)) = (&self.file, text) {
             if let Err(e) = store::write_whole(f, &t) {
-                eprintln!("citadelle: phones not saved: {e}");
+                eprintln!("citadel: phones not saved: {e}");
             }
         }
     }

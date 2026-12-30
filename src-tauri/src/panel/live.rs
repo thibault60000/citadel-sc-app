@@ -139,7 +139,7 @@ pub async fn open(app: &AppHandle, id: &str) -> Result<(), String> {
         .map_err(|e| e.to_string())?
         .join("panel");
     let win = WebviewWindowBuilder::new(app, &label, WebviewUrl::App("index.html".into()))
-        .title("Citadelle")
+        .title("Citadel")
         .inner_size(DEFAULT_SIZE.0 as f64, DEFAULT_SIZE.1 as f64)
         .decorations(false)
         .shadow(false)
@@ -167,7 +167,7 @@ pub async fn open(app: &AppHandle, id: &str) -> Result<(), String> {
         // Pictures from the editor's size can still arrive, and the panel only takes its own size.
         let got = wire::jpeg_size(&jpeg).unwrap_or_default();
         if got != panel_size(&owner) {
-            eprintln!("citadelle: panel picture of {got:?} left out");
+            eprintln!("citadel: panel picture of {got:?} left out");
         } else {
             *into.last.lock().unwrap() = Some(Arc::new(jpeg));
             into.fresh.notify_one();

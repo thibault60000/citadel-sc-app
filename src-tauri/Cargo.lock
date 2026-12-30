@@ -569,12 +569,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "citadelle"
+name = "citadel"
 version = "1.5.3"
 dependencies = [
  "axum",
  "base64 0.22.1",
- "citadelle-telemetry",
+ "citadel-telemetry",
  "getrandom 0.3.4",
  "if-addrs",
  "libc",
@@ -601,7 +601,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "citadelle-telemetry"
+name = "citadel-telemetry"
 version = "0.1.0"
 dependencies = [
  "bytes",

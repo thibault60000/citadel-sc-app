@@ -185,7 +185,7 @@ function AddOne({ t, st, onStop }: { t: T; st: Status; onStop: () => void }) {
           <details className="more">
             <summary>{t('Nothing opens?')}</summary>
             <ul>
-              <li>{t('Windows asks once whether to allow Citadelle: accept. Otherwise: Windows Security, Firewall, “Allow an app”, tick Citadelle.')}</li>
+              <li>{t('Windows asks once whether to allow Citadel: accept. Otherwise: Windows Security, Firewall, “Allow an app”, tick Citadel.')}</li>
               <li>{t('A “guest” Wi-Fi keeps devices apart: use the main Wi-Fi, and turn off the phone’s mobile data or VPN.')}</li>
               <li>{t('Public or shared network: avoid it, the connection is not encrypted.')}</li>
             </ul>

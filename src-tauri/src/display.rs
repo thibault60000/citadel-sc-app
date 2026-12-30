@@ -109,7 +109,7 @@ pub async fn open(
     let win = match app.get_webview_window(&label) {
         Some(w) => w,
         None => WebviewWindowBuilder::new(&app, &label, WebviewUrl::App("index.html".into()))
-            .title("Citadelle")
+            .title("Citadel")
             .inner_size(1280.0, 720.0)
             .decorations(false)
             .visible(false)
@@ -207,7 +207,7 @@ pub async fn identify(app: AppHandle) -> Result<(), String> {
         let x = m.position().x + (m.size().width as i32 - px) / 2;
         let y = m.position().y + (m.size().height as i32 - px) / 2;
         let win = WebviewWindowBuilder::new(&app, &label, WebviewUrl::App("index.html".into()))
-            .title("Citadelle")
+            .title("Citadel")
             .inner_size(side, side)
             .decorations(false)
             .transparent(true)

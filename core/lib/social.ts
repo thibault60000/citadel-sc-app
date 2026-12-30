@@ -105,7 +105,7 @@ export function demoSocial(now = Date.now()): SocialSnapshot {
     requests: [{ id: 'demo-fr-1', fromCode: 'CIT-ORIO-5519', fromHandle: 'Orion_K', at: now - 30_000 }],
     invites: [],
     party: [
-      { code: myFriendCode(), handle: 'Citadelle_Pilot', ship: 'Aegis Gladius', location: 'Port Tressler', you: true },
+      { code: myFriendCode(), handle: 'Citadel_Pilot', ship: 'Aegis Gladius', location: 'Port Tressler', you: true },
       { code: 'CIT-NOVA-7742', handle: 'Nova_Reyes', ship: 'RSI Constellation Andromeda', location: 'Orison', you: false },
     ],
     beacons: [

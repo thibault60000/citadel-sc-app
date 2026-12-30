@@ -32,8 +32,8 @@ windows() {
   xwininfo -root -tree 2>/dev/null | grep -i citadel
   # The title follows the language of the session.
   hub=$(window "Citadel MFD")
-  [ -n "$hub" ] || hub=$(window "Citadelle MFD")
-  overlay=$(window "Citadelle overlay")
+  [ -n "$hub" ] || hub=$(window "Citadel MFD")
+  overlay=$(window "Citadel overlay")
   if [ -z "$hub" ]; then
     echo "::error::The main window is not shown"
     return 1

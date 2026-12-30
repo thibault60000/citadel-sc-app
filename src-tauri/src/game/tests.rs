@@ -77,7 +77,7 @@ fn install(dir: &Path, folder: &str, content: &str, meta: Value) -> Result<Value
 }
 
 fn scratch(name: &str) -> PathBuf {
-    let p = std::env::temp_dir().join(format!("citadelle-test-{name}"));
+    let p = std::env::temp_dir().join(format!("citadel-test-{name}"));
     let _ = fs::remove_dir_all(&p);
     fs::create_dir_all(&p).unwrap();
     p

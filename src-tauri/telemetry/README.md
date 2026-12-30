@@ -1,4 +1,4 @@
-# citadelle-telemetry
+# citadel-telemetry
 
 A client for the gRPC service Star Citizen opens on `127.0.0.1:2942`. It knows nothing about Tauri.
 

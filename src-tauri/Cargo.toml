@@ -1,12 +1,12 @@
 [package]
-name = "citadelle"
+name = "citadel"
 version = "1.5.3"
 description = "Citadel MFD: Star Citizen cockpit instruments for your desktop"
 edition = "2021"
 license = "MIT"
 
 [lib]
-name = "citadelle_lib"
+name = "citadel_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -24,7 +24,7 @@ tauri-plugin-process = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tauri-plugin-autostart = "2"
-citadelle-telemetry = { path = "telemetry" }
+citadel-telemetry = { path = "telemetry" }
 tokio = { version = "1", features = ["time", "net", "sync", "macros"] }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query", "json"] }
 tokio-stream = { version = "0.1", features = ["sync"] }

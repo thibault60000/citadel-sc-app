@@ -291,7 +291,7 @@ mod tests {
 
     #[test]
     fn learns_the_words_of_the_translation_installed() {
-        let dir = std::env::temp_dir().join(format!("citadelle-wounds-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("citadel-wounds-{}", std::process::id()));
         let loc = dir.join("Data/Localization/polish");
         std::fs::create_dir_all(&loc).unwrap();
         std::fs::write(

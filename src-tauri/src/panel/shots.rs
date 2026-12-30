@@ -96,7 +96,7 @@ pub fn capture(
             Ok(())
         };
         if let Err(e) = hooked() {
-            eprintln!("citadelle: panel pictures: {e}");
+            eprintln!("citadel: panel pictures: {e}");
         }
     })
     .map_err(|e| e.to_string())

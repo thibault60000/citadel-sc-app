@@ -1,7 +1,7 @@
 //! The client and the supervisor against the simulated game.
-use citadelle_telemetry::mock::{serve, Mock, MockOptions};
-use citadelle_telemetry::supervisor::{start, Config, Phase, Report, Sink};
-use citadelle_telemetry::{Client, Schema};
+use citadel_telemetry::mock::{serve, Mock, MockOptions};
+use citadel_telemetry::supervisor::{start, Config, Phase, Report, Sink};
+use citadel_telemetry::{Client, Schema};
 use serde_json::Value;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -213,7 +213,7 @@ async fn records_frames_to_a_file() {
     let (handle, run) = start(fast(&addr), Schema::bundled(), true, seen.clone());
     tokio::spawn(run);
     until("streaming", || handle.report().phase == Phase::Streaming).await;
-    let path = std::env::temp_dir().join(format!("citadelle-capture-{}.jsonl", std::process::id()));
+    let path = std::env::temp_dir().join(format!("citadel-capture-{}.jsonl", std::process::id()));
     handle.record_start(path.clone()).unwrap();
     let n = seen.frames.lock().unwrap().len();
     until("more frames", || seen.frames.lock().unwrap().len() > n + 5).await;
@@ -221,7 +221,7 @@ async fn records_frames_to_a_file() {
     let text = std::fs::read_to_string(&path).unwrap();
     let mut lines = text.lines();
     let head: Value = serde_json::from_str(lines.next().unwrap()).unwrap();
-    assert_eq!(head["kind"], "citadelle-telemetry-capture");
+    assert_eq!(head["kind"], "citadel-telemetry-capture");
     assert!(lines.count() >= 5);
     let _ = std::fs::remove_file(path);
 }

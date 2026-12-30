@@ -8,7 +8,7 @@ The [MIT license](LICENSE) covers the code of this repository. These files keep 
 | Names of ships, places, items and actions | Star Citizen | © Cloud Imperium, not licensed here |
 | `assets/body.glb` | [3D Male Base (Rigged)](https://github.com/BoQsc/Godot-Male-Base-Mesh) by BoQsc | CC0 1.0 |
 | `assets/fonts/` | Listed in `assets/fonts/licenses.txt` | SIL Open Font License 1.1 |
-| `public/icon.png`, `src-tauri/icons/` and the Citadel name | La Citadelle | Not licensed. Please rename a fork you distribute |
+| `public/icon.png`, `src-tauri/icons/` and the Citadel name | Citadel SC | Not licensed. Please rename a fork you distribute |
 
 The Trofeo Vision panel's USB protocol was worked out from
 [thermalright-trcc-linux](https://github.com/Lexonight1/thermalright-trcc-linux) (GPL-3.0).

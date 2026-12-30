@@ -30,7 +30,7 @@ const BUNDLE: DesktopBundle = {
 export async function fetch(url: string | URL | Request, init?: RequestInit) {
   const r = await window.fetch(String(url).replace(/^https:\/\/www\.citadelsc\.com/, '/__site'), {
     ...init,
-    headers: Object.fromEntries(Object.entries((init?.headers ?? {}) as Record<string, string>).filter(([k]) => k.startsWith('x-citadelle-'))),
+    headers: Object.fromEntries(Object.entries((init?.headers ?? {}) as Record<string, string>).filter(([k]) => k.startsWith('x-citadel'))),
   })
   if (!/\/api\/[a-z]{2}\/desktop$/.test(String(url))) return r
   const b: DesktopBundle = r.ok ? await r.json() : BUNDLE

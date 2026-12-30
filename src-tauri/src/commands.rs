@@ -7,7 +7,7 @@ use crate::{
     display, game, game_text, keys, native_window, overlay, panel, party, phones, show_main, store,
     telemetry,
 };
-use citadelle_telemetry::{Report, SchemaInfo, TriggerOutcome};
+use citadel_telemetry::{Report, SchemaInfo, TriggerOutcome};
 use std::collections::HashMap;
 use std::path::Path;
 use tauri::{AppHandle, Manager, State};

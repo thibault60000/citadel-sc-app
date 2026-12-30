@@ -160,7 +160,7 @@ fn drop_language_lines(cfg: &Path) -> Result<bool, String> {
 pub fn remove_old_help() {
     for c in detect() {
         if let Err(e) = remove_help(Path::new(&c.dir)) {
-            eprintln!("citadelle: contract help left in {}: {e}", c.dir);
+            eprintln!("citadel: contract help left in {}: {e}", c.dir);
         }
     }
 }

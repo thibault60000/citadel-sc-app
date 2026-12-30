@@ -12,9 +12,9 @@ type Entry = [string, string, string, string, string | null, string, number]
 
 declare const __APP_VERSION__: string
 
-const SITE_HEADERS = { [APP_HEADER]: __APP_VERSION__, 'user-agent': `CitadelleApp/${__APP_VERSION__}` }
+const SITE_HEADERS = { [APP_HEADER]: __APP_VERSION__, 'user-agent': `CitadelApp/${__APP_VERSION__}` }
 // Set at build time and never committed. Without it the app serves the sample bundle.
-const APP_KEY: string | undefined = import.meta.env.VITE_CITADELLE_APP_KEY
+const APP_KEY: string | undefined = import.meta.env.VITE_CITADEL_APP_KEY
 // Seconds between this computer's clock and the site's.
 let skew = 0
 
@@ -192,7 +192,7 @@ export const detectGame = () => invoke<Channel[]>('detect_game')
 export const channelsIn = (dir: string) => invoke<Channel[]>('channels_in', { dir })
 export const channelInfo = (dir: string) => invoke<Channel>('channel_info', { dir })
 
-// Puts the game back on its own texts. Each global.ini is moved to <channel>/citadelle-backup, not deleted.
+// Puts the game back on its own texts. Each global.ini is moved to <channel>/citadel-backup, not deleted.
 interface Repaired {
   folders: string[]
   cfg: boolean

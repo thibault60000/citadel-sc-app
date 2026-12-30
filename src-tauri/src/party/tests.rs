@@ -193,7 +193,7 @@ fn a_game_closed_or_gone_silent_leaves_nothing() {
 
 #[test]
 fn follows_the_file_as_it_grows_and_when_a_new_game_starts_it_again() {
-    let dir = std::env::temp_dir().join(format!("citadelle-party-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("citadel-party-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("Game.log");
     let mut t = Tail::default();
