@@ -8,6 +8,9 @@ display, or on the phone lying next to your keyboard.
 The app reads the telemetry service that Star Citizen 5.0 opens on your own PC, plus the game's log file. It does not
 inject anything, read the game's memory or play for you.
 
+The [Citadel website](https://www.citadelsc.com) uses the same instruments. Its code is in
+[citadel-sc](https://github.com/thibault60000/citadel-sc).
+
 There is no public installer yet. For now you build it yourself, which takes two commands once Rust and Node are
 installed.
 
