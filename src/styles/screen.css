@@ -1,0 +1,43 @@
+.scr-window {
+  display: grid;
+  place-items: center;
+}
+
+.scr-thumb {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: #000;
+  pointer-events: none;
+}
+.scr-thumb--overlay {
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(79, 179, 224, 0.12), transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(79, 216, 255, 0.06), transparent 55%), #04070b;
+}
+.scr-thumb > .scr {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+body.is-identify {
+  background: transparent;
+  overflow: hidden;
+}
+.scr-identify {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+}
+.scr-identify span {
+  display: grid;
+  place-items: center;
+  width: 78vmin;
+  height: 78vmin;
+  border: 4px solid var(--cyan);
+  background: rgba(6, 12, 18, 0.88);
+  color: var(--cyan);
+  font: 800 52vmin/1 var(--font-display);
+}

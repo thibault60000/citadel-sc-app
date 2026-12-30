@@ -1,0 +1,67 @@
+.scn-saves {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.scn-saves p {
+  margin: 0;
+}
+.scn-save-new {
+  display: flex;
+  gap: 6px;
+}
+.scn-save-new input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  color: var(--ink);
+}
+.scn-save-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scn-save-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.scn-save-list li.is-done {
+  border-color: var(--cyan);
+}
+.scn-save-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.scn-save-name strong,
+.scn-save-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scn-save-name span {
+  font-size: 11px;
+}
+.scn-save-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+}

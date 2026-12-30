@@ -1,0 +1,391 @@
+.bd-when--ground {
+  color: var(--amber);
+}
+.gv-spd {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 0;
+}
+.gv-spd.is-wide {
+  flex-direction: row;
+  align-items: stretch;
+}
+.gv-spd-dial {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.gv-spd-meta {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+}
+.gv-name {
+  font: 700 calc(11.5px * var(--ts, 1)) / 1.15 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gv-spd-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.gv-spd-sub span {
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-2) 60%, transparent);
+  font: 700 calc(9.5px * var(--ts, 1)) / 1.1 var(--font-mono);
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+}
+.gv-spd-sub span.is-on {
+  border-color: color-mix(in srgb, var(--amber) 65%, transparent);
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+  color: var(--amber);
+}
+
+.gv-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 4px;
+  height: 100%;
+  align-items: stretch;
+}
+.gv-strip-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 5px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-2) 55%, transparent);
+  min-width: 0;
+}
+.gv-strip-cell small {
+  font: 700 calc(9px * var(--ts, 1)) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.gv-strip-cell b {
+  font: 800 calc(13px * var(--ns, 1)) / 1.15 var(--font-display);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.gv-strip-cell.is-ok {
+  border-color: color-mix(in srgb, var(--green) 50%, transparent);
+}
+.gv-strip-cell.is-ok b {
+  color: var(--green);
+}
+.gv-strip-cell.is-warn {
+  border-color: color-mix(in srgb, var(--amber) 65%, transparent);
+}
+.gv-strip-cell.is-warn b {
+  color: var(--amber);
+}
+.gv-strip-cell.is-bad {
+  border-color: color-mix(in srgb, var(--red) 75%, transparent);
+  background: color-mix(in srgb, var(--red) 14%, transparent);
+}
+.gv-strip-cell.is-bad b {
+  color: var(--red);
+}
+
+.gv-arm {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+.gv-arm.is-hit {
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--red) 35%, transparent);
+}
+.gv-arm-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gv-arm-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gv-arm-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.gv-arm-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 700 calc(10.5px * var(--ts, 1)) / 1.1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+.gv-arm-row b {
+  font: 800 calc(15px * var(--ns, 1)) / 1 var(--font-display);
+  color: var(--ink);
+}
+.gv-arm-track {
+  height: 7px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.gv-arm-track i {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+  transition: width 0.25s ease;
+}
+.gv-arm-meter.is-warn .gv-arm-track i,
+.gv-arm-meter.is-warn .gv-arm-row b {
+  color: var(--amber);
+  background: var(--amber);
+}
+.gv-arm-meter.is-warn .gv-arm-row b {
+  background: transparent;
+}
+.gv-arm-meter.is-alert .gv-arm-track i {
+  background: var(--red);
+}
+.gv-arm-meter.is-alert .gv-arm-row b {
+  color: var(--red);
+}
+.gv-arm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.gv-arm-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-2) 60%, transparent);
+  font: 700 calc(9.5px * var(--ts, 1)) / 1.15 var(--font-mono);
+  color: var(--ink-2);
+}
+.gv-arm-chips span.is-on {
+  border-color: color-mix(in srgb, var(--amber) 58%, transparent);
+  background: color-mix(in srgb, var(--amber) 14%, transparent);
+  color: var(--amber);
+}
+.gv-arm-chips span.is-off {
+  opacity: 0.5;
+}
+
+.gv-ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 0;
+}
+.gv-ctrl-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.gv-ctrl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--bg-2) 68%, transparent);
+  color: var(--ink-2);
+  font: 700 calc(10px * var(--ts, 1)) / 1.1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  min-width: 0;
+  transition:
+    border-color 0.14s ease,
+    background-color 0.14s ease,
+    color 0.14s ease,
+    transform 0.08s ease;
+}
+.gv-ctrl-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.gv-ctrl-btn:hover {
+  border-color: var(--amber);
+  color: var(--ink);
+}
+.gv-ctrl-btn.is-on {
+  border-color: color-mix(in srgb, var(--amber) 75%, transparent);
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+  color: var(--amber);
+}
+.gv-ctrl-msg {
+  margin: 0;
+  font: 600 calc(10px * var(--ts, 1)) / 1.2 var(--font-mono);
+  color: var(--amber);
+  text-align: center;
+}
+
+.gv-mine {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.gv-mine-env {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.gv-mine-env span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 5px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-2) 60%, transparent);
+  font: 700 calc(10.5px * var(--ts, 1)) / 1.1 var(--font-mono);
+  color: var(--ink);
+}
+.gv-mine-env span.is-ok {
+  border-color: color-mix(in srgb, var(--green) 55%, transparent);
+  color: var(--green);
+}
+.gv-mine-env span.is-warn {
+  border-color: color-mix(in srgb, var(--amber) 65%, transparent);
+  color: var(--amber);
+}
+.gv-mine-env span.is-bad {
+  border-color: color-mix(in srgb, var(--red) 70%, transparent);
+  color: var(--red);
+}
+.gv-mine-acts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.gv-mine-acts button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 4px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--bg-2) 72%, transparent);
+  color: var(--ink);
+  font: 700 calc(9.5px * var(--ts, 1)) / 1.1 var(--font-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gv-mine-acts button:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.gv-mine-rs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gv-mine-rs label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 0 0 92px;
+}
+.gv-mine-rs label span {
+  font: 700 calc(9px * var(--ts, 1)) / 1 var(--font-mono);
+  color: var(--ink-3);
+}
+.gv-mine-rs input {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--bg-2) 85%, transparent);
+  color: var(--amber);
+  font: 700 calc(12px * var(--ts, 1)) / 1.1 var(--font-mono);
+}
+.gv-mine-res {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.gv-mine-res b {
+  font: 800 calc(12px * var(--ts, 1)) / 1.15 var(--font-display);
+  color: var(--amber);
+}
+.gv-mine-res small {
+  font: 600 calc(10px * var(--ts, 1)) / 1.15 var(--font-mono);
+  color: var(--ink-3);
+}
+.gv-mine-gems {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  overflow-y: auto;
+}
+.gv-gem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-2) 48%, transparent);
+  font: 600 calc(10px * var(--ts, 1)) / 1.2 var(--font-mono);
+}
+.gv-gem b {
+  color: var(--ink);
+}
+.gv-gem small {
+  color: var(--ink-3);
+  font-size: 0.88em;
+}
+.gv-gem em {
+  font-style: normal;
+  color: var(--amber);
+  white-space: nowrap;
+}
+.scr--nobtns .gv-ctrl-grid,
+.scr--nobtns .gv-mine-acts,
+.bd-item.is-nobtns .gv-ctrl-grid,
+.bd-item.is-nobtns .gv-mine-acts {
+  display: none !important;
+}

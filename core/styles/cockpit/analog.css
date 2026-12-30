@@ -1,0 +1,397 @@
+.an,
+.sm,
+.rg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.an-face {
+  fill: var(--dial-flat, color-mix(in srgb, var(--bg-2) 60%, transparent));
+  stroke: var(--line-2);
+  stroke-width: 1.5;
+}
+.an-ticks {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 5;
+}
+.an-ticks.is-big {
+  stroke: var(--ink);
+  stroke-width: 8;
+}
+.an-turn,
+.an-hand,
+.dk-dial-needle {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  transition: transform 0.3s linear;
+}
+.an-num {
+  fill: var(--ink-2);
+  font: 700 8px var(--font-display);
+  text-anchor: middle;
+}
+.an-num.is-big {
+  fill: var(--ink);
+  font-size: 12px;
+}
+.an-num.is-north {
+  fill: var(--needle, var(--red));
+}
+.an-plane {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.5;
+  opacity: 0.8;
+}
+.an-index {
+  fill: var(--needle, var(--mark));
+}
+.an-slot {
+  fill: var(--slot, var(--bg-2));
+  stroke: var(--line-2);
+}
+.an-read {
+  fill: var(--slot-ink, var(--ink));
+  font: 700 calc(11.5px / var(--fw, 1)) var(--font-display);
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
+.an-hand path {
+  fill: var(--needle, var(--mark));
+}
+.an-hand.is-short path {
+  fill: var(--ink);
+}
+.an-hub {
+  fill: var(--hub, var(--ink-2));
+}
+.an-lamp {
+  animation: blink 1s steps(2) infinite;
+}
+
+.an-drum {
+  container-type: size;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 2.6em;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.an-drum .dk-ico {
+  width: clamp(10px, 40cqh, 24px);
+  height: clamp(10px, 40cqh, 24px);
+  color: var(--ink-2);
+}
+.an-drum small {
+  font: 600 11px var(--font-mono);
+  color: var(--ink-3);
+}
+.an-reel {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  overflow: hidden;
+  font: 800 min(62cqh, calc(92cqw / (var(--n) + 2.4)), 64px) / 1.25 var(--font-display);
+  color: var(--slot-ink, var(--ink));
+}
+.an-reel-slot {
+  width: 0.72em;
+  height: 1.25em;
+  overflow: hidden;
+  background: linear-gradient(rgb(0 0 0 / 0.55), transparent 30%, transparent 70%, rgb(0 0 0 / 0.55)), var(--slot, var(--bg-2));
+  text-align: center;
+}
+.an-reel-slot > span {
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+.an-reel-slot i {
+  display: block;
+  height: 1.25em;
+  font-style: normal;
+}
+
+.an-rec {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+}
+.an-rec.has-legend {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.an-rec svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--paper, transparent);
+}
+.an-paper {
+  fill: none;
+  stroke: var(--line);
+  vector-effect: non-scaling-stroke;
+}
+.an-pen {
+  fill: none;
+  stroke: var(--pen-a, var(--mark));
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.an-pen.is-b {
+  stroke: var(--pen-b, var(--amber));
+}
+.an-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 700 calc(16px / var(--fw, 1)) / 1.25 var(--font-display);
+}
+.an-legend .is-a {
+  color: var(--pen-a, var(--mark));
+}
+.an-legend .is-b {
+  color: var(--pen-b, var(--amber));
+}
+.an-legend small {
+  font: 500 10px var(--font-mono);
+}
+
+.sm path {
+  fill: none;
+}
+.sm-track {
+  stroke: var(--line);
+  stroke-width: 8;
+}
+.sm-face {
+  stroke: var(--lv);
+  stroke-width: 8;
+  transition: stroke-dasharray 0.4s;
+}
+.sm.is-hit .sm-track {
+  stroke: var(--red);
+  animation: blink 0.5s steps(2) infinite;
+}
+.sm-fig {
+  fill: var(--ink-2);
+  font: 700 calc(8.5px / var(--fw, 1)) var(--font-display);
+  text-anchor: middle;
+}
+.sm-side {
+  stroke: var(--line-2);
+  stroke-width: 5;
+}
+.sm-side.is-on {
+  stroke: var(--lv);
+}
+.sm .sm-ship {
+  fill: color-mix(in srgb, var(--lv) 22%, transparent);
+  stroke: var(--lv);
+  stroke-width: 1.5;
+}
+
+.al {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+}
+.al--more {
+  grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+.al-top {
+  container-type: size;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  border: 2px solid var(--lv);
+  color: var(--lv);
+}
+.al-top.is-alert {
+  background: var(--lv);
+  color: var(--on-alarm, #14080a);
+  animation: al-flash 0.9s steps(2) infinite;
+}
+.al-top.is-calm {
+  border-color: var(--line-2);
+  color: var(--ink-3);
+}
+.al-top .dk-ico {
+  width: min(48cqh, 14cqw);
+  height: min(48cqh, 14cqw);
+}
+.al-top strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 800 clamp(9px, min(58cqh, calc(140cqw / var(--len) / var(--fw, 1))), 64px) / 1.25 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.al-count {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font: 700 10px/1.3 var(--font-mono);
+}
+@keyframes al-flash {
+  to {
+    background: color-mix(in srgb, var(--lv) 55%, transparent);
+  }
+}
+
+.rg circle {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 9;
+}
+.rg-track {
+  opacity: 0.18;
+}
+.rg-fill {
+  stroke-linecap: var(--cap, butt);
+  transition: stroke-dasharray 0.4s;
+}
+.rg-key {
+  height: 100%;
+}
+.rg-key .dk-ico {
+  color: currentcolor;
+}
+.rg-key .dk-stat {
+  justify-content: flex-start;
+  color: inherit;
+}
+.bd-grid {
+  --ring-1: var(--green);
+  --ring-2: var(--blue);
+  --ring-3: var(--violet);
+  --ring-4: var(--ink-2);
+}
+
+.cd {
+  display: grid;
+  grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+}
+.cd-screen {
+  min-height: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 14px 14px,
+    var(--paper, transparent);
+}
+.cd-screen .dk-pulse path {
+  stroke: var(--trace);
+}
+
+.ct,
+.pl {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2px, 4cqh, 10px);
+  height: 100%;
+  overflow: hidden;
+}
+.ct strong,
+.ct p {
+  display: -webkit-box;
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ct strong {
+  font: 700 clamp(12px, 15cqh, 24px) / 1.2 var(--font-body);
+  color: var(--ink);
+}
+.ct p {
+  font: 500 clamp(11px, 11cqh, 17px) / 1.3 var(--font-body);
+  color: var(--ink-2);
+}
+.ct-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: clamp(16px, 15cqh, 28px);
+}
+.ct-foot .dk-bar,
+.ct-steps {
+  flex: 1;
+  min-width: 0;
+}
+.ct-steps {
+  display: flex;
+  gap: 4px;
+  height: 8px;
+}
+.ct-steps i {
+  flex: 1;
+  background: var(--line-2);
+}
+.ct-steps i.is-on {
+  background: var(--mark);
+}
+.ct-time {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  font: 600 13px var(--font-mono);
+  color: var(--ink-2);
+}
+.ct-time.is-short {
+  color: var(--amber);
+}
+.ct-time .dk-ico,
+.pl-law .dk-ico {
+  width: 14px;
+  height: 14px;
+}
+.pl > * {
+  flex: none;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pl strong {
+  font: 800 clamp(14px, min(38cqh, calc(170cqw / var(--len) / var(--fw, 1))), 60px) / 1.15 var(--font-display);
+  color: var(--ink);
+}
+.pl p {
+  font: 500 clamp(10px, 13cqh, 16px) / 1.3 var(--font-mono);
+  color: var(--ink-2);
+}
+.pl-law {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pl .pl-law {
+  color: var(--ink-3);
+}
+.pl-law span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

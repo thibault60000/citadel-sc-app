@@ -1,0 +1,290 @@
+.bd-grid--neon {
+  --fw: 1.7;
+  --font-display: 'Orbitron', 'Barlow', sans-serif;
+  --face: #14062e;
+  --hot: #ff3dc8;
+  --ink: #fbeaff;
+  --ink-2: #cfa8f2;
+  --ink-3: #9474c4;
+  --line: rgba(190, 110, 255, 0.2);
+  --line-2: rgba(190, 110, 255, 0.42);
+  --bg-2: #0a0220;
+  --panel-hi: #251050;
+  --blue: #25e6ff;
+  --green: #3dffb0;
+  --amber: #ffc53d;
+  --red: #ff3b5c;
+  --violet: #a45bff;
+  --cyan: #ff3dc8;
+  --needle: #ff3dc8;
+  --cap: round;
+  --ring-1: #ff3dc8;
+  --ring-2: #25e6ff;
+  --ring-3: #a45bff;
+  --ring-4: #ffc53d;
+  --pen-a: #25e6ff;
+  --pen-b: #ff3dc8;
+}
+.bd-grid--neon .bd-item {
+  border: 1px solid rgb(255 61 200 / 0.6);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 1px rgb(37 230 255 / 0.18),
+    inset 0 0 24px rgb(164 91 255 / 0.32);
+}
+.bd-grid--neon .bd-item::before {
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgb(255 61 200 / 0.28), transparent 55%), radial-gradient(120% 90% at 100% 100%, rgb(37 230 255 / 0.22), transparent 55%);
+}
+.bd-grid--neon .bd-item-head {
+  padding: 0 12px;
+  color: var(--hot);
+}
+.bd-grid--neon .bd-item-head h3 {
+  font: 700 9.5px/1.2 var(--font-display);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 8px var(--hot);
+}
+.bd-grid--neon .dk-num strong {
+  text-shadow: 0 0 12px color-mix(in srgb, var(--hot) 70%, transparent);
+}
+.bd-grid--neon .dk-dial circle {
+  stroke-linecap: round;
+}
+.bd-grid--neon .dk-dial-fill {
+  filter: drop-shadow(0 0 4px var(--lv));
+}
+.bd-grid--neon .dk-dial[style*='--ink)'] {
+  --lv: var(--hot) !important;
+}
+.bd-grid--neon .dk-dial[style*='--hot)'] .dk-num strong {
+  color: var(--ink);
+}
+.bd-grid--neon .dk-bar-track,
+.bd-grid--neon .dk-col-track,
+.bd-grid--neon .dk-bar-track i,
+.bd-grid--neon .dk-col-track i {
+  border-radius: 99px;
+}
+.bd-grid--neon .dk-bar-track i {
+  box-shadow: 0 0 8px var(--lv);
+}
+.bd-grid--neon .dk-bar[style*='--ink)'] .dk-bar-track i {
+  background: linear-gradient(90deg, #a45bff, #ff3dc8);
+  box-shadow: 0 0 8px #ff3dc8;
+}
+.bd-grid--neon .dk-col[style*='--blue)'] .dk-col-track i {
+  background: linear-gradient(0deg, #a45bff, #25e6ff);
+}
+.bd-grid--neon .dk-tile {
+  border-color: rgb(190 110 255 / 0.4);
+  border-radius: 10px;
+}
+.bd-grid--neon .dk-tile:is(.dk-tile--on, .dk-tile--warn, .dk-tile--alert, .dk-tile--info) {
+  border-color: var(--lv);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--lv) 45%, transparent);
+}
+.bd-grid--neon .dk-led {
+  border-radius: 50%;
+}
+.bd-grid--neon .an-hand path,
+.bd-grid--neon .sm-face,
+.bd-grid--neon .rg-fill {
+  filter: drop-shadow(0 0 3px currentcolor);
+}
+
+.bd-grid--arcade {
+  --fw: 1;
+  --font-display: 'Jersey 10', 'Barlow', sans-serif;
+  --font-mono: 'Jersey 10', monospace;
+  --face: #1a1f55;
+  --ink: #fffbe8;
+  --ink-2: #c9d0ff;
+  --ink-3: #8f98de;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-2: rgba(255, 255, 255, 0.34);
+  --bg-2: #0e1138;
+  --panel-hi: #2b3280;
+  --blue: #35c9ff;
+  --green: #4be36a;
+  --amber: #ffb51f;
+  --red: #ff4f5e;
+  --violet: #c07bff;
+  --cyan: #ffe14a;
+  --ring-1: #ff4f9a;
+  --ring-2: #35c9ff;
+  --ring-3: #ffe14a;
+  --ring-4: #4be36a;
+  --needle: #ff4f5e;
+}
+.bd-grid--arcade .bd-item {
+  --tint: #35c9ff;
+  border: 3px solid var(--tint);
+  box-shadow: inset 0 0 0 2px #0a0c2b;
+}
+.bd-grid--arcade .bd-item.tint-1 {
+  --tint: #ffe14a;
+}
+.bd-grid--arcade .bd-item.tint-2 {
+  --tint: #ff5f9e;
+}
+.bd-grid--arcade .bd-item.tint-3 {
+  --tint: #4be36a;
+}
+.bd-grid--arcade .bd-item.tint-4 {
+  --tint: #ff8a3c;
+}
+.bd-grid--arcade .bd-item.is-accent {
+  --tint: var(--acc);
+}
+.bd-grid--arcade .bd-item::before {
+  background:
+    repeating-conic-gradient(rgb(255 255 255 / 0.045) 0 25%, transparent 0 50%) 0 0 / 16px 16px,
+    linear-gradient(color-mix(in srgb, var(--tint) 22%, transparent), transparent 70%);
+}
+.bd-grid--arcade .bd-item-head {
+  background: var(--tint);
+  color: #0a0c2b;
+}
+.bd-grid--arcade .bd-item-head h3 {
+  color: #0a0c2b;
+  font: 400 17px/0.9 var(--font-display);
+  letter-spacing: 0.06em;
+}
+.bd-grid--arcade .dk-dial circle {
+  stroke-width: 13;
+}
+.bd-grid--arcade .dk-dial-ticks:not(.is-big) {
+  display: block;
+  fill: none;
+  stroke: #0e1138;
+  stroke-width: 15;
+  stroke-dasharray: 3 24;
+}
+.bd-grid--arcade .dk-dial[style*='--ink)'] .dk-dial-fill,
+.bd-grid--arcade .dk-bar[style*='--ink)'] .dk-bar-track i {
+  --lv: var(--tint);
+}
+.bd-grid--arcade .dk-bar-track {
+  height: clamp(6px, 56cqh, 22px);
+  border: 2px solid #0a0c2b;
+  background: #0a0c2b;
+}
+.bd-grid--arcade .dk-bar-track i,
+.bd-grid--arcade .dk-col-track i {
+  background: linear-gradient(rgb(255 255 255 / 0.5) 0 25%, transparent 25% 75%, rgb(0 0 0 / 0.25) 75%), var(--lv);
+}
+.bd-grid--arcade .dk-col-track i {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.5) 0 25%, transparent 25% 75%, rgb(0 0 0 / 0.25) 75%), var(--lv);
+}
+.bd-grid--arcade .dk-tile {
+  border: 2px solid #0a0c2b;
+  background: #3a43a3;
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.22),
+    inset 0 -4px 0 rgb(0 0 0 / 0.3);
+}
+.bd-grid--arcade .dk-tile:is(.dk-tile--on, .dk-tile--warn, .dk-tile--alert, .dk-tile--info) {
+  background: var(--lv);
+  color: #0a0c2b;
+}
+.bd-grid--arcade .dk-tile:is(.dk-tile--on, .dk-tile--warn, .dk-tile--alert, .dk-tile--info) .dk-code {
+  color: #0a0c2b;
+}
+.bd-grid--arcade .dk-led {
+  display: none;
+}
+
+.bd-grid--blueprint {
+  --font-display: 'Barlow', sans-serif;
+  --fw: 1.36;
+  --face: #11459a;
+  --ink: #ffffff;
+  --ink-2: #cfe0ff;
+  --ink-3: #9dbcf2;
+  --line: rgba(255, 255, 255, 0.24);
+  --line-2: rgba(255, 255, 255, 0.55);
+  --bg-2: #0c3478;
+  --panel-hi: #1a55b5;
+  --blue: #d4e6ff;
+  --green: #a8ffd0;
+  --amber: #ffd34d;
+  --red: #ff9c8f;
+  --violet: #e0ccff;
+  --cyan: #ffd34d;
+  --needle: #ffd34d;
+  --dial: none;
+  --ring-1: #fff;
+  --ring-2: #ffd34d;
+  --ring-3: #a8ffd0;
+  --ring-4: #9dbcf2;
+}
+.bd-grid--blueprint .bd-item {
+  border: 1px solid rgb(255 255 255 / 0.75);
+}
+.bd-grid--blueprint .bd-item::before {
+  inset: 3px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  background:
+    linear-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.13) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px) 0 0 / 8px 8px;
+}
+.bd-grid--blueprint .bd-item-head {
+  margin: 3px 3px 0;
+  height: 19px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.5);
+  color: #fff;
+}
+.bd-grid--blueprint .bd-item-head h3 {
+  font: 600 10px/1.2 var(--font-mono);
+  letter-spacing: 0.18em;
+}
+.bd-grid--blueprint .dk-num strong {
+  font-weight: 600;
+}
+.bd-grid--blueprint .dk-dial circle {
+  stroke-width: 3;
+}
+.bd-grid--blueprint .dk-dial-track {
+  stroke-width: 1;
+  stroke: rgb(255 255 255 / 0.6);
+}
+.bd-grid--blueprint .dk-dial-fill {
+  stroke-width: 6;
+}
+.bd-grid--blueprint .dk-dial-ticks {
+  display: block;
+  fill: none;
+  stroke: rgb(255 255 255 / 0.7);
+  stroke-width: 9;
+  stroke-dasharray: 0.5 8.5;
+}
+.bd-grid--blueprint .dk-dial-ticks.is-big {
+  stroke-width: 16;
+  stroke-dasharray: 0.9 26.1;
+}
+.bd-grid--blueprint .dk-bar-track,
+.bd-grid--blueprint .dk-col-track {
+  border: 1px solid rgb(255 255 255 / 0.75);
+  background: none;
+}
+.bd-grid--blueprint .dk-bar-track {
+  height: clamp(5px, 44cqh, 16px);
+}
+.bd-grid--blueprint .dk-bar-track i,
+.bd-grid--blueprint .dk-col-track i {
+  background: repeating-linear-gradient(-45deg, var(--lv) 0 1.5px, transparent 1.5px 4px);
+}
+.bd-grid--blueprint .dk-tile {
+  border: 1px dashed rgb(255 255 255 / 0.5);
+  background: none;
+}
+.bd-grid--blueprint .dk-tile:is(.dk-tile--on, .dk-tile--warn, .dk-tile--alert, .dk-tile--info) {
+  border: 1px solid var(--lv);
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--lv) 28%, transparent) 0 1.5px, transparent 1.5px 5px);
+}
+.bd-grid--blueprint .dk-led {
+  border-radius: 50%;
+}

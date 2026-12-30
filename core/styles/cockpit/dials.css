@@ -1,0 +1,362 @@
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.dk-num {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.14em;
+  max-width: 100%;
+  white-space: nowrap;
+  /* full height of the font, so a figure at the edge of its box is not clipped */
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.dk-num strong {
+  font: 800 1em/1.2 var(--font-display);
+  letter-spacing: 0.01em;
+}
+.dk-num small {
+  font: 500 0.42em/1.2 var(--font-mono);
+  color: var(--ink-3);
+}
+.dk-ico {
+  flex: none;
+  display: block;
+}
+
+.dk-box {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.dk-dial {
+  position: relative;
+  width: 100cqmin;
+  height: 100cqmin;
+}
+.dk-dial > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dk-dial circle {
+  fill: none;
+  stroke-width: 8;
+}
+.dk-dial-track {
+  stroke: var(--line);
+}
+.dk-dial-fill {
+  stroke: var(--lv);
+  transition: stroke-dasharray 0.4s;
+}
+.dk-dial-mark {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.dk-dial-ticks,
+.dk-dial-needle {
+  display: none;
+}
+.dk-dial.is-flash .dk-dial-track {
+  stroke: var(--red);
+  animation: blink 0.5s steps(2) infinite;
+}
+.dk-dial-in {
+  position: absolute;
+  inset: 20% 14% 16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqmin;
+  color: var(--lv);
+}
+.dk-dial .dk-ico {
+  width: 17cqmin;
+  height: 17cqmin;
+}
+.dk-dial .dk-num {
+  font-size: min(calc(23cqmin * var(--ns, 1)), calc(118cqmin / var(--len) / var(--fw, 1)));
+}
+
+.dk-bar {
+  container-type: size;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(3px, 6cqh, 8px);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.dk-bar .dk-ico {
+  width: clamp(8px, 62cqh, 26px);
+  height: clamp(8px, 62cqh, 26px);
+  color: var(--ink-2);
+}
+.dk-mark {
+  min-width: 1.2em;
+  font: 600 clamp(8px, 52cqh, 18px) / 1 var(--font-mono);
+  color: var(--ink-3);
+  text-align: center;
+}
+.dk-bar-track {
+  position: relative;
+  grid-column: 2;
+  height: clamp(3px, 26cqh, 12px);
+  background: var(--line);
+}
+.dk-bar-track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% * var(--fill));
+  background: var(--lv);
+  transition: width 0.4s;
+}
+.dk-bar .dk-num {
+  grid-column: 3;
+  font-size: clamp(8px, min(calc(64cqh * var(--ts, 1)), calc(62cqw / var(--len) / var(--fw, 1))), calc(30px * var(--ts, 1)));
+}
+
+.dk-col {
+  container-type: size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  gap: clamp(2px, 4cqh, 6px);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.dk-col .dk-num {
+  font-size: clamp(8px, min(15cqh, calc(118cqw / var(--len) / var(--fw, 1))), 30px);
+}
+.dk-col .dk-ico {
+  width: clamp(8px, min(13cqh, 40cqw), 26px);
+  height: clamp(8px, min(13cqh, 40cqw), 26px);
+  color: var(--ink-2);
+}
+.dk-col-track {
+  position: relative;
+  width: clamp(6px, 34cqw, 40px);
+  height: 100%;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+.dk-col-track i {
+  position: absolute;
+  inset: auto 2px 2px;
+  height: calc((100% - 4px) * var(--fill));
+  background: var(--lv);
+  transition: height 0.4s;
+}
+.dk-col--center .dk-col-track::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--ink-3);
+}
+.dk-col--center .dk-col-track i {
+  inset: auto 2px 50%;
+  height: calc((50% - 2px) * var(--fill));
+}
+.dk-col--center.is-down .dk-col-track i {
+  inset: 50% 2px auto;
+}
+
+.dk-stat {
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 6cqw, 10px);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  color: var(--lv);
+}
+.dk-stat .dk-ico {
+  width: clamp(8px, min(56cqh, 22cqw), 40px);
+  height: clamp(8px, min(56cqh, 22cqw), 40px);
+}
+.dk-stat .dk-num {
+  font-size: clamp(8px, min(calc(66cqh * var(--ns, 1)), calc(108cqw / var(--len) / var(--fw, 1))), calc(96px * var(--ns, 1)));
+}
+.dk-stat .dk-num strong {
+  color: var(--lv);
+}
+.dk-stat[style*='--ink)'] .dk-num strong {
+  color: var(--ink);
+}
+.dk-stat.is-blink {
+  animation: blink 1s steps(2) infinite;
+}
+
+.dk-pulse {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.dk-pulse > svg {
+  width: 100%;
+  height: 100%;
+}
+.dk-pulse path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.dk-pulse-run {
+  animation: dk-beat linear infinite;
+}
+@keyframes dk-beat {
+  to {
+    transform: translateX(-70px);
+  }
+}
+
+.dk-tile {
+  container-type: size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, 6cqh, 6px);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel-hi) calc(var(--fillo, 1) * 100%), transparent);
+  color: var(--ink-2);
+  font: inherit;
+  text-align: center;
+}
+.dk-tile .dk-ico {
+  width: min(54cqh, 54cqw);
+  height: min(54cqh, 54cqw);
+}
+.dk-tile.has-label .dk-ico {
+  width: min(40cqh, 46cqw);
+  height: min(40cqh, 46cqw);
+}
+.dk-code {
+  font: 700 min(38cqh, 24cqw) / 1 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.dk-tile-label {
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 clamp(8px, calc(15cqh * var(--ts, 1)), calc(14px * var(--ts, 1))) / 1.2 var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.dk-led {
+  position: absolute;
+  top: clamp(2px, 7cqmin, 7px);
+  left: clamp(2px, 7cqmin, 7px);
+  width: clamp(3px, 10cqmin, 8px);
+  height: clamp(3px, 10cqmin, 8px);
+  background: var(--line-2);
+}
+.dk-tile--on,
+.dk-tile--warn,
+.dk-tile--alert,
+.dk-tile--info {
+  border-color: color-mix(in srgb, var(--lv) 45%, transparent);
+  background: color-mix(in srgb, var(--lv) 10%, transparent);
+  color: var(--ink);
+}
+.dk-tile--on .dk-led,
+.dk-tile--warn .dk-led,
+.dk-tile--alert .dk-led,
+.dk-tile--info .dk-led {
+  background: var(--lv);
+}
+.dk-tile--warn .dk-code,
+.dk-tile--alert .dk-code {
+  color: var(--lv);
+}
+.dk-tile--off,
+.dk-tile--none {
+  color: var(--ink-3);
+}
+.dk-tile--blink .dk-led,
+.dk-tile--blink .dk-code {
+  animation: blink 1s steps(2) infinite;
+}
+.dk-tile--act {
+  cursor: pointer;
+}
+.dk-tile--act::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  border-top: clamp(5px, 14cqmin, 11px) solid var(--cyan);
+  border-left: clamp(5px, 14cqmin, 11px) solid transparent;
+}
+.dk-tile--act:not(:disabled):hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.dk-tile--act:not(:disabled):active {
+  transform: translateY(1px);
+}
+.dk-tile--act:disabled {
+  cursor: default;
+}
+.dk-tile--act:disabled::after {
+  border-top-color: var(--line-2);
+}
+.dk-tile--pending {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+  animation: pulse 1s ease-in-out infinite;
+}
+.dk-tile--late {
+  outline: 2px dashed var(--amber);
+  outline-offset: -2px;
+}
+.dk-tile--ok {
+  box-shadow: inset 0 0 0 2px var(--green);
+}
+.dk-tile--ko {
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+.dk-tile--hold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(229, 87, 74, 0.28);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.dk-tile--held::before {
+  transform: scaleX(1);
+  transition: transform var(--hold) linear;
+}

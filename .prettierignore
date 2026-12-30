@@ -1,0 +1,7 @@
+dist/
+public/
+src-tauri/
+src/sample/
+package-lock.json
+*.md
+.lab/

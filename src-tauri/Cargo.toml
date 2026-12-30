@@ -1,0 +1,53 @@
+[package]
+name = "citadelle"
+version = "1.5.3"
+description = "Citadel MFD: Star Citizen cockpit instruments for your desktop"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "citadelle_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-http = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-autostart = "2"
+citadelle-telemetry = { path = "telemetry" }
+tokio = { version = "1", features = ["time", "net", "sync", "macros"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query", "json"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+getrandom = "0.3"
+if-addrs = "0.13"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+x11rb = "0.13"
+
+[target.'cfg(windows)'.dependencies]
+# webview2-com and windows must match the versions wry uses.
+nusb = "0.1.14"
+base64 = "0.22"
+webview2-com = "0.39"
+windows = "0.62"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+# The tray library can panic on some Linux desktops, which has to be caught.
+panic = "unwind"
+strip = true

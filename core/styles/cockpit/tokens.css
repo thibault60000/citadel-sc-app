@@ -1,0 +1,39 @@
+.ckp {
+  --bg: #060a0f;
+  --bg-2: #03060a;
+  --panel: #0b141d;
+  --panel-solid: #0b141d;
+  --panel-hi: #112130;
+  --line-rgb: 150, 205, 240;
+  --line: rgba(var(--line-rgb), 0.12);
+  --line-2: rgba(var(--line-rgb), 0.24);
+  --ink: #e3f1fb;
+  --ink-2: #9cb3c5;
+  --ink-3: #6d8698;
+  --cyan: #4fd8ff;
+  --cyan-rgb: 79, 216, 255;
+  --green: #4fdc9c;
+  --blue: #4aa8f0;
+  --violet: #9a8cff;
+  --amber: #ffa53d;
+  --red: #ff5a5f;
+  --red-ink: #ff8589;
+  /* channels of the colours above, for rgba() */
+  --green-rgb: 79, 220, 156;
+  --blue-rgb: 74, 168, 240;
+  --amber-rgb: 255, 165, 61;
+  --red-rgb: 255, 90, 95;
+  --cyan-ink: var(--cyan);
+  --blue-ink: var(--blue);
+  --amber-ink: var(--amber);
+  --on-accent: #02121a;
+  --radius: 0;
+  --cut: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  --cut-s: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  --grade: saturate(0.85) contrast(1.05) brightness(0.95);
+  --font-display: 'Big Shoulders Display', 'Barlow', system-ui, sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --tone: var(--ink-3);
+  color-scheme: dark;
+}

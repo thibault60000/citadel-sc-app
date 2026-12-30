@@ -1,0 +1,122 @@
+.scrs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 1100px;
+}
+.scrs-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.scrs-head .label {
+  margin: 0;
+}
+.scrs-grid {
+  align-items: start;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 14px;
+}
+.scrs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+}
+.scrs-card.is-off .scr-thumb {
+  opacity: 0.45;
+}
+.scrs-card-head,
+.scrs-card-row,
+.scrs-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  min-width: 0;
+}
+.scrs-card-head {
+  justify-content: space-between;
+}
+.scrs-card-row {
+  align-items: flex-end;
+}
+.scrs-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  text-transform: uppercase;
+}
+.scrs-card .field {
+  margin: 0;
+}
+.scrs-where {
+  min-width: 0;
+}
+.scrs-card-row .scrs-where {
+  flex: 1 1 240px;
+}
+.scrs-where select {
+  width: 100%;
+}
+.scrs-size {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.scrs-wh {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.scrs-wh .field {
+  flex: 1 1 80px;
+  min-width: 0;
+}
+.scrs-wh input {
+  width: 100%;
+}
+.scrs-x {
+  padding-bottom: 8px;
+  color: var(--ink-3);
+  font: 700 13px/1 var(--font-mono);
+}
+.scrs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 16px;
+  border: 1px dashed var(--line-2);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+.scrs-empty:hover {
+  border-color: rgba(var(--cyan-rgb), 0.6);
+}
+.scrs-strip {
+  width: 180px;
+  height: 50px;
+  margin-bottom: 6px;
+  border: 1px solid var(--line-2);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 22%,
+      var(--line) 22% 23%,
+      transparent 23% 48%,
+      var(--line) 48% 49%,
+      transparent 49% 74%,
+      var(--line) 74% 75%,
+      transparent 75%
+    ),
+    rgba(85, 180, 224, 0.1);
+}

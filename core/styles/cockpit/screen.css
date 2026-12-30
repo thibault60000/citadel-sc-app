@@ -1,0 +1,38 @@
+.scr {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+.scr-at {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+.scr-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.scr-safe {
+  position: absolute;
+}
+.scr-margin {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(45deg, rgba(var(--cyan-rgb), 0.16) 0 2px, transparent 2px 12px);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  padding: var(--m);
+}
+
+.bd-locked {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--red);
+  opacity: 0.8;
+}

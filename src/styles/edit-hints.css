@@ -1,0 +1,79 @@
+.dsp-hold {
+  position: fixed;
+  z-index: 950;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  opacity: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: opacity 0.2s;
+}
+.dsp-hold--nw {
+  top: 0;
+  left: 0;
+}
+.dsp-hold--ne {
+  top: 0;
+  right: 0;
+}
+.dsp-hold--sw {
+  bottom: 0;
+  left: 0;
+}
+.dsp-hold--se {
+  right: 0;
+  bottom: 0;
+}
+.dsp-hold > * {
+  grid-area: 1 / 1;
+}
+.dsp-hold svg:first-child {
+  width: 40px;
+  height: 40px;
+  transform: rotate(-90deg);
+}
+.dsp-hold circle {
+  fill: rgba(6, 12, 18, 0.85);
+  stroke: var(--cyan);
+  stroke-width: 3;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+@media (hover: hover) {
+  .dsp-hold:hover {
+    opacity: 0.6;
+  }
+}
+.dsp-hold:focus-visible,
+.dsp-hold.is-held {
+  opacity: 1;
+}
+.dsp-hold.is-held circle {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--hold) linear;
+}
+
+.bd-when {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  color: var(--blue);
+  pointer-events: none;
+}
+.bd-when--foot {
+  color: var(--green);
+}

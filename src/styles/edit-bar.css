@@ -1,0 +1,130 @@
+.ed-bar {
+  position: fixed;
+  z-index: 960;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 52px;
+  max-width: calc(100vw - 20px);
+  padding: 0 8px 0 2px;
+  border: 1px solid var(--line-2);
+  background: rgba(6, 12, 18, 0.96);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  user-select: none;
+}
+.ed-bar > * {
+  flex: none;
+}
+.ed-grip {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 100%;
+  color: var(--ink-3);
+  cursor: grab;
+  touch-action: none;
+}
+.ed-grip:active {
+  cursor: grabbing;
+}
+.ed-sep {
+  width: 1px;
+  height: 26px;
+  margin: 0 4px;
+  background: var(--line-2);
+}
+.ed-tool {
+  display: inline-grid;
+  grid-auto-flow: column;
+  place-items: center;
+  gap: 6px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.ed-tool span {
+  font: 600 12px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ed-tool:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--line-2);
+}
+.ed-tool[aria-pressed='true'] {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.ed-tool:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.ed-tool--add {
+  color: var(--cyan);
+}
+.ed-tool--sm {
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+}
+.ed-done {
+  flex: none;
+  margin-left: 4px;
+}
+.ed-bar .btn {
+  white-space: nowrap;
+}
+@media (pointer: coarse) {
+  .ed-tool {
+    min-width: 44px;
+    height: 44px;
+  }
+}
+
+.ed-views {
+  display: flex;
+  border: 1px solid var(--line-2);
+}
+.ed-views button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 12px/1 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ed-views button:first-child {
+  border-left: 0;
+}
+.ed-views button:hover {
+  color: var(--ink);
+}
+.ed-views button[aria-pressed='true'] {
+  background: rgba(var(--cyan-rgb), 0.15);
+  color: var(--cyan);
+}
+@media (pointer: coarse) {
+  .ed-views button {
+    height: 44px;
+  }
+}
+@media (max-width: 1020px) {
+  .ed-bar .ed-views span {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .ed-bar .ed-tool--lbl span {
+    display: none;
+  }
+}

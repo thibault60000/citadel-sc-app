@@ -1,0 +1,20 @@
+.mission-title h3 {
+  font-size: 18px;
+  line-height: 1.1;
+}
+.facts .fact-big {
+  font-size: 22px;
+}
+.block h2 {
+  padding-bottom: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.empty strong {
+  font-size: 20px;
+}
+.sheet-body h2 {
+  font-size: 30px;
+}

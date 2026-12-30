@@ -1,0 +1,299 @@
+.arv--t-hud {
+  --arv-own: #dff8ff;
+  --arv-edge: var(--cyan);
+}
+.arv--t-hud .arv-box {
+  padding: calc(var(--u) * 3) calc(var(--u) * 5.5);
+  background:
+    linear-gradient(var(--arv-edge), var(--arv-edge)) 0 0 / calc(var(--u) * 4) 2px no-repeat,
+    linear-gradient(var(--arv-edge), var(--arv-edge)) 0 0 / 2px calc(var(--u) * 4) no-repeat,
+    linear-gradient(var(--arv-edge), var(--arv-edge)) 100% 0 / calc(var(--u) * 4) 2px no-repeat,
+    linear-gradient(var(--arv-edge), var(--arv-edge)) 100% 0 / 2px calc(var(--u) * 4) no-repeat,
+    linear-gradient(var(--arv-edge), var(--arv-edge)) 0 100% / calc(var(--u) * 4) 2px no-repeat,
+    linear-gradient(var(--arv-edge), var(--arv-edge)) 0 100% / 2px calc(var(--u) * 4) no-repeat,
+    linear-gradient(var(--arv-edge), var(--arv-edge)) 100% 100% / calc(var(--u) * 4) 2px no-repeat,
+    linear-gradient(var(--arv-edge), var(--arv-edge)) 100% 100% / 2px calc(var(--u) * 4) no-repeat;
+}
+.arv--t-hud .arv-rule {
+  height: calc(var(--u) * 0.9);
+  background:
+    linear-gradient(var(--arv-edge), var(--arv-edge)) 0 50% / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--arv-edge) 0 1px, transparent 1px 10%) 0 0 / calc(100% - 1px) 100%;
+}
+.arv--t-hud .arv-name {
+  text-shadow:
+    0 0 0.35em color-mix(in srgb, var(--arv-edge) 60%, transparent),
+    0 1px 2px rgb(2 8 16 / 0.7);
+}
+
+.arv:is(.arv--t-warbird, .arv--t-phosphor, .arv--t-brass, .arv--t-neon, .arv--t-arcade, .arv--t-blueprint) .arv-box {
+  padding: calc(var(--u) * 3.4) calc(var(--u) * 6);
+}
+.arv:is(.arv--t-warbird, .arv--t-phosphor, .arv--t-brass, .arv--t-arcade, .arv--t-blueprint) .arv-box > * {
+  text-shadow: none;
+}
+.arv:is(.arv--t-warbird, .arv--t-phosphor, .arv--t-brass, .arv--t-neon, .arv--t-arcade, .arv--t-blueprint) .arv-mark svg {
+  filter: none;
+}
+.arv:is(.arv--t-warbird, .arv--t-phosphor, .arv--t-brass, .arv--t-neon, .arv--t-arcade, .arv--t-blueprint) .arv-name {
+  margin-top: calc(var(--u) * 0.8);
+}
+.arv--small[class*='arv--t-'] .arv-box {
+  max-width: 96vw;
+}
+
+.arv--t-warbird {
+  --arv-own: #f2e9c8;
+  --green: #a6e87f;
+  --screw: radial-gradient(circle at 38% 30%, #b3bab5, #4b524e 60%, #101311 66%, transparent 70%);
+  color: #d5cfb1;
+}
+.arv--t-warbird .arv-box {
+  border: 1px solid #0b0e0d;
+  border-radius: calc(var(--u) * 0.8);
+  background:
+    var(--screw) calc(var(--u) * 0.9) calc(var(--u) * 0.9) / calc(var(--u) * 1.8) calc(var(--u) * 1.8) no-repeat,
+    var(--screw) calc(100% - var(--u) * 0.9) calc(var(--u) * 0.9) / calc(var(--u) * 1.8) calc(var(--u) * 1.8) no-repeat,
+    var(--screw) calc(var(--u) * 0.9) calc(100% - var(--u) * 0.9) / calc(var(--u) * 1.8) calc(var(--u) * 1.8) no-repeat,
+    var(--screw) calc(100% - var(--u) * 0.9) calc(100% - var(--u) * 0.9) / calc(var(--u) * 1.8) calc(var(--u) * 1.8) no-repeat,
+    linear-gradient(112deg, transparent 0 71%, rgb(214 220 210 / 0.2) 71.1% 71.3%, transparent 71.5%),
+    linear-gradient(170deg, rgb(255 255 255 / 0.12), transparent 45%, rgb(0 0 0 / 0.3)),
+    #39403c;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 0 0 calc(var(--u) * 0.35) rgb(0 0 0 / 0.25),
+    0 calc(var(--u) * 1) calc(var(--u) * 3) rgb(0 0 0 / 0.55);
+}
+.arv--t-warbird .arv-name {
+  font-family: 'Saira Stencil One', var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.arv--t-warbird .arv-rule {
+  height: calc(var(--u) * 1.1);
+  background: repeating-linear-gradient(-45deg, #ffb02e 0 calc(var(--u) * 1.1), #14160f calc(var(--u) * 1.1) calc(var(--u) * 2.2));
+}
+
+.arv--t-phosphor {
+  --arv-own: #7dffa6;
+  --green: #e6ff7a;
+  --font-body: 'VT323', monospace;
+  color: #4fdc7e;
+}
+.arv--t-phosphor .arv-box {
+  border: 2px solid rgb(93 255 143 / 0.45);
+  border-radius: calc(var(--u) * 2.6);
+  background: radial-gradient(ellipse at 50% 40%, #0b3a1d, #04140a 75%);
+  box-shadow:
+    inset 0 0 calc(var(--u) * 7) #000,
+    0 0 calc(var(--u) * 4) rgb(93 255 143 / 0.22);
+}
+.arv--t-phosphor .arv-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.32) 2px 3px);
+}
+.arv.arv--t-phosphor .arv-box > * {
+  text-shadow: 0 0 0.4em rgb(93 255 143 / 0.6);
+}
+.arv--t-phosphor .arv-where {
+  font-size: max(14px, calc(var(--u) * 3.1));
+}
+.arv--t-phosphor .arv-where::before {
+  content: '> ';
+}
+.arv--t-phosphor .arv-name,
+.arv--t-phosphor :is(.arv-mark, .arv-count) b {
+  font-family: 'VT323', monospace;
+  font-weight: 400;
+}
+.arv--t-phosphor .arv-name::after {
+  content: '';
+  display: inline-block;
+  width: 0.36em;
+  height: 0.62em;
+  margin-left: 0.1em;
+  background: currentcolor;
+  animation: blink 1.1s steps(2) infinite;
+}
+.arv--t-phosphor .arv-services li {
+  font-size: calc(var(--u) * 2.2);
+}
+.arv--t-phosphor .arv-rule {
+  background: repeating-linear-gradient(90deg, var(--arv) 0 6px, transparent 6px 9px);
+}
+
+.arv--t-brass {
+  --arv-own: #f8e7bd;
+  --green: #b5dc9a;
+  --font-body: 'Josefin Sans', 'Barlow', sans-serif;
+  color: #e6cf98;
+}
+.arv--t-brass .arv-box {
+  border: calc(var(--u) * 0.7) solid #c89b45;
+  border-radius: calc(var(--u) * 1.6);
+  background: repeating-linear-gradient(94deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 7px), radial-gradient(ellipse at 50% 20%, #6b3420, #3a1a0f 80%);
+  box-shadow:
+    inset 0 0 0 1px #6b4a16,
+    inset 0 0 0 calc(var(--u) * 0.8) rgb(0 0 0 / 0.18),
+    inset 0 0 0 calc(var(--u) * 0.95) rgb(200 155 69 / 0.6),
+    0 0 0 1px #6b4a16,
+    0 calc(var(--u) * 1) calc(var(--u) * 3) rgb(0 0 0 / 0.55);
+}
+.arv.arv--t-brass .arv-name {
+  padding-top: 0.12em;
+  font-family: 'Josefin Sans', var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.75);
+}
+.arv--t-brass :is(.arv-mark, .arv-count) b {
+  font-family: 'Josefin Sans', var(--font-display);
+}
+.arv--t-brass .arv-rule {
+  height: calc(var(--u) * 1.2);
+  background:
+    conic-gradient(from 45deg at 50% 50%, #e9c46a 0 25%, #a87b2c 0 50%, #e9c46a 0 75%, #a87b2c 0) 50% 50% / calc(var(--u) * 1.2) 100% no-repeat,
+    linear-gradient(90deg, transparent, #c89b45 20% 80%, transparent) 50% 50% / 100% 2px no-repeat;
+}
+
+.arv--t-neon {
+  --arv-own: #ffe3f8;
+  --hot: #ff3dc8;
+  --cyan: #25e6ff;
+  --green: #3dffb0;
+  color: #d9c2ff;
+}
+.arv--t-neon .arv-box {
+  border: 2px solid #25e6ff;
+  border-radius: calc(var(--u) * 3);
+  background: linear-gradient(160deg, rgb(44 8 76 / 0.86), rgb(9 3 32 / 0.86));
+  box-shadow:
+    inset 0 0 calc(var(--u) * 3) rgb(37 230 255 / 0.35),
+    0 0 calc(var(--u) * 2.4) rgb(37 230 255 / 0.65);
+}
+.arv--t-neon .arv-name {
+  font-family: 'Orbitron', var(--font-display);
+  font-weight: 700;
+  text-shadow:
+    0 0 0.06em #fff,
+    0 0 0.16em var(--hot),
+    0 0 0.45em var(--hot);
+}
+.arv--t-neon.arv:not(.arv--theme, .arv--white) {
+  --hot: var(--arv);
+}
+.arv--t-neon :is(.arv-mark, .arv-count) b {
+  font-family: 'Orbitron', var(--font-display);
+  font-size: calc(var(--u) * 2.4);
+}
+.arv--t-neon .arv-count b {
+  font-size: calc(var(--u) * 4.2);
+}
+.arv--t-neon .arv-rule {
+  height: 3px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #a45bff, var(--hot), #25e6ff);
+  box-shadow: 0 0 calc(var(--u) * 1.4) var(--hot);
+}
+.arv--t-neon.is-in .arv-name {
+  animation: arv-strike 0.7s steps(1) both;
+}
+@keyframes arv-strike {
+  0%,
+  22%,
+  48% {
+    opacity: 1;
+  }
+  12%,
+  34% {
+    opacity: 0.35;
+  }
+}
+
+.arv--t-arcade {
+  --arv-own: #ffe14a;
+  --green: #4be36a;
+  --amber: #ffb51f;
+  --px: max(2px, calc(var(--u) * 0.6));
+  --font-body: 'Jersey 10', 'Barlow', sans-serif;
+  color: #fffbe8;
+}
+.arv--t-arcade .arv-box {
+  border: var(--px) solid #0a0c2b;
+  background:
+    repeating-conic-gradient(rgb(255 255 255 / 0.05) 0 25%, transparent 0 50%) 0 0 / calc(var(--u) * 3) calc(var(--u) * 3),
+    linear-gradient(#333c9e, #1a1f55);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 #ff5f9e,
+    0 var(--px) 0 #ff5f9e,
+    calc(var(--px) * -1) 0 0 #ff5f9e,
+    var(--px) 0 0 #ff5f9e;
+}
+.arv--t-arcade .arv-where {
+  font-size: max(15px, calc(var(--u) * 3.3));
+  font-weight: 400;
+}
+.arv.arv--t-arcade .arv-name {
+  padding-bottom: 0.06em;
+  font-family: 'Jersey 10', var(--font-display);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: 0.03em;
+  text-shadow: 0.045em 0.045em 0 #ff4f9a;
+}
+.arv--t-arcade .arv-rule {
+  height: calc(var(--px) * 1.5);
+  background: repeating-linear-gradient(90deg, #ffe14a 0 25%, #ff5f9e 0 50%, #35c9ff 0 75%, #4be36a 0 100%);
+}
+.arv--t-arcade .arv-services li {
+  font-size: calc(var(--u) * 2.4);
+  font-weight: 400;
+}
+.arv--t-arcade :is(.arv-mark, .arv-count) b {
+  font-family: 'Jersey 10', var(--font-display);
+  font-weight: 400;
+}
+
+.arv--t-blueprint {
+  --arv-own: #fff;
+  --green: #a8ffd0;
+  --amber: #ffd34d;
+  color: #cfe0ff;
+}
+.arv--t-blueprint .arv-box {
+  border: 1px solid rgb(255 255 255 / 0.85);
+  outline: 1px solid rgb(255 255 255 / 0.35);
+  outline-offset: calc(var(--u) * -1.1);
+  background:
+    linear-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px) 0 0 / calc(var(--u) * 5) calc(var(--u) * 5),
+    linear-gradient(90deg, rgb(255 255 255 / 0.12) 1px, transparent 1px) 0 0 / calc(var(--u) * 5) calc(var(--u) * 5),
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / calc(var(--u) * 1) calc(var(--u) * 1),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / calc(var(--u) * 1) calc(var(--u) * 1),
+    rgb(17 69 154 / 0.94);
+}
+.arv--t-blueprint .arv-where {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+}
+.arv--t-blueprint .arv-name {
+  background: repeating-linear-gradient(-45deg, var(--arv) 0 1.5px, color-mix(in srgb, var(--arv) 22%, transparent) 1.5px 5px);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: max(1px, calc(var(--u) * 0.22)) var(--arv);
+}
+.arv--t-blueprint .arv-rule {
+  height: calc(var(--u) * 1.6);
+  border: solid var(--arv);
+  border-width: 0 1px;
+  background: linear-gradient(var(--arv), var(--arv)) 50% 50% / 100% 1px no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arv .arv-name,
+  .arv .arv-name::after {
+    animation: none !important;
+  }
+}

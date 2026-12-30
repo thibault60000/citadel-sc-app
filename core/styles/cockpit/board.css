@@ -1,0 +1,204 @@
+/* items are placed with a transform, so the others glide when one pushes them */
+.bd-grid {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 120px;
+}
+.bd-grid.is-edit {
+  background-color: rgba(var(--line-rgb), 0.02);
+  background-image:
+    linear-gradient(90deg, transparent var(--cw), var(--bg) 0), linear-gradient(180deg, transparent var(--rh), var(--bg) 0),
+    linear-gradient(rgba(var(--cyan-rgb), 0.045), rgba(var(--cyan-rgb), 0.045));
+  background-size:
+    var(--sx) var(--sy),
+    var(--sx) var(--sy),
+    100% 100%;
+  outline: 1px dashed rgba(var(--cyan-rgb), 0.22);
+  outline-offset: 4px;
+}
+.bd-grid--narrow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  align-items: stretch;
+  gap: var(--gap);
+}
+.bd-item {
+  --mark: var(--blue);
+  --fillo: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: rgba(11, 20, 29, var(--fillo));
+  border: 1px solid var(--line);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.15s,
+    box-shadow 0.15s,
+    opacity 0.3s ease,
+    visibility 0s;
+  animation: bd-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 28ms);
+}
+.bd-grid--narrow .bd-item {
+  position: relative;
+  transform: none !important;
+}
+.bd-grid--glass .bd-item {
+  background: rgba(11, 20, 29, calc(var(--fillo) * 0.55));
+  backdrop-filter: blur(8px);
+  border-color: rgba(var(--line-rgb), 0.18);
+  box-shadow: inset 0 1px 0 rgba(var(--line-rgb), 0.06);
+}
+.bd-grid--bare .bd-item {
+  background: rgba(11, 20, 29, calc(var(--fillo) * 0.25));
+  border-color: transparent;
+}
+.bd-item.is-frameless {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  backdrop-filter: none !important;
+}
+.bd-item.is-frameless::before,
+.bd-item.is-frameless::after {
+  display: none !important;
+}
+.scr--borderless .bd-grid .bd-item {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  backdrop-filter: none !important;
+}
+.scr--borderless .bd-grid .bd-item::before,
+.scr--borderless .bd-grid .bd-item::after {
+  display: none !important;
+}
+.scr--borderless .bd-item-body,
+.scr--borderless .bd-item-head h3 {
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.92),
+    0 0 10px rgba(0, 0, 0, 0.72);
+}
+.scr--borderless .bd-grid.is-edit .bd-item {
+  border: 1px dashed color-mix(in srgb, var(--cyan) 42%, transparent) !important;
+}
+.scr--notitles .bd-item-head,
+.bd-item.is-notitle .bd-item-head {
+  display: none !important;
+}
+.scr--nofx *,
+.scr--nofx *::before,
+.scr--nofx *::after,
+.bd-item.is-nofx,
+.bd-item.is-nofx *,
+.bd-item.is-nofx *::before,
+.bd-item.is-nofx *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  box-shadow: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bd-item,
+  .scr--qt-traveling .scr-at::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.bd-item.is-compact {
+  --ts: 0.9;
+  --ns: 0.88;
+}
+.bd-item.is-compact .bd-item-head {
+  height: 21px;
+  padding: 0 7px;
+}
+.bd-item.is-compact .bd-item-head h3 {
+  font-size: calc(10.5px * var(--ts, 1));
+}
+.scr--qt-spooling .bd-grid .bd-item,
+.scr--qt-aligning .bd-grid .bd-item {
+  border-color: color-mix(in srgb, var(--cyan) 55%, transparent);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.scr--qt-traveling .bd-grid .bd-item {
+  box-shadow: inset 0 0 28px color-mix(in srgb, var(--cyan) 16%, transparent);
+}
+.scr--qt-traveling .scr-at::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 65% at 50% 50%, transparent 55%, color-mix(in srgb, var(--cyan) 14%, transparent) 100%);
+  animation: qt-pulse 2.2s ease-in-out infinite;
+}
+@keyframes qt-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+.bd-item.is-accent {
+  border-color: color-mix(in srgb, var(--acc) 35%, transparent);
+}
+.bd-item-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 10px;
+  flex: none;
+  overflow: hidden;
+  color: var(--mark);
+  border-bottom: 1px solid rgba(var(--line-rgb), 0.12);
+}
+.scr--borderless .bd-item-head,
+.bd-item.is-frameless .bd-item-head {
+  border-bottom-color: transparent;
+}
+.bd-item-head svg {
+  flex: none;
+}
+.bd-item-head h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 calc(12px * var(--ts, 1)) / 1.2 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.bd-item-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.bd-item.is-away {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s 0.3s;
+}

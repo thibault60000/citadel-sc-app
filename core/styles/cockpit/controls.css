@@ -1,0 +1,295 @@
+.sw,
+.lv,
+.md,
+.qd-guard,
+.mf button {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+:is(.sw, .lv, .md, .qd-guard, .mf-key):disabled {
+  opacity: 1;
+  cursor: default;
+}
+:is(.sw, .lv, .md, .qd-guard, .mf button):focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+:is(.sw, .lv, .md-pair, .qd-guard, .mf-key).is-pending {
+  animation: blink 0.8s steps(2) infinite;
+}
+
+.sw {
+  container-type: size;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.sw-rock {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 0.62;
+  max-width: 100%;
+  overflow: hidden;
+  border: 2px solid var(--line-2);
+  border-radius: 5px;
+  background: linear-gradient(var(--panel-hi), color-mix(in srgb, var(--panel-hi) 55%, #000));
+}
+.sw-rock i,
+.sw-rock b {
+  position: absolute;
+  inset: 0 0 50%;
+  display: grid;
+  place-items: center;
+}
+.sw-rock b {
+  inset: 50% 0 0;
+}
+.sw-rock i::before {
+  content: '';
+  width: 14%;
+  height: 46%;
+  background: var(--ink-3);
+}
+.sw-rock b::before {
+  content: '';
+  width: 34%;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink-3);
+  border-radius: 50%;
+}
+.sw.is-on .sw-rock {
+  border-color: var(--green);
+}
+.sw.is-on .sw-rock i {
+  background: color-mix(in srgb, var(--green) 32%, transparent);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--green) 65%, transparent);
+}
+.sw.is-on .sw-rock i::before {
+  background: var(--green);
+}
+.sw.is-on .sw-rock b {
+  background: rgb(0 0 0 / 0.28);
+}
+.sw.is-off .sw-rock i {
+  background: rgb(0 0 0 / 0.28);
+}
+.sw.is-off .sw-rock b::before {
+  border-color: var(--ink-2);
+}
+.sw-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ink-2);
+  font: 600 clamp(9px, 13cqh, 13px) / 1.25 var(--font-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lv {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+}
+.lv svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.lv-slot {
+  fill: var(--slot, var(--bg-2));
+  stroke: var(--line-2);
+}
+.lv-arm {
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.3, 1);
+}
+.lv.is-on .lv-arm {
+  transform: translateY(76px);
+}
+.lv-rod {
+  fill: var(--ink-3);
+}
+.lv-grip {
+  fill: var(--guard, #e8442f);
+  stroke: rgb(0 0 0 / 0.6);
+  stroke-width: 1.5;
+}
+.lv-stripe {
+  fill: #fff;
+  opacity: 0.85;
+}
+.lv-lamp {
+  fill: color-mix(in srgb, var(--lv) 85%, transparent);
+  stroke: var(--line-2);
+  stroke-width: 2;
+}
+.lv.is-off:not(.is-moving) .lv-lamp {
+  fill: var(--line);
+}
+.lv.is-moving .lv-lamp {
+  animation: blink 0.7s steps(2) infinite;
+}
+.lv-plane {
+  fill: var(--ink-3);
+}
+.lv-word {
+  overflow: hidden;
+  color: var(--lv);
+  font: 700 clamp(10px, 9cqh, 18px) / 1.3 var(--font-display);
+  text-align: center;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.md-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+}
+.md-pair.is-tall {
+  grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr);
+}
+.md {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid var(--line-2) !important;
+  background: var(--panel-hi) !important;
+  color: var(--ink-3) !important;
+}
+.md strong {
+  font: 800 min(46cqh, calc(38cqw / var(--fw, 1)), 60px) / 1.15 var(--font-display);
+}
+.md small {
+  max-width: 100%;
+  overflow: hidden;
+  font: 600 clamp(9px, 14cqh, 14px) / 1.3 var(--font-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.md.is-lit {
+  border-color: var(--mark) !important;
+  background: color-mix(in srgb, var(--mark) 24%, var(--panel-hi)) !important;
+  color: var(--ink) !important;
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--mark) 45%, transparent);
+}
+
+.qd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(34%, 62cqh);
+  gap: clamp(4px, 3cqw, 12px);
+  width: 100%;
+  height: 100%;
+}
+.qd-side {
+  container-type: size;
+  display: grid;
+  grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px;
+  min-width: 0;
+}
+.qd-state {
+  align-self: center;
+  margin: 0;
+  overflow: hidden;
+  color: var(--lv);
+  font: 800 clamp(9px, min(25cqh, calc(150cqw / var(--len) / var(--fw, 1))), 34px) / 1.25 var(--font-display);
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.qd-guard svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.qd-plate {
+  fill: var(--slot, var(--bg-2));
+  stroke: var(--line-2);
+  stroke-width: 2;
+}
+.qd-nut {
+  fill: var(--hub, var(--ink-3));
+}
+.qd-stick {
+  fill: #dfe5e8;
+  stroke: rgb(0 0 0 / 0.5);
+  transform-origin: 30px 56px;
+  transition: transform 0.2s;
+}
+.qd-guard:is(.is-off, .is-none) .qd-stick {
+  transform: rotate(180deg);
+}
+.qd-cover {
+  transform-origin: 30px 26px;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.3, 1.2);
+}
+.is-open > svg > .qd-cover {
+  transform: scaleY(-0.26);
+}
+.qd-red {
+  fill: var(--guard, #d92f23);
+  stroke: rgb(0 0 0 / 0.6);
+  stroke-width: 2;
+}
+.qd-shine {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.5);
+  stroke-width: 3;
+}
+.qd-guard.is-on .qd-plate {
+  stroke: var(--green);
+}
+
+.ca {
+  container-type: size;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--bg-2) 70%, transparent);
+  color: var(--ink-3);
+  font: 700 clamp(8px, min(52cqh, calc(140cqw / var(--len) / var(--fw, 1))), 20px) / 1.25 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ca span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ca b {
+  flex: none;
+}
+.ca.is-lit {
+  border-color: var(--lv);
+  background: color-mix(in srgb, var(--lv) 24%, transparent);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--lv) 35%, transparent);
+  color: var(--lv);
+}
+.ca.is-alert {
+  background: var(--lv);
+  color: var(--on-alarm, #14080a);
+  animation: al-flash 0.9s steps(2) infinite;
+}

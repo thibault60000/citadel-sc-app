@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/telemetry/target/
+src-tauri/telemetry/Cargo.lock
+.lab/
+public/ships/
+public/pilot/
+public/map/
+.captures/

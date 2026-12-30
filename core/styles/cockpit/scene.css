@@ -1,0 +1,92 @@
+.scn.bd-grid {
+  flex: none;
+  min-height: 0;
+  overflow: hidden;
+}
+.scn.bd-grid.is-edit {
+  background: rgba(var(--cyan-rgb), 0.03);
+  outline: 1px dashed rgba(var(--cyan-rgb), 0.35);
+  outline-offset: -1px;
+}
+.scn.bd-grid.is-edit.scn--grid {
+  background-image:
+    linear-gradient(90deg, rgba(var(--cyan-rgb), 0.18) var(--line-w, 1px), transparent var(--line-w, 1px)),
+    linear-gradient(180deg, rgba(var(--cyan-rgb), 0.18) var(--line-w, 1px), transparent var(--line-w, 1px));
+  background-size: var(--cw) var(--ch);
+}
+.scn .bd-item {
+  animation: none;
+}
+.scn.is-dragging .bd-item.is-dragged {
+  transition: none;
+}
+.scn-ghost {
+  z-index: 499;
+}
+.scn-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  color: var(--ink-3);
+  font-size: 15px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.bd-item.has-bg,
+.bd-grid--glass .bd-item.has-bg,
+.bd-grid--bare .bd-item.has-bg {
+  background: color-mix(in srgb, var(--bgc) calc(var(--fillo) * 100%), transparent);
+}
+.bd-item.has-ink {
+  color: var(--ink);
+}
+
+.scn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.scn-live {
+  position: fixed;
+  inset: 0;
+}
+.scn-live--through {
+  pointer-events: none;
+}
+.scn-live--hands > .scn {
+  box-shadow: inset 0 0 0 2px rgba(var(--cyan-rgb), 0.5);
+}
+.scn-top {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 900;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px 10px;
+  border: 1px solid var(--line-2);
+  background: rgba(6, 12, 18, 0.94);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+.scn-top .scn-bar {
+  flex-wrap: nowrap;
+}
+.scn-top .scn-bar > * {
+  flex: none;
+  white-space: nowrap;
+}
+.scn-top strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  text-transform: uppercase;
+}
+body.is-display {
+  background: #000;
+  overflow: hidden;
+}

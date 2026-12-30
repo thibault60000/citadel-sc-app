@@ -1,0 +1,49 @@
+.arr {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
+  gap: 18px;
+  align-items: start;
+}
+.arr-view {
+  aspect-ratio: 16 / 9;
+}
+.arr-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 720px;
+  transform-origin: 0 0;
+}
+.arr-set {
+  display: grid;
+  gap: 12px;
+}
+.arr-ink {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  background: #fff;
+}
+.arr-ink--theme {
+  background: conic-gradient(#ff3dc8, #ffe14a, #5dff8f, #35c9ff, #ff3dc8);
+  border-radius: 50%;
+}
+.arr-ink--cyan {
+  background: var(--cyan);
+}
+.arr-ink--amber {
+  background: var(--amber);
+}
+.arr-ink--green {
+  background: var(--green);
+}
+.arr-ink--violet {
+  background: var(--violet);
+}
+@media (max-width: 900px) {
+  .arr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

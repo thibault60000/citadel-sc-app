@@ -1,0 +1,8 @@
+{
+  "build": {
+    "beforeBuildCommand": "node scripts/ships.mjs --check && npm run build"
+  },
+  "bundle": {
+    "createUpdaterArtifacts": true
+  }
+}

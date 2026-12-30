@@ -1,0 +1,236 @@
+.wd-soc {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 4px 6px;
+  gap: 8px;
+}
+.wd-soc-tabs {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.wd-soc-tabs button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 6px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--bg-2) 70%, transparent);
+  color: var(--ink-2);
+  font: 700 calc(11.5px * var(--ts, 1)) / 1 var(--font-mono);
+  cursor: pointer;
+}
+.wd-soc-tabs button.is-on {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 16%, transparent);
+}
+.wd-soc-badge {
+  background: var(--amber);
+  color: #000;
+  padding: 1px 5px;
+  font-size: 10px;
+}
+.wd-soc-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.wd-soc-code {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wd-soc-mycode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent);
+  background: color-mix(in srgb, var(--cyan) 8%, transparent);
+  color: var(--cyan);
+  font: 700 calc(12.5px * var(--ts, 1)) / 1 var(--font-mono);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.wd-soc-add {
+  display: flex;
+  gap: 5px;
+}
+.wd-soc-add input,
+.wd-mine input,
+.wd-ref-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--bg-2) 85%, transparent);
+  color: var(--ink);
+  font: 700 calc(12px * var(--ts, 1)) / 1.1 var(--font-mono);
+}
+.wd-soc-add button,
+.wd-ref-add button {
+  padding: 6px 10px;
+  border: 1px solid var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 16%, transparent);
+  color: var(--cyan);
+  cursor: pointer;
+}
+.wd-soc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wd-soc-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.wd-soc-list li.is-off {
+  opacity: 0.55;
+}
+.wd-soc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  flex: none;
+}
+.wd-soc-list li.is-on .wd-soc-dot {
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+.wd-soc-who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wd-soc-who b {
+  font: 700 calc(14px * var(--ts, 1)) / 1.15 var(--font-body);
+  color: var(--ink);
+}
+.wd-soc-who small {
+  font: 600 calc(11.5px * var(--ts, 1)) / 1.2 var(--font-mono);
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wd-soc-act {
+  padding: 5px 10px;
+  border: 1px solid var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 14%, transparent);
+  color: var(--cyan);
+  font: 700 calc(11.5px * var(--ts, 1)) / 1 var(--font-mono);
+  cursor: pointer;
+}
+.wd-soc-notif {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--amber);
+  background: color-mix(in srgb, var(--amber) 12%, transparent);
+}
+.wd-soc-notif small {
+  display: block;
+  font: 700 calc(10.5px * var(--ts, 1)) / 1 var(--font-mono);
+  color: var(--amber);
+}
+.wd-soc-notif b {
+  font: 700 calc(14px * var(--ts, 1)) / 1.2 var(--font-body);
+}
+.wd-soc-btns {
+  display: flex;
+  gap: 5px;
+}
+.wd-soc-btns button,
+.ov-notif-acts button {
+  padding: 6px 10px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink);
+  font: 700 calc(11.5px * var(--ts, 1)) / 1 var(--font-mono);
+  cursor: pointer;
+}
+.wd-soc-btns button.is-ok,
+.ov-notif-acts button.is-ok {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 22%, transparent);
+  color: var(--green);
+}
+.wd-soc-bbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.wd-soc-bbar button {
+  padding: 6px 8px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--amber) 10%, transparent);
+  color: var(--amber);
+  font: 700 calc(11.5px * var(--ts, 1)) / 1 var(--font-mono);
+  cursor: pointer;
+}
+
+.ov-notif {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg-2) 94%, transparent);
+  border: 1px solid var(--cyan);
+  box-shadow:
+    0 10px 34px rgba(0, 0, 0, 0.72),
+    0 0 18px color-mix(in srgb, var(--cyan) 20%, transparent);
+  color: var(--ink);
+  pointer-events: auto;
+}
+.ov-notif-body small {
+  display: block;
+  font: 700 10.5px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+.ov-notif-body strong {
+  font: 800 16px/1.2 var(--font-display);
+}
+.ov-notif-acts {
+  display: flex;
+  gap: 6px;
+}
+.ov-notif-hint {
+  font: 600 11px/1 var(--font-mono);
+  color: var(--ink-2);
+}
+.ov-notif-close {
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+.ov-notif-close:hover {
+  color: var(--ink);
+}

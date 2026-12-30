@@ -1,0 +1,239 @@
+.gd {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+}
+.gd:has(.gd-foot) {
+  grid-template-rows: minmax(0, 2.2fr) minmax(0, 1fr);
+}
+.gd > svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.gd-arc {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.5;
+}
+.gd-card {
+  transform-origin: 120px 330px;
+  transition: transform 0.3s linear;
+}
+.gd-tick {
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+}
+.gd-tick.is-big {
+  stroke: var(--ink);
+}
+.gd-num {
+  fill: var(--ink-2);
+  font: 600 11px var(--font-display);
+  text-anchor: middle;
+}
+.gd-num.is-main {
+  fill: var(--needle, var(--mark));
+  font-weight: 800;
+  font-size: 14px;
+}
+.gd-mark {
+  fill: var(--needle, var(--mark));
+}
+.gd-read {
+  fill: var(--slot-ink, var(--ink));
+  font: 700 calc(17px / var(--fw, 1)) var(--font-display);
+  text-anchor: middle;
+}
+.gd-foot {
+  container-type: size;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  min-height: 0;
+}
+.gd-warn {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid var(--lv);
+  color: var(--lv);
+  font: 800 min(62cqh, calc(140cqw / var(--len) / var(--fw, 1)), 44px) / 1.2 var(--font-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.gd-warn.is-alert {
+  background: var(--lv);
+  color: var(--on-alarm, #14080a);
+  animation: al-flash 0.9s steps(2) infinite;
+}
+
+.de {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+}
+.de.has-figs {
+  grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.de strong {
+  align-self: center;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  min-width: 0;
+  overflow: hidden;
+  font: 800 clamp(12px, min(38cqh, calc(130cqw / var(--len) / var(--fw, 1))), 54px) / 1.2 var(--font-display);
+}
+.de strong .dk-ico {
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+  color: var(--mark);
+}
+.de strong span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.de-figs {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  min-height: 0;
+  border-top: 1px solid var(--line-2);
+}
+
+@container (max-width: 90px) {
+  .de-figs .dk-stat .dk-ico {
+    display: none;
+  }
+}
+
+.fg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fg-face {
+  fill: var(--dial-flat, color-mix(in srgb, var(--bg-2) 60%, transparent));
+  stroke: var(--line-2);
+}
+.fg-scale,
+.fg-red {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 2;
+}
+.fg-red {
+  stroke: var(--red);
+  stroke-width: 6;
+}
+.fg-tick {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.fg-end {
+  fill: var(--ink);
+  font: 800 17px var(--font-display);
+  text-anchor: middle;
+}
+.fg-ico {
+  color: var(--ink-3);
+}
+.fg-hand {
+  transform-origin: 100px 118px;
+  transition: transform 0.6s ease-out;
+}
+.fg-hand path {
+  fill: var(--needle, var(--mark));
+}
+.fg-lamp {
+  fill: var(--hub, var(--ink-2));
+}
+.fg.is-low .fg-lamp {
+  fill: var(--amber);
+  animation: blink 1s steps(2) infinite;
+}
+
+.qg {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--lv);
+}
+.qg svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.qg-step {
+  fill: currentcolor;
+  opacity: 0.17;
+}
+.qg-step.is-on {
+  opacity: 1;
+}
+.qg-num {
+  fill: var(--ink);
+  font: 800 calc(23px / var(--fw, 1)) var(--font-display);
+  text-anchor: middle;
+}
+.qg > span {
+  overflow: hidden;
+  color: var(--ink-2);
+  font: 600 12px/1.3 var(--font-body);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ro .wd-cell {
+  container-type: size;
+}
+.ro-line {
+  display: flex;
+  align-items: baseline;
+  align-self: center;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font: 600 clamp(10px, 56cqh, 17px) / 1.3 var(--font-mono);
+  white-space: nowrap;
+}
+.ro-line span {
+  flex: 0 1 auto;
+  min-width: 1.5em;
+  overflow: hidden;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+}
+.ro-line i {
+  flex: 1 1 6px;
+  min-width: 6px;
+  border-bottom: 1px dotted var(--ink-3);
+}
+.ro-line b {
+  flex: none;
+  max-width: 74%;
+  overflow: hidden;
+  color: var(--lv);
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+.ro-line small {
+  color: var(--ink-3);
+  font-size: 0.82em;
+}
+
+@container (max-width: 128px) {
+  .ro-line small {
+    display: none;
+  }
+}

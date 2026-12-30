@@ -1,0 +1,173 @@
+/* divided by the zoom (--k) so the handles keep their size on screen */
+.bd-h {
+  --hs: calc(24px / var(--k, 1));
+  --ht: calc(12px / var(--k, 1));
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+@media (pointer: coarse) {
+  .bd-h {
+    --hs: calc(44px / var(--k, 1));
+    --ht: calc(22px / var(--k, 1));
+  }
+}
+.bd-h--n,
+.bd-h--s {
+  left: var(--hs);
+  right: var(--hs);
+  height: var(--ht);
+  cursor: ns-resize;
+}
+.bd-h--n {
+  top: calc(var(--ht) / -2);
+}
+.bd-h--s {
+  bottom: calc(var(--ht) / -2);
+}
+.bd-h--e,
+.bd-h--w {
+  top: var(--hs);
+  bottom: var(--hs);
+  width: var(--ht);
+  cursor: ew-resize;
+}
+.bd-h--e {
+  right: calc(var(--ht) / -2);
+}
+.bd-h--w {
+  left: calc(var(--ht) / -2);
+}
+.bd-h--ne,
+.bd-h--nw,
+.bd-h--se,
+.bd-h--sw {
+  width: var(--hs);
+  height: var(--hs);
+}
+.bd-h--ne,
+.bd-h--nw {
+  top: calc(var(--hs) / -2);
+}
+.bd-h--se,
+.bd-h--sw {
+  bottom: calc(var(--hs) / -2);
+}
+.bd-h--ne,
+.bd-h--se {
+  right: calc(var(--hs) / -2);
+}
+.bd-h--nw,
+.bd-h--sw {
+  left: calc(var(--hs) / -2);
+}
+.bd-h--ne,
+.bd-h--sw {
+  cursor: nesw-resize;
+}
+.bd-h--nw,
+.bd-h--se {
+  cursor: nwse-resize;
+}
+.bd-h::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  background: var(--cyan);
+  box-shadow: 0 0 0 calc(1px / var(--k, 1)) var(--bg);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.bd-h--ne::after,
+.bd-h--nw::after,
+.bd-h--se::after,
+.bd-h--sw::after {
+  width: calc(10px / var(--k, 1));
+  height: calc(10px / var(--k, 1));
+}
+.bd-h--n::after,
+.bd-h--s::after {
+  width: calc(28px / var(--k, 1));
+  height: calc(3px / var(--k, 1));
+}
+.bd-h--e::after,
+.bd-h--w::after {
+  width: calc(3px / var(--k, 1));
+  height: calc(28px / var(--k, 1));
+}
+.bd-item:hover .bd-h::after,
+.bd-item.is-on .bd-h::after {
+  opacity: 1;
+}
+@media (pointer: coarse) {
+  .bd-item.is-on .bd-h::after {
+    opacity: 1;
+  }
+  .bd-item:not(.is-on) .bd-h {
+    display: none;
+  }
+}
+.bd-size {
+  position: absolute;
+  right: calc(var(--hs, 24px) / 2 + 4px);
+  bottom: 3px;
+  padding: 1px 5px;
+  background: var(--bg-2);
+  color: var(--cyan);
+  font: 600 10px/1.4 var(--font-mono);
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.bd-item.is-on .bd-size,
+.bd-item.is-dragged .bd-size {
+  opacity: 1;
+}
+.bd-ghost.is-bad {
+  border-color: var(--red);
+  background: rgba(var(--red-rgb), 0.16);
+}
+/* two widgets sharing a place are cut along the diagonal, each clickable where it shows */
+.bd-item.is-sharing {
+  background: var(--bg-2) !important;
+}
+.bd-item.is-sharing--foot:not(.is-on, .is-dragged) {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom right, transparent 50%, var(--green) 50% calc(50% + 2px), transparent calc(50% + 2px)), var(--bg-2) !important;
+}
+.bd-item.is-sharing--ground:not(.is-on, .is-dragged) {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom right, transparent 50%, var(--amber) 50% calc(50% + 2px), transparent calc(50% + 2px)), var(--bg-2) !important;
+}
+.is-sharing--foot .bd-when,
+.is-sharing--ground .bd-when {
+  top: auto;
+  bottom: 4px;
+}
+.is-sharing--foot.is-on .bd-when,
+.is-sharing--ground.is-on .bd-when {
+  bottom: 24px;
+}
+.scn-other {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--ink-3);
+  color: var(--ink-3);
+  pointer-events: none;
+}
+.scn-coords {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 501;
+  padding: 2px 7px;
+  background: var(--cyan);
+  color: var(--bg);
+  font: 600 11px/1.5 var(--font-mono);
+  pointer-events: none;
+  white-space: nowrap;
+}

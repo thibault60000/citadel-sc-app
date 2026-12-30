@@ -1,0 +1,369 @@
+{
+  "version": "sample",
+  "lang": "en",
+  "missions": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "sample_mission_1_title",
+      "title": "Sample escort to [LOCATION]",
+      "en": "Sample escort to [LOCATION]",
+      "type": "Sample",
+      "tags": {
+        "mode": "Ship",
+        "place": null,
+        "bp": true,
+        "reward": null,
+        "rep": "100 rep"
+      },
+      "kind": "ship",
+      "reward": [
+        null,
+        null
+      ],
+      "rep": 100,
+      "blueprints": [
+        "Sample Cooler",
+        "Sample Cannon"
+      ],
+      "systems": [
+        "Stanton"
+      ],
+      "difficulty": [
+        2,
+        2
+      ],
+      "enemies": {
+        "min": 2,
+        "max": 4,
+        "ships": [
+          "Aegis Gladius"
+        ],
+        "faction": null
+      },
+      "illegal": false,
+      "shareable": true,
+      "minutes": 30,
+      "texts": [
+        "sample_mission_1_desc"
+      ],
+      "repMax": 100
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "key": "sample_mission_2_title",
+      "title": "Sample sabotage",
+      "en": "Sample sabotage",
+      "type": "Sample",
+      "tags": {
+        "mode": null,
+        "place": null,
+        "bp": true,
+        "reward": null,
+        "rep": "50 rep"
+      },
+      "kind": "other",
+      "reward": [
+        null,
+        null
+      ],
+      "rep": 50,
+      "blueprints": [
+        "Sample Rifle"
+      ],
+      "systems": [
+        "Pyro"
+      ],
+      "difficulty": [
+        1,
+        1
+      ],
+      "enemies": null,
+      "illegal": false,
+      "shareable": true,
+      "minutes": 30,
+      "texts": [
+        "sample_mission_2_desc"
+      ],
+      "repMax": 50
+    }
+  ],
+  "briefs": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "sample_mission_1_title",
+      "title": "Sample escort to [LOCATION]",
+      "en": "Sample escort to [LOCATION]",
+      "type": "Sample",
+      "tags": {
+        "mode": "Ship",
+        "place": null,
+        "bp": true,
+        "reward": null,
+        "rep": "100 rep"
+      },
+      "kind": "ship",
+      "reward": [
+        null,
+        null
+      ],
+      "rep": 100,
+      "blueprints": [
+        "Sample Cooler",
+        "Sample Cannon"
+      ],
+      "systems": [
+        "Stanton"
+      ],
+      "difficulty": [
+        2,
+        2
+      ],
+      "enemies": {
+        "min": 2,
+        "max": 4,
+        "ships": [
+          "Aegis Gladius"
+        ],
+        "faction": null
+      },
+      "illegal": false,
+      "shareable": true,
+      "minutes": 30,
+      "texts": [
+        "sample_mission_1_desc"
+      ],
+      "repMax": 100
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "key": "sample_mission_2_title",
+      "title": "Sample sabotage",
+      "en": "Sample sabotage",
+      "type": "Sample",
+      "tags": {
+        "mode": null,
+        "place": null,
+        "bp": true,
+        "reward": null,
+        "rep": "50 rep"
+      },
+      "kind": "other",
+      "reward": [
+        null,
+        null
+      ],
+      "rep": 50,
+      "blueprints": [
+        "Sample Rifle"
+      ],
+      "systems": [
+        "Pyro"
+      ],
+      "difficulty": [
+        1,
+        1
+      ],
+      "enemies": null,
+      "illegal": false,
+      "shareable": true,
+      "minutes": 30,
+      "texts": [
+        "sample_mission_2_desc"
+      ],
+      "repMax": 50
+    }
+  ],
+  "blueprints": [
+    {
+      "slug": "sample-shield",
+      "name": "Sample Shield",
+      "shown": "Sample Shield",
+      "aliases": [
+        "Sample Shield"
+      ],
+      "kind": "Shield generator",
+      "image": null
+    },
+    {
+      "slug": "sample-rifle",
+      "name": "Sample Rifle",
+      "shown": "Sample Rifle",
+      "aliases": [
+        "Sample Rifle"
+      ],
+      "kind": "Weapon",
+      "image": null
+    }
+  ],
+  "labels": {
+    "reward": "Reward",
+    "difficulty": "Difficulty",
+    "enemies": "Enemies",
+    "blueprints": "Blueprints",
+    "illegal": "Illegal",
+    "shareable": "Shareable",
+    "range": "{min} to {max}",
+    "other": "Info",
+    "terrain": "Terrain",
+    "onFoot": "on foot",
+    "inShip": "in ship",
+    "space": "Space",
+    "reputation": "Reputation",
+    "system": "System",
+    "lore": "Briefing",
+    "kinds": {
+      "cargo": "Delivery",
+      "salvage": "Salvage",
+      "mining": "Mining",
+      "combat": "Combat",
+      "search": "Investigation",
+      "recovery": "Recovery",
+      "contract": "Contract"
+    },
+    "grounds": {
+      "bunker": "Bunker",
+      "cave": "Cave",
+      "outpost": "Outpost",
+      "station": "Station",
+      "derelict": "Derelict",
+      "asteroid": "Asteroids"
+    },
+    "vars": {
+      "Location": "Location",
+      "Location1": "Location",
+      "Location2": "Location",
+      "DefendLocationWrapperLocation": "Location",
+      "Destination": "Destination",
+      "destination": "Destination",
+      "TargetName": "Target",
+      "AmbushTarget": "Target",
+      "ScripAmount": "Scrip",
+      "MissionMaxSCUSize": "Max size (SCU)",
+      "Contractor": "Contractor",
+      "ApprovalCode": "Access code",
+      "System": "System",
+      "Objects": "Items",
+      "Item": "Items",
+      "Ship": "Ship",
+      "Resources": "Resources",
+      "MineableType": "Resources",
+      "Rarity": "Rarity",
+      "Hint_Tool": "Tool",
+      "Hint_Location": "Hint",
+      "FuelType": "Fuel",
+      "RefuelRequest": "Fuel",
+      "MultiToSingleToken": "Cargo",
+      "SingleToMultiToken": "Cargo",
+      "CargoGradeToken": "Cargo",
+      "MissingPersonList": "Missing persons",
+      "Creature": "Creature",
+      "Danger": "Danger"
+    }
+  },
+  "ships": [
+    {
+      "cls": "AEGS_Avenger_Titan",
+      "slug": "aegis-avenger-titan",
+      "name": "Aegis Avenger Titan",
+      "image": null,
+      "role": "Transport",
+      "size": 2,
+      "cargo": 8,
+      "scm": 280,
+      "nav": 1280,
+      "holo": "/mockups/0000000000000001"
+    },
+    {
+      "cls": "AEGS_Gladius",
+      "slug": "aegis-gladius",
+      "name": "Aegis Gladius",
+      "image": null,
+      "role": "Combat",
+      "size": 2,
+      "cargo": null,
+      "scm": 200,
+      "nav": 1060,
+      "holo": "/mockups/0000000000000002"
+    }
+  ],
+  "gear": {
+    "sample_heavy_helmet": "Sample Helmet"
+  },
+  "places": [
+    {
+      "slug": "area-18",
+      "name": "Area 18",
+      "system": "Stanton",
+      "kind": "city",
+      "parent": null,
+      "aliases": [
+        "Riker Memorial Spaceport"
+      ],
+      "services": {
+        "hab": 1,
+        "clinic": 1,
+        "refuel": 1,
+        "repair": 1,
+        "shops": 1,
+        "food": 1,
+        "trade": 1,
+        "freight": 1
+      },
+      "armistice": true
+    },
+    {
+      "slug": "levski",
+      "name": "Levski",
+      "system": "Nyx",
+      "kind": "city",
+      "parent": null,
+      "services": {
+        "hab": 1,
+        "clinic": 1,
+        "refuel": 1,
+        "repair": 1,
+        "refinery": 1,
+        "shops": 1,
+        "food": 1,
+        "trade": 1,
+        "freight": 1,
+        "cargo": 1
+      },
+      "armistice": true
+    },
+    {
+      "slug": "hurston",
+      "name": "Hurston",
+      "system": "Stanton",
+      "kind": "planet",
+      "parent": null,
+      "services": {},
+      "places": 0
+    },
+    {
+      "slug": "arial",
+      "name": "Arial",
+      "system": "Stanton",
+      "kind": "moon",
+      "parent": "Hurston",
+      "services": {},
+      "places": 0
+    },
+    {
+      "slug": "stanton",
+      "name": "Stanton",
+      "system": null,
+      "kind": "system",
+      "parent": null,
+      "places": 1
+    },
+    {
+      "slug": "pyro",
+      "name": "Pyro",
+      "system": null,
+      "kind": "system",
+      "parent": null,
+      "places": 0
+    }
+  ]
+}

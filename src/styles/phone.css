@@ -1,0 +1,274 @@
+body.is-phone {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.ph {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  /* svh keeps the widgets still while the browser bars collapse */
+  height: 100vh;
+  height: 100svh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: var(--bg);
+}
+.ph-stage {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.ph-strip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.ph-strip::-webkit-scrollbar {
+  display: none;
+}
+.ph-page {
+  flex: none;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+/* blur drains a phone battery, and there is nothing behind the cards */
+.ph .bd-grid--glass .bd-item {
+  background: rgba(11, 20, 29, var(--fillo));
+  backdrop-filter: none;
+}
+.ph .bd-item {
+  touch-action: pan-x;
+}
+.ph-edit {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  z-index: 1;
+}
+.ph-edit .bd-item {
+  touch-action: none;
+}
+
+.ph-state {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 5;
+  padding: 5px 12px;
+  border-top: 1px solid var(--line-2);
+  background: rgba(6, 12, 18, 0.95);
+  color: var(--ink-2);
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+}
+.ph-state.is-lost {
+  border-color: rgba(var(--red-rgb), 0.6);
+  color: var(--red-ink);
+}
+
+.ph-tabs {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line-2);
+  background: var(--panel);
+}
+.ph-tabs-list {
+  display: flex;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.ph-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+.ph-tabs button {
+  display: flex;
+  flex: 1 0 64px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 56px;
+  padding: 0 4px;
+  border: 0;
+  border-top: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-3);
+}
+.ph-tabs button span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 11px/1.2 var(--font-body);
+}
+.ph-tabs button[aria-current] {
+  border-top-color: var(--cyan);
+  color: var(--ink);
+}
+.ph-tabs button:disabled {
+  opacity: 0.35;
+}
+.ph-tabs .ph-more {
+  flex: none;
+  min-width: 60px;
+  border-left: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.ph-tabs--edit {
+  border-top-color: var(--cyan);
+}
+.ph-tabs--edit .ph-tabs-list button {
+  color: var(--ink-2);
+}
+.ph-tabs .ph-done {
+  min-width: 84px;
+  background: var(--cyan);
+  color: var(--on-accent);
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .ph {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-right: 0;
+  }
+  .ph-tabs {
+    grid-row: 1;
+    grid-column: 2;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: 72px;
+    min-height: 0;
+    padding-right: env(safe-area-inset-right);
+    border-top: 0;
+    border-left: 1px solid var(--line-2);
+  }
+  .ph-tabs-list {
+    flex-direction: column;
+    overflow: hidden auto;
+  }
+  .ph-tabs button {
+    flex: 1 0 48px;
+    height: auto;
+    border-top: 0;
+    border-left: 2px solid transparent;
+  }
+  .ph-tabs button[aria-current] {
+    border-left-color: var(--cyan);
+  }
+  .ph-tabs .ph-more {
+    min-width: 0;
+    height: 52px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
+.ph-sheet-back {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.ph-sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: 72svh;
+  padding-bottom: env(safe-area-inset-bottom);
+  border: 1px solid var(--line-2);
+  border-bottom: 0;
+  background: var(--panel);
+  box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.65);
+  animation: ph-up 0.18s ease-out;
+}
+@keyframes ph-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+.ph-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+}
+.ph-sheet-body > .ed-sheet-body {
+  overflow: visible;
+  padding: 0;
+}
+/* the list scrolls here, so nothing is dragged from it */
+.ph-sheet .ed-add {
+  touch-action: auto;
+  cursor: pointer;
+}
+.ph-sheet .btn {
+  min-height: 44px;
+  justify-content: center;
+}
+/* iOS zooms in on fields with text under 16px */
+.ph-sheet .input,
+.ph-sheet select,
+.ph-sheet .ed-num input,
+.ph-word .input {
+  min-height: 44px;
+  font-size: 16px;
+}
+.ph-kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 6px;
+}
+
+.ph-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px;
+  text-align: center;
+}
+.ph-word strong {
+  font: 800 26px/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+.ph-word p {
+  max-width: 34ch;
+  color: var(--ink-2);
+}
+.ph-word p.red {
+  color: var(--red-ink);
+}
+.ph-code {
+  width: 220px;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+.ph-word .btn {
+  min-width: 220px;
+  min-height: 48px;
+  justify-content: center;
+}

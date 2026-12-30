@@ -1,0 +1,93 @@
+.wd-qt-pill {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cyan) 72%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cyan) 25%, transparent);
+  color: var(--cyan);
+  font: 700 calc(13px * var(--ts, 1)) / 1.1 var(--font-mono);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  z-index: 3;
+}
+.wd-qt-pill em {
+  font-style: normal;
+  color: var(--ink);
+  font-weight: 800;
+}
+.wd-qt-pill b {
+  color: var(--amber);
+}
+.wd-pilot-kit {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  z-index: 3;
+  pointer-events: none;
+}
+.wd-kit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+  border: 1px solid var(--line-2);
+  color: var(--ink);
+  font: 700 calc(11.5px * var(--ts, 1)) / 1.1 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.wd-kit-tag.is-on {
+  border-color: color-mix(in srgb, var(--cyan) 65%, transparent);
+  color: var(--cyan);
+}
+.wd-kit-tag.is-bad {
+  border-color: var(--red);
+  color: var(--red);
+  animation: blink 0.8s steps(2) infinite;
+}
+
+.wd-gear--slots {
+  grid-template-rows: auto auto minmax(0, 0.7fr) minmax(0, 1.1fr);
+}
+.wd-gear-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.wd-gear-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 8px;
+  background: color-mix(in srgb, var(--cyan) 6%, transparent);
+  border: 1px solid var(--line);
+  border-left: 2px solid color-mix(in srgb, var(--cyan) 55%, transparent);
+  min-width: 0;
+}
+.wd-gear-slot small {
+  font: 700 calc(10px * var(--ts, 1)) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.wd-gear-slot span {
+  font: 700 calc(13px * var(--ts, 1)) / 1.2 var(--font-body);
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wd-gear-slot em {
+  font: 700 calc(10px * var(--ts, 1)) / 1 var(--font-mono);
+  color: var(--cyan);
+  font-style: normal;
+}

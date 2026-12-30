@@ -1,0 +1,43 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions shared by every window of the app",
+  "windows": [
+    "main",
+    "overlay",
+    "display-*",
+    "panel-*",
+    "identify-*"
+  ],
+  "permissions": [
+    "core:default",
+    "dialog:default",
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "url": "https://www.citadelsc.com/*"
+        },
+        {
+          "url": "http://localhost:3000/*"
+        }
+      ]
+    },
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://www.citadelsc.com/*"
+        },
+        {
+          "url": "http://localhost:3000/*"
+        }
+      ]
+    },
+    "updater:default",
+    "autostart:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-title",
+    "process:allow-restart"
+  ]
+}

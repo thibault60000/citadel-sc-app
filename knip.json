@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  // core/ is shared with citadelsc.com, so its exports may be used there only.
+  "entry": ["src/preview/main.ts", "core/**/*.{ts,tsx,css}", "scripts/*.mjs"],
+  // Optional, only for npm run check:widgets.
+  "ignoreDependencies": ["playwright"],
+  "project": ["{src,core,tests}/**/*.{ts,tsx,css}"]
+}

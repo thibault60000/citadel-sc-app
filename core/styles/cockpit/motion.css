@@ -1,0 +1,75 @@
+@keyframes cit-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes cit-pop-x {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes cit-alert-glow {
+  0%,
+  100% {
+    box-shadow: inset 0 0 12px color-mix(in srgb, var(--red) 20%, transparent);
+  }
+  50% {
+    box-shadow: inset 0 0 28px color-mix(in srgb, var(--red) 45%, transparent);
+  }
+}
+
+.ov-notif,
+.mp-fpop,
+.mp-toast,
+.mf-menu {
+  animation: cit-pop 0.2s cubic-bezier(0.2, 0.85, 0.3, 1) both;
+}
+.mp-route-bar,
+.mp-risk {
+  animation: cit-pop-x 0.22s cubic-bezier(0.2, 0.85, 0.3, 1) both;
+}
+.wd-threat.is-alert {
+  animation: cit-alert-glow 1.3s ease-in-out infinite;
+}
+.wd-holo.is-qt-traveling {
+  box-shadow: inset 0 0 36px color-mix(in srgb, var(--cyan) 22%, transparent);
+}
+
+.wd-wheel-btn,
+.mf-comms-btn,
+.mf-ifcs-row,
+.mf-pwr-btn,
+.mp-ropt,
+.mp-tools button,
+.mp-go-btn,
+.mp-hero-acts button,
+.mp-racts button,
+.wd-soc-act {
+  transition:
+    border-color 0.14s ease,
+    background-color 0.14s ease,
+    color 0.14s ease,
+    transform 0.08s ease,
+    box-shadow 0.14s ease;
+}
+.wd-wheel-btn:active,
+.mf-comms-btn:active,
+.mf-pwr-btn:active,
+.mp-tools button:active,
+.mp-go-btn:active,
+.mp-hero-acts button:active,
+.wd-soc-act:active,
+.gv-ctrl-btn:active,
+.gv-mine-acts button:active {
+  transform: translateY(1px) scale(0.985);
+}

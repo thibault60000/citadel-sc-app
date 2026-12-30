@@ -1,0 +1,60 @@
+.settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 22px 22px;
+}
+.block h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 24px;
+}
+.block h2 svg {
+  color: var(--ink-3);
+}
+.block--wide {
+  grid-column: 1 / -1;
+}
+.block .row .input {
+  flex: 1 1 160px;
+}
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.langs .tab {
+  border: 2px solid var(--line-2);
+  min-height: 38px;
+}
+.langs .tab[aria-current='true'] {
+  border-color: var(--cyan);
+}
+
+.guard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100vh;
+  padding: 12px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  text-align: center;
+  text-transform: uppercase;
+}
+body.is-overlay .guard {
+  gap: 6px;
+  background: var(--bg);
+  font-size: 13px;
+}
