@@ -7,25 +7,28 @@ import { useHost } from '../host'
 import { fmt } from '../instruments'
 import { useParty } from '../party'
 import { newDisplay, useScreens } from '../screen/model'
+import { useSession } from '../session'
 import { useSettings } from '../store'
 import { useShipKeys, type Telemetry } from '../telemetry'
-import { PageHead, type T } from '../ui'
+import { PageHead, Switch, type T } from '../ui'
 import { ArrivalCard } from './ArrivalCard'
 import { DisplayCard } from './DisplayCard'
 import { IdentifyButton } from './MonitorPick'
+import { ObsCard } from './ObsCard'
 import { OverlayCard } from './OverlayCard'
 import { Phones } from './Phones'
 import { PhoneStudio } from './PhoneStudio'
 import { openDisplay, useMonitors } from './screenWindows'
 
 export function Screens({ t, hotkeyOk, tel, bundle }: { t: T; hotkeyOk: boolean; tel: Telemetry; bundle: DesktopBundle | null }) {
-  const [s] = useSettings()
+  const [s, setS] = useSettings()
   const [screens, put] = useScreens()
   const [monitors, reload] = useMonitors()
   const keys = useShipKeys(tel, s.commands, s.commands && s.sensitive)
   const host = useHost()
   const party = useParty()
-  const c: WCtx = { t, f: fmt(s.lang), loc: LANG_INFO[s.lang].intl, v: tel.view, bundle, keys, commands: s.commands, tel, party, host }
+  const session = useSession()
+  const c: WCtx = { t, f: fmt(s.lang), loc: LANG_INFO[s.lang].intl, v: tel.view, bundle, keys, commands: s.commands, tel, party, session, host }
   const [overlay, ...displays] = screens
   const list = monitors ?? []
 
@@ -82,7 +85,19 @@ export function Screens({ t, hotkeyOk, tel, bundle }: { t: T; hotkeyOk: boolean;
           </div>
         )}
 
+        <section className="scrs-card">
+          <Switch
+            on={s.menuClock !== false}
+            onChange={(menuClock) => setS((o) => ({ ...o, menuClock }))}
+            label={t('Clock while you are not in game')}
+            hint={t(
+              'In the main menu and while loading, screens show the time, the date and your group. The overlay shows a small card. Tap a screen to see its widgets.',
+            )}
+          />
+        </section>
+
         <Phones t={t} onArrange={setPhone} />
+        <ObsCard t={t} skin={overlay.scene.skin} />
       </div>
     </div>
   )

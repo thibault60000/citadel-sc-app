@@ -40,6 +40,7 @@ const TEMPLATES: [Template, string][] = [
   ['salvage', 'Salvage'],
   ['mining', 'Mining'],
   ['social', 'Social'],
+  ['stats', 'Session stats'],
 ]
 const TEXT_SCALES = [100, 115, 130, 150]
 const NUM_SCALES = [75, 90, 100, 115, 130]
@@ -248,7 +249,7 @@ export function ScreenSheet({
           ))}
           {!strip && (
             <button type="button" className="btn btn--ghost btn--sm" onClick={resetTabs}>
-              {t('7 default tabs')}
+              {t('8 default tabs')}
             </button>
           )}
           {sure ? (

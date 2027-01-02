@@ -4,8 +4,8 @@ use crate::phones::Phones;
 use crate::telemetry::Telemetry;
 use crate::tray::Tray;
 use crate::{
-    display, game, game_text, keys, native_window, overlay, panel, party, phones, show_main, store,
-    telemetry,
+    display, game, game_text, keys, native_window, overlay, panel, party, phones, session,
+    show_main, store, telemetry,
 };
 use citadel_telemetry::{Report, SchemaInfo, TriggerOutcome};
 use std::collections::HashMap;
@@ -245,6 +245,16 @@ pub fn party_state(w: State<party::Watch>) -> party::Party {
 }
 
 #[tauri::command]
+pub fn session_state(j: State<session::Journal>) -> session::State {
+    j.now()
+}
+
+#[tauri::command]
+pub fn session_edit(j: State<session::Journal>, edit: session::Edit) -> session::State {
+    j.edit(edit)
+}
+
+#[tauri::command]
 pub fn keys_configure(k: State<keys::KeySender>, enabled: bool, channel: String) {
     k.configure(enabled, &channel);
 }
@@ -330,4 +340,9 @@ pub fn phone_put_pages(app: AppHandle, id: String, layout: serde_json::Value) {
 #[tauri::command]
 pub async fn phone_remove(app: AppHandle, id: String) -> Result<phones::Status, String> {
     Ok(Phones::remove(&app, &id).await)
+}
+
+#[tauri::command]
+pub async fn obs_link(app: AppHandle) -> Result<String, String> {
+    Phones::obs_link(&app).await
 }

@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { invoke } from '@tauri-apps/api/core'
-import { LANG_INFO } from '@core/i18n/languages'
 import type { Party } from '@core/lib/party'
 import type { TelemetryView } from '@core/lib/telemetry'
-import { CockpitAudio, createWarningTracker, DEFAULT_VOICE_PREFS, evaluateWarnings } from '@core/lib/warnings'
+import { CockpitAudio, createWarningTracker, DEFAULT_ALERT_PREFS, evaluateWarnings } from '@core/lib/warnings'
 import { subscribe } from '../events'
 import { useSettings } from '../store'
-import type { T } from '../ui'
 
 // Expanded, the overlay takes the mouse. Folded, clicks go through to the game.
 export function useOverlayState(on: boolean) {
@@ -40,14 +38,14 @@ export function useNativeOptions(on: boolean) {
 }
 
 // Only the overlay plays alerts, so several windows never repeat them.
-export function useAudioAlerts(on: boolean, view: TelemetryView, party: Party | null, t: T) {
-  const [{ telemetry, voice, lang }] = useSettings()
+export function useAudioAlerts(on: boolean, view: TelemetryView, party: Party | null) {
+  const [{ telemetry, voice }] = useSettings()
   const tracker = useRef(createWarningTracker())
   const audio = useRef(new CockpitAudio())
-  const prefs = useMemo(() => ({ ...DEFAULT_VOICE_PREFS, ...voice }), [voice])
+  const prefs = useMemo(() => ({ ...DEFAULT_ALERT_PREFS, ...voice }), [voice])
   useEffect(() => {
     if (!on || !telemetry || !prefs.enabled) return
     const active = evaluateWarnings(view, party, tracker.current, prefs)
-    audio.current.tick(active, { t, locale: LANG_INFO[lang].intl }, prefs)
-  }, [on, telemetry, view, party, prefs, lang, t])
+    audio.current.tick(active, prefs)
+  }, [on, telemetry, view, party, prefs])
 }

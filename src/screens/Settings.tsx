@@ -101,12 +101,12 @@ export function SettingsScreen({
 
         <section className="panel block">
           <h2>
-            <Glyph name="g-voice" size={18} /> {t('Voice alerts & warnings')}
+            <Glyph name="g-voice" size={18} /> {t('Sound alerts & warnings')}
           </h2>
           <Switch
             on={s.voice?.enabled !== false}
             onChange={(enabled) => setS((o) => ({ ...o, voice: { ...o.voice, enabled } }))}
-            label={t('Sound and voice alerts')}
+            label={t('Sound alerts')}
             hint={t('Missile, pull up, terrain, shields down, helmet / O₂, gear down in flight, BDL overdose.')}
           />
           <Switch

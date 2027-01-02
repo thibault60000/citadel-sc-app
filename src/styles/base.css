@@ -16,7 +16,8 @@ body {
 body.is-hub {
   background: var(--bg);
 }
-body.is-overlay {
+body.is-overlay,
+body.is-obs {
   background: transparent;
   overflow: hidden;
 }

@@ -120,3 +120,13 @@
     ),
     rgba(85, 180, 224, 0.1);
 }
+
+.obs-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+}
+.obs-pick .field {
+  flex: 1 1 180px;
+}

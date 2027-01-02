@@ -37,6 +37,7 @@ const PRESETS: QuickPreset[] = [
   { id: 'salvage', label: 'Salvage', defaultName: 'Salvage', glyph: 'g-salvage' },
   { id: 'mining', label: 'Mining', defaultName: 'Mining', glyph: 'g-drill' },
   { id: 'social', label: 'Social', defaultName: 'Social', glyph: 'g-friends' },
+  { id: 'stats', label: 'Session stats', defaultName: 'Stats', glyph: 'g-coins' },
   { id: 'empty', label: 'Empty tab', defaultName: 'New tab', glyph: 'g-screen' },
 ]
 

@@ -148,15 +148,18 @@ export function holoView(mods: Mods, canvas: HTMLCanvasElement, kind: 'ship' | '
     view.dirty = true
   }
   if (kind === 'body') {
+    // Hidden until the player's own figure has loaded, or failed to: two figures in a row look like a bug.
+    shape.visible = false
     void loadModularPilot(mods, hull.material, depthMat, () => {
       if (alive && modularPilot) refitPilot(modularPilot)
     }).then((mp) => {
-      if (!alive || !mp) {
-        mp?.dispose()
+      if (!alive) return mp?.dispose()
+      if (!mp) {
+        shape.visible = true
+        view.dirty = true
         return
       }
       modularPilot = mp
-      shape.visible = false
       pivot.add(mp.root)
       if (state) mp.update(state.gear, state.wounds, 0)
       refitPilot(mp)

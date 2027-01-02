@@ -6,9 +6,11 @@ import { shortId, type Size } from '@core/components/cockpit/scenes'
 import type { WCtx } from '@core/components/cockpit/widgets'
 import { LANG_INFO } from '@core/i18n/languages'
 import { pageFor, type PhoneLayout, type PhonePage } from '@core/lib/phone'
+import type { Stage } from '@core/lib/party'
 import { useHost } from '../host'
 import { fmt } from '../instruments'
 import { useParty } from '../party'
+import { useSession } from '../session'
 import { APP_NAME, useSettings, useT } from '../store'
 import { useShipKeys, useTelemetry, type Phase } from '../telemetry'
 import { Icon, type T } from '../ui'
@@ -54,9 +56,11 @@ function PageView({ page, skin, room, c, near }: { page: PhonePage; skin: PhoneL
   )
 }
 
-function statusText(t: T, linked: boolean, phase: Phase | undefined): string | null {
+function statusText(t: T, linked: boolean, phase: Phase | undefined, stage: Stage | undefined): string | null {
   if (!linked) return t('PC out of reach, trying again…')
   if (phase === 'locked') return t('The game wants its passphrase: see the PC')
+  if (stage === 'menu') return t('In the main menu')
+  if (stage === 'loading') return t('Loading')
   return phase && phase !== 'streaming' ? t('Waiting for the game') : null
 }
 
@@ -79,6 +83,7 @@ function Pages({ t, phone, hello }: { t: T; phone: PhoneState; hello: NonNullabl
   const tel = useTelemetry({ enabled: true, commands: s.commands, sensitive: false, passive: true })
   const keys = useShipKeys(tel, s.commands, false)
   const party = useParty()
+  const session = useSession()
   const host = useHost()
   useAwake(layout.awake)
 
@@ -122,8 +127,8 @@ function Pages({ t, phone, hello }: { t: T; phone: PhoneState; hello: NonNullabl
     setEditing('add')
   }
 
-  const c: WCtx = { t, f: fmt(s.lang), loc: LANG_INFO[s.lang].intl, v: tel.view, bundle, keys, commands: s.commands, tel, party, host }
-  const status = statusText(t, phone.on, tel.report?.phase)
+  const c: WCtx = { t, f: fmt(s.lang), loc: LANG_INFO[s.lang].intl, v: tel.view, bundle, keys, commands: s.commands, tel, party, session, host }
+  const status = statusText(t, phone.on, tel.report?.phase, party?.stage)
 
   if (editing && room.w > 0)
     return (

@@ -138,6 +138,9 @@ export interface DesktopPlace {
   // For a world, how many places it has.
   places?: number
   armistice?: boolean
+  // Who the contracts of the place send against the player. Missing from bundles before 1.6, like the ores.
+  hostiles?: { faction: string | null; ships: string[]; contracts: number }[]
+  ores?: string[]
 }
 
 export interface DesktopShip {

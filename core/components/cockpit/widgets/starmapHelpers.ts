@@ -86,7 +86,7 @@ export function buildPartyPins(friends: { code: string; handle: string; online: 
 export function buildMissionPins(
   tracked: { title: string; objective?: string | null; giver?: string | null } | null | undefined,
   contracts: { id: string; title: string; objective?: string | null }[] | undefined,
-  fallbackBodyId: string | null,
+  hereSys: SysId,
 ): MissionPinItem[] {
   const all = [
     ...(tracked ? [{ id: 'tracked', title: tracked.title, text: `${tracked.title} ${tracked.objective ?? ''} ${tracked.giver ?? ''}` }] : []),
@@ -94,16 +94,16 @@ export function buildMissionPins(
   ]
   return all.map((m, idx) => {
     const loc = resolveLocation([m.text])
-    const bodyId = loc.body?.id ?? fallbackBodyId ?? 'hurston'
+    const nodeId = loc.poi?.id ?? loc.body?.id ?? null
     return {
       id: `mis-${m.id}-${idx}`,
       label: loc.poi?.name ?? loc.body?.name ?? m.title.slice(0, 22),
       title: m.title,
-      nodeId: loc.poi?.id ?? bodyId,
-      bodyId,
+      nodeId,
+      bodyId: loc.body?.id ?? null,
       lat: loc.poi?.lat ?? 18 - idx * 24,
       lon: loc.poi?.lon ?? -10 + idx * 38,
-      sys: loc.sys as SysId,
+      sys: nodeId ? loc.sys : hereSys,
     }
   })
 }

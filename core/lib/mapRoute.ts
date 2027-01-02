@@ -2,6 +2,7 @@ import {
   BODIES,
   DEFAULT_DRIVE,
   POIS,
+  SYSTEMS,
   type CelestialBody,
   type MapPoi,
   type QuantumDrive,
@@ -52,10 +53,13 @@ export function xyzToLatLon(x: number, y: number, z: number): { lat: number; lon
 
 // The path goes from the system to the room, so the last match is the most precise.
 export function resolveLocation(path: string[]): { sys: SysId; body: CelestialBody | null; poi: MapPoi | null } {
+  // Gateways share their names across systems: the one of the current system comes first.
+  const home = SYSTEMS.find((s) => path[0]?.toLowerCase().startsWith(s.id))?.id
+  const pois = [...POIS].sort((a, b) => Number(b.sys === home) - Number(a.sys === home))
   for (let i = path.length - 1; i >= 0; i--) {
     const seg = path[i]?.toLowerCase().trim()
     if (!seg) continue
-    const poi = POIS.find((p) => seg.includes(p.id) || seg.includes(p.name.toLowerCase()) || p.aliases?.some((a) => seg.includes(a)))
+    const poi = pois.find((p) => seg.includes(p.id) || seg.includes(p.name.toLowerCase()) || p.aliases?.some((a) => seg.includes(a)))
     if (poi) {
       return { sys: poi.sys, body: findBody(poi.body), poi }
     }
@@ -65,6 +69,15 @@ export function resolveLocation(path: string[]): { sys: SysId; body: CelestialBo
   const joined = path.join(' ').toLowerCase()
   const sys: SysId = joined.includes('pyro') ? 'pyro' : joined.includes('nyx') ? 'nyx' : 'stanton'
   return { sys, body: null, poi: null }
+}
+
+// Surface places that are the only armistice zone of their body. There, the game can stop at the body's name.
+const ONLY_ARMISTICE: Record<string, string> = { delamar: 'levski' }
+
+export function locationOf(loc: { path: string[]; armistice: boolean } | null | undefined) {
+  const here = resolveLocation(loc?.path ?? [])
+  if (here.poi || !here.body || !loc?.armistice) return here
+  return { ...here, poi: findPoi(ONLY_ARMISTICE[here.body.id]) }
 }
 
 export function computeRoute(
@@ -123,8 +136,9 @@ export function resolveNode(id: string): RouteNode | null {
       kind: p.kind,
     }
   }
-  const vx = p.x ?? 0
-  const vz = p.z ?? 0
+  const x = p.x ?? 0
+  const z = p.z ?? 0
+  const [vx, vz] = p.drawAt ?? [x, z]
   return {
     id: p.id,
     name: p.name,
@@ -133,7 +147,7 @@ export function resolveNode(id: string): RouteNode | null {
     planetId: null,
     vx,
     vz,
-    pos: [vx * MKM_SCALE, 0, vz * MKM_SCALE],
+    pos: [x * MKM_SCALE, 0, z * MKM_SCALE],
     kind: p.kind,
   }
 }
@@ -223,14 +237,8 @@ const GATE_LINKS: Record<string, { outGate: string; inGate: string; nextSys: Sys
   'pyro->stanton': [{ outGate: 'jp-pyro-stanton', inGate: 'jp-stanton-pyro', nextSys: 'stanton' }],
   'pyro->nyx': [{ outGate: 'jp-pyro-nyx', inGate: 'jp-nyx-pyro', nextSys: 'nyx' }],
   'nyx->pyro': [{ outGate: 'jp-nyx-pyro', inGate: 'jp-pyro-nyx', nextSys: 'pyro' }],
-  'stanton->nyx': [
-    { outGate: 'jp-stanton-pyro', inGate: 'jp-pyro-stanton', nextSys: 'pyro' },
-    { outGate: 'jp-pyro-nyx', inGate: 'jp-nyx-pyro', nextSys: 'nyx' },
-  ],
-  'nyx->stanton': [
-    { outGate: 'jp-nyx-pyro', inGate: 'jp-pyro-nyx', nextSys: 'pyro' },
-    { outGate: 'jp-pyro-stanton', inGate: 'jp-stanton-pyro', nextSys: 'stanton' },
-  ],
+  'stanton->nyx': [{ outGate: 'jp-stanton-nyx', inGate: 'jp-nyx-stanton', nextSys: 'nyx' }],
+  'nyx->stanton': [{ outGate: 'jp-nyx-stanton', inGate: 'jp-stanton-nyx', nextSys: 'stanton' }],
 }
 
 function makeDirectLeg(a: RouteNode, b: RouteNode): RouteLeg {

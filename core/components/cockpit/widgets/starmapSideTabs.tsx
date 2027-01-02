@@ -195,19 +195,19 @@ export function MissionsTab(p: StarMapSideProps) {
         {p.missionPins.map((m) => (
           <li key={m.id} className={p.routeLabel === m.title ? 'is-on' : undefined}>
             <div className="mp-poi-row">
-              <button type="button" className="mp-poi-main" onClick={() => p.onFocusBodyLatLon(m.bodyId, m.lat, m.lon)}>
+              <button type="button" className="mp-poi-main" disabled={!m.nodeId} onClick={() => p.onFocusBodyLatLon(m.bodyId, m.lat, m.lon)}>
                 <div className="mp-li-head">
                   <b>{m.title}</b>
                 </div>
-                <small>
-                  {m.label} · {m.sys.toUpperCase()}
-                </small>
+                <small>{m.nodeId ? `${m.label} · ${m.sys.toUpperCase()}` : t('The game gives no place for it')}</small>
               </button>
-              <div className="mp-poi-btns">
-                <button type="button" className="mp-go-btn" onClick={() => p.onPlotRoute([m.nodeId], m.title)}>
-                  {p.routeLabel === m.title ? t('PLOTTED') : t('ROUTE')}
-                </button>
-              </div>
+              {m.nodeId && (
+                <div className="mp-poi-btns">
+                  <button type="button" className="mp-go-btn" onClick={() => m.nodeId && p.onPlotRoute([m.nodeId], m.title)}>
+                    {p.routeLabel === m.title ? t('PLOTTED') : t('ROUTE')}
+                  </button>
+                </div>
+              )}
             </div>
           </li>
         ))}

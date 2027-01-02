@@ -1,7 +1,6 @@
 // Models are centred, nose along -x, up +y, and fitted in a sphere of radius 1.
 import type { BufferGeometry, Group, Mesh, Object3D, SkinnedMesh } from 'three'
 import { BODY_PARTS, type BodyPart } from '../../../lib/party'
-import { orient } from '../../../lib/ships/hull'
 import { loadThree, type Mods, type Three } from './engine'
 
 function fit(THREE: Three, o: Object3D) {
@@ -31,7 +30,8 @@ async function parse({ THREE, GLTFLoader, DRACOLoader, toCreasedNormals }: Mods,
       const m = o as Mesh
       if (m.isMesh && !m.geometry.attributes.normal) m.geometry = toCreasedNormals(m.geometry, Math.PI / 6)
     })
-    orient(THREE, model)
+    // Every ship file has its nose along -z. Guessing it from the shape got some hulls sideways.
+    model.rotation.y = Math.PI / 2
     return fit(THREE, model)
   } finally {
     draco.dispose()

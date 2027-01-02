@@ -8,6 +8,8 @@ export interface Device {
   name: string
   seen: number
   connected: boolean
+  // The browser sources of a streaming program.
+  obs?: boolean
 }
 
 export interface Status {

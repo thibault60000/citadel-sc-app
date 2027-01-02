@@ -74,7 +74,8 @@ export const CATEGORIES: CatDef[] = [
     glyph: 'g-map',
     tone: 'amber',
     subs: [
-      { id: 'nav', name: 'Map & missions', ids: ['starMap', 'whereami', 'contract'] },
+      { id: 'nav', name: 'Map & missions', ids: ['starMap', 'whereami', 'contract', 'drops'] },
+      { id: 'money', name: 'Money & session', ids: ['wallet', 'session', 'ledger', 'history'] },
       { id: 'trades', name: 'Mining & scan', ids: ['mining', 'miningScan', 'refinery', 'salvage', 'scanning'] },
     ],
   },

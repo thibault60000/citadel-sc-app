@@ -3,6 +3,7 @@ use super::network::{host_allowed, is_local, origin_allowed};
 use super::pairing::{hex, random, redeem};
 use super::{clean_name, Device, Phones, Room};
 use crate::party::Watch;
+use crate::session::{Edit, Journal};
 use crate::store;
 use crate::telemetry::Telemetry;
 use axum::extract::{ConnectInfo, DefaultBodyLimit, Path, Query, Request, State};
@@ -48,6 +49,7 @@ fn router(app: AppHandle) -> Router {
         .route("/api/actions", get(actions))
         .route("/api/trigger", post(trigger))
         .route("/api/stream", get(stream))
+        .route("/api/session", get(session).post(session_edit))
         .route("/api/cache/{name}", get(cache))
         .route("/api/{*rest}", get(|| async { StatusCode::NOT_FOUND }))
         .fallback(get(asset))
@@ -136,7 +138,7 @@ async fn pair(State(app): State<AppHandle>, h: HeaderMap, Json(b): Json<PairBody
         .unwrap()
         .devices
         .iter()
-        .filter(|d| d.name == name)
+        .filter(|d| d.name == name && !d.obs)
         .max_by_key(|d| d.seen)
         .cloned();
     let d = Device {
@@ -146,6 +148,7 @@ async fn pair(State(app): State<AppHandle>, h: HeaderMap, Json(b): Json<PairBody
         seen: now_ms(),
         tall: before.as_ref().and_then(|d| d.tall),
         wide: before.as_ref().and_then(|d| d.wide),
+        obs: false,
         layout: before.map_or(Value::Null, |d| d.layout),
     };
     let answer = json!({ "key": format!("{}.{}", d.id, d.key) });
@@ -225,6 +228,27 @@ async fn party(State(app): State<AppHandle>, h: HeaderMap) -> Response {
     Json(app.state::<Watch>().now()).into_response()
 }
 
+async fn session(State(app): State<AppHandle>, h: HeaderMap) -> Response {
+    if known(&app, &h).is_none() {
+        return refused();
+    }
+    Json(app.state::<Journal>().now()).into_response()
+}
+
+async fn session_edit(
+    State(app): State<AppHandle>,
+    h: HeaderMap,
+    Json(edit): Json<Edit>,
+) -> Response {
+    // The history is only erased from the PC.
+    match known(&app, &h) {
+        Some(d) if !d.obs && !matches!(edit, Edit::Forget) => {
+            Json(app.state::<Journal>().edit(edit)).into_response()
+        }
+        _ => refused(),
+    }
+}
+
 async fn actions(State(app): State<AppHandle>, h: HeaderMap) -> Response {
     if known(&app, &h).is_none() {
         return refused();
@@ -253,7 +277,7 @@ async fn trigger(
     let no = |status: &str| {
         Json(json!({ "ok": false, "status": status, "message": "" })).into_response()
     };
-    if !may_press(&app, &settings(&app)) {
+    if d.obs || !may_press(&app, &settings(&app)) {
         return no("BLOCKED");
     }
     // Sensitive actions stay on the PC, whatever its settings allow there.

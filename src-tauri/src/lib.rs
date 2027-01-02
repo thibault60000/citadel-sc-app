@@ -12,6 +12,7 @@ mod overlay;
 mod panel;
 mod party;
 mod phones;
+mod session;
 mod store;
 mod telemetry;
 mod tray;
@@ -102,6 +103,8 @@ pub fn run() {
             commands::telemetry_schema,
             commands::telemetry_record,
             commands::party_state,
+            commands::session_state,
+            commands::session_edit,
             commands::keys_configure,
             commands::keys_bindings,
             commands::keys_press,
@@ -117,6 +120,7 @@ pub fn run() {
             commands::phone_pages,
             commands::phone_put_pages,
             commands::phone_remove,
+            commands::obs_link,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Citadel");
@@ -126,6 +130,7 @@ fn setup(app: &App) -> tauri::Result<()> {
     let handle = app.handle();
     store::forget_old(handle);
     let hub = phones::Hub::new();
+    app.manage(session::Journal::load(handle));
     app.manage(telemetry::Telemetry::start(handle, hub.clone()));
     app.manage(party::Watch::default());
     party::start(handle, hub.clone());

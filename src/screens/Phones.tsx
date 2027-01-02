@@ -15,7 +15,7 @@ export function Phones({ t, onArrange }: { t: T; onArrange: (id: string) => void
 
   useEffect(() => {
     if (!before || !st) return
-    const fresh = st.devices.find((d) => !before.includes(d.id))
+    const fresh = st.devices.find((d) => !d.obs && !before.includes(d.id))
     if (fresh) {
       setAdded(fresh.id)
       setBefore(null)
@@ -26,11 +26,12 @@ export function Phones({ t, onArrange }: { t: T; onArrange: (id: string) => void
   useEffect(() => () => void invoke('phones_pair_stop').catch(() => {}), [])
 
   if (!st) return null
+  const devices = st.devices.filter((d) => !d.obs)
   const set = (p: Partial<Pick<Status, 'enabled' | 'port' | 'commands'>>) =>
     ask('phones_set', { enabled: st.enabled, port: st.port, commands: st.commands, ...p })
   const add = () => {
     setAdded(null)
-    setBefore(st.devices.map((d) => d.id))
+    setBefore(devices.map((d) => d.id))
     ask('phones_pair')
   }
   const stop = () => {
@@ -47,14 +48,14 @@ export function Phones({ t, onArrange }: { t: T; onArrange: (id: string) => void
     <>
       <div className="scrs-head">
         <p className="label">{t('Phones and tablets')}</p>
-        {st.devices.length > 0 && (
+        {devices.length > 0 && (
           <span className="muted small mono">
-            {st.devices.length} / {MAX}
+            {devices.length} / {MAX}
           </span>
         )}
         <div className="grow" />
-        {(st.devices.length > 0 || st.code) && (
-          <button className="btn btn--sm" onClick={add} disabled={!!st.code || st.devices.length >= MAX}>
+        {(devices.length > 0 || st.code) && (
+          <button className="btn btn--sm" onClick={add} disabled={!!st.code || devices.length >= MAX}>
             + {t('Add a phone')}
           </button>
         )}
@@ -69,7 +70,7 @@ export function Phones({ t, onArrange }: { t: T; onArrange: (id: string) => void
       {st.code ? (
         <AddOne t={t} st={st} onStop={stop} />
       ) : (
-        !st.devices.length && (
+        !devices.length && (
           <button className="scrs-empty" onClick={add}>
             <Glyph name="g-phone" size={40} />
             <strong>{t('Your widgets on your phone')}</strong>
@@ -78,7 +79,7 @@ export function Phones({ t, onArrange }: { t: T; onArrange: (id: string) => void
         )
       )}
 
-      {st.devices.length > 0 && (
+      {devices.length > 0 && (
         <section className="scrs-card">
           <Switch
             on={st.enabled}
@@ -94,7 +95,7 @@ export function Phones({ t, onArrange }: { t: T; onArrange: (id: string) => void
             hint={t('Landing gear, lights, power… Ejecting and other serious actions stay on the PC.')}
           />
           <ul className="phs-list">
-            {st.devices.map((d) => (
+            {devices.map((d) => (
               <Row key={d.id} t={t} d={d} lang={s.lang} fresh={added === d.id} ask={ask} onArrange={() => onArrange(d.id)} />
             ))}
           </ul>

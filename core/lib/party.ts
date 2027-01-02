@@ -27,7 +27,11 @@ export interface LogEvent {
   text: string
 }
 
+export type Stage = 'off' | 'menu' | 'loading' | 'playing'
+
 export interface Party {
+  // Missing from older apps.
+  stage?: Stage
   playing: boolean
   grouped: boolean
   since: number | null
@@ -36,6 +40,11 @@ export interface Party {
   // Only the game can answer it.
   invite: { from: string; at: number } | null
   invitedBy: string | null
+  // Others in the crew channel of the ship.
+  crew?: string[]
+  // Null until the game says so.
+  monitored?: boolean | null
+  private?: boolean
   // Owners of the ships the player boarded, latest first.
   seen: { name: string; ship: string; at: number }[]
   // Worst first.
@@ -51,12 +60,16 @@ export interface Party {
 }
 
 export const demoParty = (now: number): Party => ({
+  stage: 'playing',
   playing: true,
   grouped: true,
   since: now - 42 * 60_000,
   near: 3,
   invite: null,
   invitedBy: 'Nova_Reyes',
+  crew: ['Kestrel-77'],
+  monitored: true,
+  private: false,
   seen: [
     { name: 'Nova_Reyes', ship: 'RSI Constellation Andromeda', at: now - 12 * 60_000 },
     { name: 'Kestrel-77', ship: 'Drake Cutlass Black', at: now - 38 * 60_000 },

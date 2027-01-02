@@ -4,6 +4,7 @@ import {
   decodeMarkerCode,
   findBody,
   findPoi,
+  locationOf,
   resolveLocation,
   xyzToLatLon,
   type CustomMarker,
@@ -33,7 +34,8 @@ import { useRoutePlanner } from './useRoutePlanner'
 export function StarMap({ c, room }: { c: WCtx; room: Room }) {
   const locPath = c.v.player?.location?.path
   const path = useMemo(() => locPath ?? [], [locPath])
-  const here = useMemo(() => resolveLocation(path), [path])
+  const armistice = c.v.player?.location?.armistice ?? false
+  const here = useMemo(() => locationOf({ path, armistice }), [path, armistice])
   const qtDest = useMemo(() => {
     const dst = c.v.ship?.quantum?.destination ?? c.party?.navTarget
     return dst ? resolveLocation([dst]) : null
@@ -66,6 +68,7 @@ export function StarMap({ c, room }: { c: WCtx; room: Room }) {
   const [mkCode, setMkCode] = useState('')
   const [toast, setToast] = useState<string | null>(null)
   const [pins, setPins] = useState<MapMarkerPin[]>([])
+  const [ready, setReady] = useState(false)
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pinsRef = useRef<HTMLDivElement>(null)
@@ -78,11 +81,8 @@ export function StarMap({ c, room }: { c: WCtx; room: Room }) {
   useEffect(() => {
     if (!userNavigated && openGlobe && here.body && focusBodyId !== here.body.id) {
       setFocusBodyId(here.body.id)
-      if (here.poi?.lat !== undefined && here.poi?.lon !== undefined) {
-        setTimeout(() => ctrlRef.current?.focusLatLon(here.poi!.lat!, here.poi!.lon!), 80)
-      }
     }
-  }, [openGlobe, here.body, here.poi, focusBodyId, userNavigated])
+  }, [openGlobe, here.body, focusBodyId, userNavigated])
 
   const focusStation = findPoi(focusStationId)
   const focusBody = findBody(focusBodyId)
@@ -98,10 +98,7 @@ export function StarMap({ c, room }: { c: WCtx; room: Room }) {
   }
 
   const partyPins = useMemo(() => buildPartyPins(social.snap.friends), [social.snap.friends])
-  const missionPins = useMemo(
-    () => buildMissionPins(c.v.player?.contract, c.party?.contracts, here.body?.id ?? null),
-    [c.v.player?.contract, c.party?.contracts, here.body],
-  )
+  const missionPins = useMemo(() => buildMissionPins(c.v.player?.contract, c.party?.contracts, here.sys), [c.v.player?.contract, c.party?.contracts, here.sys])
   const dangerPins = useMemo(() => buildDangerPins(social.snap.dangers, here.body?.id ?? null), [social.snap.dangers, here.body])
 
   const planner = useRoutePlanner({
@@ -131,7 +128,10 @@ export function StarMap({ c, room }: { c: WCtx; room: Room }) {
       if (!dead) setPins(nextPins)
     }).then((ctrl) => {
       if (dead) ctrl?.dispose()
-      else ctrlRef.current = ctrl
+      else {
+        ctrlRef.current = ctrl
+        setReady(!!ctrl)
+      }
     })
     return () => {
       dead = true
@@ -148,6 +148,7 @@ export function StarMap({ c, room }: { c: WCtx; room: Room }) {
       focusStationId,
       hereBodyId: here.body?.id ?? null,
       hereLatLon,
+      herePoiId: here.poi?.id ?? null,
       targetBodyId: qtDest?.body?.id ?? null,
       targetPoiId: finalDestId ?? qtDest?.poi?.id ?? null,
       routeLegs: activeLegs,
@@ -165,6 +166,8 @@ export function StarMap({ c, room }: { c: WCtx; room: Room }) {
     focusBodyId,
     focusStationId,
     here.body,
+    here.poi,
+    ready,
     hereLatLon,
     qtDest,
     finalDestId,
@@ -177,6 +180,13 @@ export function StarMap({ c, room }: { c: WCtx; room: Room }) {
     markers,
     dangerPins,
   ])
+
+  // Turns the globe to the player. Runs after setInput, which resets the camera when the body changes.
+  useEffect(() => {
+    const poi = here.poi
+    if (!ready || userNavigated || !poi || poi.body !== focusBodyId || poi.lat === undefined || poi.lon === undefined) return
+    ctrlRef.current?.focusLatLon(poi.lat, poi.lon)
+  }, [ready, userNavigated, here.poi, focusBodyId])
 
   const visiblePois = useMemo(() => filterVisiblePois(query, focusBody?.id ?? null, sys), [query, focusBody, sys])
 

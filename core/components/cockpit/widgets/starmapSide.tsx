@@ -23,7 +23,8 @@ export interface MissionPinItem {
   id: string
   label: string
   title: string
-  nodeId: string
+  // Null when the contract names no place of the map.
+  nodeId: string | null
   bodyId: string | null
   lat: number
   lon: number

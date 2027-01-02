@@ -6,7 +6,8 @@ import { GlyphSprite } from '@core/components/cockpit/glyphs'
 import { OVERLAY_ID } from '@core/lib/scene'
 import { Identify } from './screen/Identify'
 import { ScreenWindow } from './screen/ScreenWindow'
-import { bootPhone, PHONE } from './phone/link'
+import { bootPhone, OBS, OBS_SKIN, PHONE } from './phone/link'
+import { Obs } from './phone/Obs'
 import { Phone } from './phone/Phone'
 import { Hub } from './screens/Hub'
 import { translate } from '@core/i18n'
@@ -30,6 +31,7 @@ const panel = label.startsWith('panel-')
 const identify = label.startsWith('identify-')
 
 function bodyClass(): string {
+  if (OBS) return 'is-obs'
   if (PHONE) return 'is-phone'
   if (label === OVERLAY_ID) return 'is-overlay'
   if (display || panel) return 'is-display'
@@ -38,6 +40,7 @@ function bodyClass(): string {
 document.body.classList.add(bodyClass())
 
 function Root() {
+  if (OBS) return <Obs widget={OBS} skin={OBS_SKIN} />
   if (PHONE) return <Phone />
   if (label === OVERLAY_ID) return <ScreenWindow id={OVERLAY_ID} />
   if (display) return <ScreenWindow id={label.slice('display-'.length)} />

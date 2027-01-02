@@ -12,7 +12,9 @@ import { Friends } from './social'
 import { StarMap } from './starmap'
 import { MiningScan, RefineryOrders, ServerHealth } from './trades'
 import { TradePad, Tuning } from './pads'
-import { Env, Vitals, Zone } from './person'
+import { Env, Vitals } from './person'
+import { Drops, Zone } from './zone'
+import { History, Ledger, SessionStats, Wallet } from './money'
 import { Clock, Link, Perf, Value } from './session'
 import { BodyHolo, ShipHolo } from './holo'
 import { GroundArmor, GroundControls, GroundMining, GroundSpeed, GroundStrip } from './ground'
@@ -287,7 +289,7 @@ export const WIDGETS: WidgetDef[] = [
   { id: 'quad', name: 'Four gauges', short: 'Health', glyph: 'g-heart', family: 'person', min: [110, 72], start: [380, 130], Draw: Quad },
   { id: 'readout', name: 'Environment readout', short: 'Readout', glyph: 'g-air', family: 'person', min: [140, 72], start: [280, 170], Draw: Readout },
   { id: 'env', name: 'Surroundings', short: 'Air', glyph: 'g-air', family: 'person', min: [100, 76], start: [220, 120], Draw: Env },
-  { id: 'zone', name: 'Zone (armistice, CrimeStat)', short: 'Zone', glyph: 'g-peace', family: 'person', min: [100, 64], start: [220, 90], Draw: Zone },
+  { id: 'zone', name: 'Zone, law and threats', short: 'Zone', glyph: 'g-peace', family: 'person', min: [100, 64], start: [300, 250], Draw: Zone },
   {
     id: 'headset',
     name: 'Helmet and VR',
@@ -298,6 +300,11 @@ export const WIDGETS: WidgetDef[] = [
     start: [260, 110],
     Draw: ({ c, room }) => <TradePad c={c} room={room} trade="headset" />,
   },
+  { id: 'session', name: 'Session stats', short: 'Session', glyph: 'g-pulse', family: 'session', min: [110, 52], start: [360, 170], Draw: SessionStats },
+  { id: 'wallet', name: 'Wallet', short: 'Wallet', glyph: 'g-coins', family: 'session', min: [96, 44], start: [260, 200], Draw: Wallet },
+  { id: 'ledger', name: 'Session journal', short: 'Journal', glyph: 'g-file', family: 'session', min: [150, 60], start: [360, 260], Draw: Ledger },
+  { id: 'history', name: 'Past sessions', short: 'History', glyph: 'g-signal', family: 'session', min: [150, 84], start: [420, 260], Draw: History },
+  { id: 'drops', name: 'Blueprint chances', short: 'Blueprints', glyph: 'g-blueprint', family: 'session', min: [140, 56], start: [280, 240], Draw: Drops },
   { id: 'group', name: 'Group', short: 'Group', glyph: 'g-group', family: 'session', min: [120, 64], start: [260, 200], Draw: Group },
   {
     id: 'friends',

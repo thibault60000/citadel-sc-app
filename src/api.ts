@@ -186,8 +186,6 @@ export interface Channel {
   version: string | null
 }
 
-export const mainChannel = (list: Channel[]) => list.find((c) => c.name === 'LIVE') ?? list[0]
-
 export const detectGame = () => invoke<Channel[]>('detect_game')
 export const channelsIn = (dir: string) => invoke<Channel[]>('channels_in', { dir })
 export const channelInfo = (dir: string) => invoke<Channel>('channel_info', { dir })

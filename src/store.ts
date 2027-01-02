@@ -8,7 +8,7 @@ import { translate, type Vars } from '@core/i18n'
 import { isLang, type Lang } from '@core/i18n/languages'
 import type { ArrivalPrefs } from '@core/lib/arrival'
 import type { SavedScene, Screen } from '@core/lib/scene'
-import type { VoicePrefs } from '@core/lib/warnings'
+import type { AlertPrefs } from '@core/lib/warnings'
 import { subscribe } from './events'
 import { LAYOUT_VERSION, migrateSettings } from './settings-migration'
 
@@ -33,10 +33,14 @@ export interface Settings {
   hideCapture?: boolean
   // Windows only: keeps the cursor on the primary monitor.
   cockpitLock?: boolean
-  voice?: Partial<VoicePrefs>
+  voice?: Partial<AlertPrefs>
   social?: boolean
+  // The time, date and group on the screens while in the main menu. On unless false.
+  menuClock?: boolean
   onboarded?: boolean
   layoutVersion?: number
+  // The Stats tab was offered once to those who already had tabs.
+  statsTab?: boolean
 }
 
 const browserLang = (): Lang => {
@@ -55,6 +59,7 @@ const DEFAULT_SETTINGS: Settings = {
   commands: false,
   sensitive: false,
   layoutVersion: LAYOUT_VERSION,
+  statsTab: true,
 }
 
 const SETTINGS_KEY = 'cit.settings'

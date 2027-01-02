@@ -65,19 +65,3 @@ export function Env({ c }: { c: WCtx }) {
   }
   return <Fit cell={[96, 34]} gap={4} items={items} />
 }
-
-export function Zone({ c, room }: { c: WCtx; room: Room }) {
-  const p = c.v.player
-  if (!p) return <Idle glyph="g-peace" />
-  const stars = Array.from({ length: 5 }, (_, i) => i < p.crimeStat)
-  return (
-    <div className={room.wide ? 'wd-cols' : 'wd-rows'}>
-      <Tile glyph="g-peace" state={p.location?.armistice ? 'info' : 'off'} title={c.t('Armistice zone')} />
-      <div className={`wd-stars${p.crimeStat ? ' is-wanted' : ''}`} role="meter" aria-label="CrimeStat" aria-valuenow={p.crimeStat}>
-        {stars.map((on, i) => (
-          <i key={i} className={on ? 'is-on' : undefined} />
-        ))}
-      </div>
-    </div>
-  )
-}

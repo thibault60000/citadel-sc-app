@@ -9,6 +9,8 @@
 //   &tab=screens|search|settings   first tab of the hub; for the overlay, the id of a default tab
 //   &setup=1                  onboarding not done yet (with &telemetry=locked: the passphrase step)
 //   &telemetry=…              state of the game link (see telemetry-sample.ts)
+//   &stage=menu|loading|off   where the player is (default: playing)
+//   &alone=1                  not in a group
 //   &phones=1                 two paired devices on the hub (see phones-hub.ts)
 //   &commands=0 &sensitive=1 &social=0   settings
 //   &tpl=<template>           a single overlay layout, with &skin, &ground, &margin, &borderless=1, &notitles=1,
@@ -18,7 +20,8 @@
 //   &saves={json}             saved layouts
 import { mockIPC, mockWindows } from '@tauri-apps/api/mocks'
 import { defaultTabsFor, templateFor, type Template } from '@core/components/cockpit/scenes'
-import { demoParty } from '@core/lib/party'
+import { demoParty, type Stage } from '@core/lib/party'
+import { demoSession } from '@core/lib/session'
 import { lookFor, OVERLAY_ID } from '@core/lib/scene'
 import { LAYOUT_VERSION } from '../settings-migration'
 import { phonesIpc } from './phones-hub'
@@ -120,7 +123,16 @@ if (win !== 'phone')
         case 'panel_status':
           return { state: 'live', detail: '', w: 1920, h: 440, turned: false, fps: 20 }
         case 'party_state':
-          return demoParty(Date.now())
+          return {
+            ...demoParty(Date.now()),
+            stage: (q.get('stage') ?? 'playing') as Stage,
+            ...(q.get('alone') === '1' ? { grouped: false, since: null, near: 0, invitedBy: null, crew: [], seen: [] } : {}),
+          }
+        case 'session_state':
+        case 'session_edit':
+          return demoSession(Date.now())
+        case 'obs_link':
+          return 'http://127.0.0.1:2946/#k=demo.key'
         case 'keys_configure':
         case 'window_hide_capture':
           return null

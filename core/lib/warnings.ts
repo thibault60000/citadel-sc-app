@@ -9,7 +9,6 @@ export interface WarningDef {
   id: WarningId
   level: 'critical' | 'major' | 'minor'
   label: string
-  say: string
   gap: number
   once?: boolean
 }
@@ -19,49 +18,39 @@ export const WARNINGS: WarningDef[] = [
     id: 'incoming',
     level: 'critical',
     label: 'INCOMING MISSILE',
-    say: 'Incoming missile! Flares!',
     gap: 3,
   },
-  { id: 'pull', level: 'critical', label: 'PULL UP', say: 'Pull up! Pull up!', gap: 2.5 },
+  { id: 'pull', level: 'critical', label: 'PULL UP', gap: 2.5 },
   {
     id: 'oxygen',
     level: 'critical',
     label: 'HELMET / OXYGEN',
-    say: 'Oxygen alert. Check your helmet.',
     gap: 4.5,
   },
   {
     id: 'overdose',
     level: 'critical',
     label: 'MEDICAL OVERDOSE',
-    say: 'Medical overdose. Stop healing.',
     gap: 8,
   },
-  { id: 'lock', level: 'major', label: 'MISSILE LOCK', say: 'Missile lock.', gap: 6 },
-  { id: 'shields', level: 'major', label: 'SHIELDS DOWN', say: 'Shields down.', gap: 12 },
-  { id: 'terrain', level: 'major', label: 'TERRAIN CLOSE', say: 'Terrain.', gap: 10, once: true },
-  { id: 'radar', level: 'minor', label: 'RADAR LOCK', say: 'Radar lock.', gap: 10, once: true },
-  { id: 'hull', level: 'major', label: 'HULL CRITICAL', say: 'Hull critical.', gap: 15 },
-  { id: 'gear', level: 'minor', label: 'GEAR DOWN IN FLIGHT', say: 'Retract landing gear.', gap: 12 },
+  { id: 'lock', level: 'major', label: 'MISSILE LOCK', gap: 6 },
+  { id: 'shields', level: 'major', label: 'SHIELDS DOWN', gap: 12 },
+  { id: 'terrain', level: 'major', label: 'TERRAIN CLOSE', gap: 10, once: true },
+  { id: 'radar', level: 'minor', label: 'RADAR LOCK', gap: 10, once: true },
+  { id: 'hull', level: 'major', label: 'HULL CRITICAL', gap: 15 },
+  { id: 'gear', level: 'minor', label: 'GEAR DOWN IN FLIGHT', gap: 12 },
   {
     id: 'rrr',
     level: 'minor',
     label: 'RRR REMINDER',
-    say: 'Need to repair, rearm, or refuel?',
     gap: 600,
     once: true,
   },
 ]
 
-interface Voice {
-  t: (text: string) => string
-  locale: string
-}
-
-export interface VoicePrefs {
+export interface AlertPrefs {
   enabled: boolean
   tones: boolean
-  speech: boolean
   volume: number // From 0 to 100.
   pace: 'calm' | 'normal' | 'urgent'
   repeat: 'once' | 'less' | 'steady' | 'more'
@@ -70,10 +59,9 @@ export interface VoicePrefs {
   muted: Partial<Record<WarningId, boolean>>
 }
 
-export const DEFAULT_VOICE_PREFS: VoicePrefs = {
+export const DEFAULT_ALERT_PREFS: AlertPrefs = {
   enabled: true,
   tones: true,
-  speech: true,
   volume: 80,
   pace: 'normal',
   repeat: 'steady',
@@ -222,7 +210,7 @@ export function evaluateWarnings(
   v: TelemetryView,
   party: Party | null | undefined,
   tr: WarningTracker,
-  prefs: Pick<VoicePrefs, 'lowFly' | 'rrrCheck'>,
+  prefs: Pick<AlertPrefs, 'lowFly' | 'rrrCheck'>,
   nowMs = Date.now(),
 ): WarningId[] {
   const active = new Set<WarningId>()
@@ -270,7 +258,6 @@ export function topThreat(active: WarningId[]): ActiveThreat | null {
 export class CockpitAudio {
   private ctx: AudioContext | null = null
   private nextAt = new Map<WarningId, number>()
-  private speaking: WarningId | null = null
 
   private beep(level: WarningDef['level'], vol: number) {
     if (typeof window === 'undefined' || !window.AudioContext) return
@@ -296,28 +283,8 @@ export class CockpitAudio {
     }
   }
 
-  speak(def: WarningDef, voice: Voice, prefs: VoicePrefs) {
-    const vol = Math.max(0.05, Math.min(1, prefs.volume / 100))
-    if (prefs.tones) this.beep(def.level, vol)
-    if (!prefs.speech || typeof speechSynthesis === 'undefined') return
-    try {
-      speechSynthesis.cancel()
-      const u = new SpeechSynthesisUtterance(voice.t(def.say))
-      u.lang = voice.locale
-      u.rate = prefs.pace === 'urgent' ? 1.18 : prefs.pace === 'calm' ? 0.96 : 1.08
-      u.volume = vol
-      this.speaking = def.id
-      u.onend = u.onerror = () => {
-        if (this.speaking === def.id) this.speaking = null
-      }
-      speechSynthesis.speak(u)
-    } catch {
-      this.speaking = null
-    }
-  }
-
-  tick(active: WarningId[], voice: Voice, prefs: VoicePrefs) {
-    if (!prefs.enabled) return
+  tick(active: WarningId[], prefs: AlertPrefs) {
+    if (!prefs.enabled || !prefs.tones) return
     const now = performance.now() / 1000
     const paceMul = prefs.pace === 'urgent' ? 0.6 : prefs.pace === 'calm' ? 1.6 : 1
     const repMul = prefs.repeat === 'more' ? 0.75 : prefs.repeat === 'less' ? 1.6 : 1
@@ -331,12 +298,7 @@ export class CockpitAudio {
       if (!def) continue
       const due = this.nextAt.get(id) ?? 0
       if (now < due) continue
-      if (this.speaking) {
-        const curIdx = WARNINGS.findIndex((w) => w.id === this.speaking)
-        const nextIdx = WARNINGS.findIndex((w) => w.id === id)
-        if (curIdx >= 0 && curIdx <= nextIdx) continue
-      }
-      this.speak(def, voice, prefs)
+      this.beep(def.level, Math.max(0.05, Math.min(1, prefs.volume / 100)))
       this.nextAt.set(id, prefs.repeat === 'once' || def.once ? Infinity : now + Math.max(1.5, def.gap * paceMul * repMul))
       break
     }

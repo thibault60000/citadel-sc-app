@@ -1,6 +1,6 @@
 [package]
 name = "citadel"
-version = "1.5.3"
+version = "1.6.0"
 description = "Citadel MFD: Star Citizen cockpit instruments for your desktop"
 edition = "2021"
 license = "MIT"

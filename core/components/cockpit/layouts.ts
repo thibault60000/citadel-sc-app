@@ -143,7 +143,8 @@ const SHIP_DEFAULT: Layout = [
 
 const MAP_PAGE: Layout = [
   ['whereami', 0, 0, 13, 4, 'always'],
-  ['contract', 0, 4, 13, 14, 'always'],
+  ['contract', 0, 4, 13, 8, 'always'],
+  ['drops', 0, 12, 13, 6, 'always'],
   ['group', 0, 18, 13, 9, 'always'],
   ['starMap', 13, 0, 35, 21, 'always'],
   ['eventLog', 13, 21, 22, 6, 'always'],
@@ -237,7 +238,17 @@ const SOCIAL: Layout = [
   ['contract', 28, 18, 20, 9, 'always'],
 ]
 
-export type Template = 'ship' | 'hud' | 'cockpit' | 'panel' | 'controls' | 'mfdQuad' | 'tactical' | 'map' | 'ground' | 'foot' | 'salvage' | 'mining' | 'social'
+const STATS: Layout = [
+  ['session', 0, 0, 30, 8, 'always'],
+  ['wallet', 30, 0, 18, 12, 'always'],
+  ['ledger', 0, 8, 18, 19, 'always'],
+  ['zone', 30, 12, 9, 15, 'always'],
+  ['drops', 39, 12, 9, 15, 'always'],
+  ['history', 18, 8, 12, 19, 'always'],
+]
+
+export type Template =
+  'ship' | 'hud' | 'cockpit' | 'panel' | 'controls' | 'mfdQuad' | 'tactical' | 'map' | 'ground' | 'foot' | 'salvage' | 'mining' | 'social' | 'stats'
 
 export const LAYOUTS: Record<Template, Layout> = {
   ship: SHIP_DEFAULT,
@@ -253,4 +264,5 @@ export const LAYOUTS: Record<Template, Layout> = {
   salvage: SALVAGE,
   mining: MINING,
   social: SOCIAL,
+  stats: STATS,
 }

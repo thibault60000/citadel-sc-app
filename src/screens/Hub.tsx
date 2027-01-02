@@ -3,7 +3,8 @@ import { invoke } from '@tauri-apps/api/core'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { Glyph } from '@core/components/cockpit/glyphs'
 import type { DesktopBundle } from '@core/lib/pack'
-import { channelInfo, detectGame, loadBundle, mainChannel, type Channel } from '../api'
+import { channelInfo, detectGame, loadBundle, type Channel } from '../api'
+import { replacementFor } from '../channel'
 import { usePassphrase, verdict } from '../cockpit/Passphrase'
 import { APP_NAME, useSettings, useT } from '../store'
 import { useTelemetry } from '../telemetry'
@@ -53,7 +54,8 @@ export function Hub() {
   const findGame = async () => {
     const list = await detectGame()
     setFound(list)
-    if (!s.channel && list.length) setS((o) => ({ ...o, channel: mainChannel(list).dir }))
+    const next = replacementFor(s.channel ? await channelInfo(s.channel) : null, list)
+    if (next) setS((o) => (o.channel === s.channel ? { ...o, channel: next.dir } : o))
   }
   useEffect(() => {
     void findGame()

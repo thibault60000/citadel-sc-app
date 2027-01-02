@@ -79,16 +79,17 @@ test('plans a fast route and a quiet one that drops out of the lane', () => {
   assert.ok(opts[1].totalMkm > opts[0].totalMkm)
 })
 
-test('chains jump gates from Stanton to Nyx, and a bigger drive is faster', () => {
+test('jumps straight from Stanton to Nyx, and a bigger drive is faster', () => {
   const opts = planRoutes(['crusader', 'levski'])
   assert.ok(opts.length >= 1)
   const jumps = opts[0].legs.filter((l) => l.jump)
-  assert.equal(jumps.length, 2)
-  assert.equal(opts[0].hasPyro, true)
+  assert.equal(jumps.length, 1)
+  assert.equal(opts[0].hasPyro, false)
 
   const atlas = QT_DRIVES.find((d) => d.name === 'Atlas')!
   const erebos = QT_DRIVES.find((d) => d.name === 'Erebos')!
-  assert.ok(routeTimeSec(opts[0].legs, erebos) < routeTimeSec(opts[0].legs, atlas))
+  const [long] = planRoutes(['microtech', 'terminus'])
+  assert.ok(routeTimeSec(long.legs, erebos) < routeTimeSec(long.legs, atlas))
 })
 
 test('supports multi-stop routes and flags dangers on route', () => {

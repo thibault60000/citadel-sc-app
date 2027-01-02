@@ -1,27 +1,30 @@
 // Optional models of the player's own armour, served from /pilot/. They are not part of this repository.
 import type { Group, Material, Mesh, Object3D } from 'three'
 import type { Mods, Three } from './engine'
-import { loadPilotIndex, resolveGun, resolveItem, SLOTS, type PilotGearInput, type SlotKey } from './pilotIndex'
+import { defaultFit, fitGear, HANDS, hookOf, loadPilotIndex, type Fitted, type PieceKind, type PilotGearInput, type Placement } from './pilotIndex'
 
 export type { PilotGearInput } from './pilotIndex'
 
 // Indices follow BODY_PARTS.
-const NAME_TO_PART: Record<string, number> = {
-  head: 0,
-  torso: 1,
-  armL: 2,
-  armR: 3,
-  legL: 4,
-  legR: 5,
-}
+const NAME_TO_PART: Record<string, number> = { head: 0, torso: 1, armL: 2, armR: 3, legL: 4, legR: 5 }
 
-const SLOT_TO_PART: Record<SlotKey, number> = {
-  helmet: 0,
-  torso: 1,
-  undersuit: 1,
-  backpack: 1,
-  arms: 2,
-  legs: 4,
+// What a piece covers. Carried items have no body part: a wound never lights them.
+const COVERS: Record<PieceKind, { part: number; split: boolean }> = {
+  helmet: { part: 0, split: false },
+  hat: { part: 0, split: false },
+  hair: { part: 0, split: false },
+  torso: { part: 1, split: false },
+  undersuit: { part: 1, split: true },
+  shirt: { part: 1, split: true },
+  jacket: { part: 1, split: true },
+  arms: { part: 2, split: true },
+  gloves: { part: 2, split: true },
+  legs: { part: 4, split: true },
+  pants: { part: 4, split: true },
+  shoes: { part: 4, split: true },
+  backpack: { part: -1, split: false },
+  gun: { part: -1, split: false },
+  part: { part: -1, split: false },
 }
 
 // Splits a piece worn on both sides, and an undersuit into its limbs. In metres, feet at the origin.
@@ -56,6 +59,10 @@ export interface ModularPilot {
   dispose(): void
 }
 
+// Used when the suit names no hook: the left hip.
+const HIP: [number, number, number] = [0.2, 0.96, 0.02]
+const HOOK_GAP = 0.13
+
 export async function loadModularPilot(mods: Mods, bodyMat: Material, depthMat: Material, onReady: () => void): Promise<ModularPilot | null> {
   const index = await loadPilotIndex()
   if (!index) return null
@@ -70,219 +77,130 @@ export async function loadModularPilot(mods: Mods, bodyMat: Material, depthMat: 
     return null
   }
 
-  const raw = gltf.scene
-  const bodyMeshes: { mesh: Mesh; part: number }[] = []
-
-  const addDepthFill = (obj: Object3D) => {
+  const meshesOf = (obj: Object3D) => {
     const list: Mesh[] = []
-    obj.traverse((o) => {
-      const m = o as Mesh
-      if (m.isMesh && !m.userData.fill) list.push(m)
-    })
-    for (const m of list) {
-      const pre = new THREE.Mesh(m.geometry, depthMat)
-      pre.userData.fill = true
-      pre.renderOrder = 0
-      m.add(pre)
-    }
+    obj.traverse((o) => void ((o as Mesh).isMesh && !o.userData.fill && list.push(o as Mesh)))
+    return list
   }
 
-  raw.traverse((o) => {
-    const m = o as Mesh
-    if (!m.isMesh) return
-    const name = m.name || m.parent?.name || 'body_torso'
-    const partKey = name.replace(/^(body|bones)_/, '')
-    const partIdx = NAME_TO_PART[partKey] ?? 1
-    tagGeometryPart(THREE, m, partIdx)
+  const dress = (m: Mesh, order: number) => {
     m.material = bodyMat
-    m.renderOrder = 1
+    m.renderOrder = order
     m.frustumCulled = false
-    bodyMeshes.push({ mesh: m, part: partIdx })
+    const pre = new THREE.Mesh(m.geometry, depthMat)
+    pre.userData.fill = true
+    pre.renderOrder = 0
+    m.add(pre)
+  }
+
+  const raw = gltf.scene
+  const bodyMeshes = meshesOf(raw).map((mesh) => {
+    const name = (mesh.name || mesh.parent?.name || '').replace(/^body_/, '')
+    const part = NAME_TO_PART[name] ?? 1
+    tagGeometryPart(THREE, mesh, part)
+    dress(mesh, 1)
+    return { mesh, part }
   })
-  addDepthFill(raw)
 
   // The generic body uses the same scale.
   raw.updateMatrixWorld(true)
   const box = new THREE.Box3().setFromObject(raw)
-  const center = box.getCenter(new THREE.Vector3())
   const radius = box.getBoundingSphere(new THREE.Sphere()).radius || 1
-  raw.position.sub(center)
+  raw.position.sub(box.getCenter(new THREE.Vector3()))
 
+  const outfit = new THREE.Group()
+  raw.add(outfit)
   const root = new THREE.Group()
   root.add(raw)
   root.scale.setScalar(1 / radius)
   root.updateMatrixWorld(true)
 
-  const pieces: Partial<Record<SlotKey, { mesh: string; obj: Object3D | null }>> = {}
-  const guns: Record<string, { item: string; obj: Object3D | null }> = {}
-  const missing = new Set<string>()
-  let lastKitKey = ''
-  let lastGunsKey = ''
-  let helmWhere: PilotGearInput['helmet'] = 'on'
+  // One load per model. The copies worn on the body share its geometry.
+  const models = new Map<string, Promise<Object3D | null>>()
+  const loaded: Object3D[] = []
   let disposed = false
-
-  const placeHelmet = (now: number) => {
-    const hm = pieces.helmet?.obj
-    if (!hm) return
-    if (helmWhere === 'off') {
-      hm.visible = false
-      return
+  const load = (name: string, kind: PieceKind) => {
+    let p = models.get(name)
+    if (!p) {
+      p = loader
+        .loadAsync(`/pilot/${index.models[name].d}/${name}.glb`)
+        .then((res) => {
+          for (const m of meshesOf(res.scene)) {
+            tagGeometryPart(THREE, m, COVERS[kind].part, COVERS[kind].split)
+            dress(m, 2)
+          }
+          loaded.push(res.scene)
+          if (disposed) free()
+          return res.scene
+        })
+        .catch(() => null)
+      models.set(name, p)
     }
-    hm.visible = true
-    if (helmWhere === 'on') {
-      hm.position.set(0, 0, 0)
-      hm.rotation.set(0, 0, 0)
-    } else {
-      // Hangs from the left hip. The model's origin is at the feet, with the helmet about 1.72 m up.
-      hm.position.set(0.24, -0.78, 0.04)
-      hm.rotation.set(0.15, Math.PI * 0.45, 0.28 + 0.05 * Math.sin(now * 1.6))
-    }
+    return p
+  }
+  const free = () => {
+    for (const o of [root, ...loaded]) for (const m of meshesOf(o)) m.geometry?.dispose()
   }
 
-  const placeBackpack = () => {
-    const bp = pieces.backpack?.obj
-    if (!bp) return
-    bp.visible = true
-    bp.position.set(0, 1.36, -0.21)
-    bp.rotation.set(0, 0, 0)
+  const ONE = new THREE.Vector3(1, 1, 1)
+  const matrix = (p: readonly (number | string | undefined)[]) => {
+    const [x, y, z, a, b, c, d] = p as Placement
+    return new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion(a, b, c, d), ONE)
   }
-
-  const placeGun = (slot: string, obj: Object3D) => {
-    const hasPack = !!pieces.backpack?.obj?.visible
-    const backZ = hasPack ? -0.32 : -0.18
-    if (slot === 'wep_sidearm') {
-      obj.position.set(-0.21, 0.88, 0.02)
-      obj.rotation.set(0.15, 0, -0.08)
-      obj.scale.setScalar(0.85)
-    } else if (slot.startsWith('utility')) {
-      obj.position.set(0.21, 0.94, 0.04)
-      obj.rotation.set(0.15, 0.2, 0.1)
-      obj.scale.setScalar(0.85)
-    } else if (slot === 'wep_stocked_3' || slot === 'wep_stocked_2') {
-      const side = slot === 'wep_stocked_2' ? 1 : -1
-      obj.position.set(side * (hasPack ? 0.22 : 0.14), 1.3, backZ)
-      obj.rotation.set(0.08, side * 0.15, side * 0.18)
-      obj.scale.setScalar(0.95)
-    } else {
-      obj.position.set(0.18, 1.32, backZ)
-      obj.rotation.set(0.08, 0.15, 0.2)
-      obj.scale.setScalar(0.95)
+  const place = (obj: Object3D, at: NonNullable<Fitted['at']>) => {
+    const m = new THREE.Matrix4()
+    for (const { socket, offset } of at) {
+      m.multiply(matrix(socket))
+      if (offset) m.multiply(matrix(offset).invert())
     }
+    m.decompose(obj.position, obj.quaternion, obj.scale)
   }
 
-  const dress = (obj: Object3D, part: number, perVertex: boolean) => {
-    obj.traverse((o) => {
-      const m = o as Mesh
-      if (!m.isMesh) return
-      tagGeometryPart(THREE, m, part, perVertex)
-      m.material = bodyMat
-      m.renderOrder = 2
-      m.frustumCulled = false
+  const hang = (helmet: Object3D, fit: Fitted[], inHand: boolean) => {
+    const [x, y, z] = inHand ? HANDS.weapon_attach_hand_left : (hookOf(index, fit) ?? HIP)
+    const c = new THREE.Box3().setFromObject(helmet).getCenter(new THREE.Vector3())
+    helmet.position.set(x + Math.sign(x || 1) * HOOK_GAP - c.x, y - c.y, z - c.z)
+  }
+
+  let fitKey = ''
+  let wornNow: Fitted[] = []
+  let helmetOn = false
+
+  const dressUp = async (fit: Fitted[], helmet: PilotGearInput['helmet'], key: string) => {
+    const objs = await Promise.all(fit.map((f) => load(f.model, f.kind)))
+    // The gear changed again meanwhile.
+    if (disposed || key !== fitKey) return
+    outfit.clear()
+    wornNow = fit.filter((_, i) => objs[i])
+    helmetOn = helmet === 'on' && wornNow.some((f) => f.kind === 'helmet')
+    fit.forEach((f, i) => {
+      const obj = objs[i]?.clone()
+      if (!obj) return
+      if (f.at) place(obj, f.at)
+      else if (f.kind === 'helmet' && helmet !== 'on') hang(obj, fit, helmet === 'hand')
+      outfit.add(obj)
     })
-    addDepthFill(obj)
+    onReady()
   }
 
-  const loadPiece = async (slot: SlotKey, key: string) => {
-    if (missing.has(`item:${key}`)) return
-    try {
-      const res = await loader.loadAsync(`/pilot/items/${key}.glb`)
-      if (disposed || pieces[slot]?.mesh !== key) return
-      dress(res.scene, SLOT_TO_PART[slot], slot === 'arms' || slot === 'legs' || slot === 'undersuit')
-      const prev = pieces[slot]?.obj
-      if (prev) raw.remove(prev)
-      pieces[slot] = { mesh: key, obj: res.scene }
-      raw.add(res.scene)
-      if (slot === 'helmet') placeHelmet(0)
-      if (slot === 'backpack') {
-        placeBackpack()
-        for (const [gSlot, g] of Object.entries(guns)) if (g.obj) placeGun(gSlot, g.obj)
-      }
-      onReady()
-    } catch {
-      missing.add(`item:${key}`)
+  function update(gear: PilotGearInput | null | undefined, wounds: number[]) {
+    const helmet = gear?.helmet ?? 'on'
+    const key = JSON.stringify(gear ?? null)
+    if (key !== fitKey) {
+      fitKey = key
+      const fit = gear ? fitGear(index!, gear) : defaultFit(index!)
+      void dressUp(
+        fit.filter((f) => f.kind !== 'helmet' || helmet !== 'off'),
+        helmet,
+        key,
+      )
     }
-  }
-
-  const loadGun = async (slot: string, cls: string) => {
-    const file = resolveGun(index, cls)
-    if (!file || missing.has(`gun:${file}`)) return
-    try {
-      const res = await loader.loadAsync(`/pilot/guns/${file}.glb`)
-      if (disposed || guns[slot]?.item !== cls) return
-      dress(res.scene, 1, false)
-      const prev = guns[slot]?.obj
-      if (prev) raw.remove(prev)
-      guns[slot] = { item: cls, obj: res.scene }
-      placeGun(slot, res.scene)
-      raw.add(res.scene)
-      onReady()
-    } catch {
-      missing.add(`gun:${file}`)
-    }
-  }
-
-  function update(gear: PilotGearInput | null | undefined, wounds: number[], now: number) {
-    helmWhere = gear?.helmet ?? 'on'
-    const want: Partial<Record<SlotKey, string | null>> = {
-      undersuit: resolveItem(index!, 'undersuit', gear?.armor.undersuit ?? null),
-      torso: resolveItem(index!, 'torso', gear?.armor.torso ?? null),
-      arms: resolveItem(index!, 'arms', gear?.armor.arms ?? null),
-      legs: resolveItem(index!, 'legs', gear?.armor.legs ?? null),
-      helmet: helmWhere === 'off' ? null : resolveItem(index!, 'helmet', gear?.armor.helmet ?? null),
-      backpack: resolveItem(index!, 'backpack', gear?.armor.backpack ?? null),
-    }
-
-    const kitKey = JSON.stringify([want, helmWhere])
-    if (kitKey !== lastKitKey) {
-      lastKitKey = kitKey
-      for (const slot of SLOTS) {
-        const target = want[slot] ?? null
-        const cur = pieces[slot]
-        if (cur?.mesh === target) continue
-        if (!target) {
-          if (cur?.obj) raw.remove(cur.obj)
-          delete pieces[slot]
-        } else {
-          pieces[slot] = { mesh: target, obj: cur?.obj ?? null }
-          void loadPiece(slot, target)
-        }
-      }
-    }
-
-    placeHelmet(now)
-    placeBackpack()
-
     // The body hides under the suit, except where it is injured.
-    const hasUnder = !!pieces.undersuit?.obj
-    const hasHelm = !!pieces.helmet?.obj && helmWhere === 'on'
-    for (const bm of bodyMeshes) {
-      const injured = (wounds[bm.part] ?? 0) > 0.05
-      if (bm.part === 0) bm.mesh.visible = !hasHelm || injured
-      else bm.mesh.visible = !hasUnder || injured
-    }
-
-    const wantGuns: Record<string, string> = {}
-    for (const w of gear?.weapons ?? []) {
-      if (w.cls) wantGuns[w.slot] = w.cls
-    }
-    const gKey = JSON.stringify(wantGuns)
-    if (gKey !== lastGunsKey) {
-      lastGunsKey = gKey
-      for (const [slot, cur] of Object.entries(guns)) {
-        if (wantGuns[slot] !== cur.item) {
-          if (cur.obj) raw.remove(cur.obj)
-          delete guns[slot]
-        }
-      }
-      for (const [slot, cls] of Object.entries(wantGuns)) {
-        if (guns[slot]?.item === cls) continue
-        guns[slot] = { item: cls, obj: null }
-        void loadGun(slot, cls)
-      }
-    }
+    const suited = wornNow.some((f) => f.kind === 'undersuit')
+    for (const { mesh, part } of bodyMeshes) mesh.visible = (wounds[part] ?? 0) > 0.05 || !(part === 0 ? helmetOn : suited)
   }
 
-  update(null, [0, 0, 0, 0, 0, 0], 0)
+  update(null, [0, 0, 0, 0, 0, 0])
 
   return {
     root,
@@ -290,10 +208,7 @@ export async function loadModularPilot(mods: Mods, bodyMat: Material, depthMat: 
     dispose() {
       disposed = true
       draco.dispose()
-      root.traverse((o) => {
-        const m = o as Mesh
-        if (m.isMesh && !m.userData.fill) m.geometry?.dispose()
-      })
+      free()
     },
   }
 }

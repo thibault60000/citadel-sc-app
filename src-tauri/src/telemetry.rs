@@ -2,6 +2,7 @@
 use crate::game;
 use crate::party::Watch;
 use crate::phones::Hub;
+use crate::session::Journal;
 use citadel_telemetry::client::grpc_code;
 use citadel_telemetry::diagnosis::{diagnose, local_address, LogDiagnosis};
 use citadel_telemetry::policy::{self, Request};
@@ -42,20 +43,26 @@ impl Sink for EventSink {
                 w.died();
             }
         }
+        if let Some(j) = self.app.try_state::<Journal>() {
+            j.frames(&batch);
+        }
         self.hub.publish("telemetry-frames", &batch);
         let _ = self.app.emit("telemetry-frames", batch);
     }
 }
 
-fn is_death_or_respawn(frame: &Value) -> bool {
-    frame["events"]["events"].as_array().is_some_and(|list| {
-        list.iter().any(|e| {
-            matches!(
-                e["type"].as_str(),
-                Some("GAME_EVENT_TYPE_ACTOR_DEAD" | "GAME_EVENT_TYPE_ACTOR_RESPAWN")
-            )
+/// Frames come with the time they were received: `{ at, frame }`.
+fn is_death_or_respawn(stamped: &Value) -> bool {
+    stamped["frame"]["events"]["events"]
+        .as_array()
+        .is_some_and(|list| {
+            list.iter().any(|e| {
+                matches!(
+                    e["type"].as_str(),
+                    Some("GAME_EVENT_TYPE_ACTOR_DEAD" | "GAME_EVENT_TYPE_ACTOR_RESPAWN")
+                )
+            })
         })
-    })
 }
 
 #[derive(Debug, Clone, Serialize, Default)]
@@ -471,4 +478,20 @@ fn log_address(dir: &Path) -> Option<String> {
     let log = diagnose(&game::log_head(dir, 4 * 1024 * 1024)?);
     // Always loopback, even when the game listens on 0.0.0.0: a file never makes the app contact another machine.
     log.listening.as_deref().and_then(local_address)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn sees_a_death_in_a_stamped_frame() {
+        let frame =
+            |kind| json!({ "at": 1, "frame": { "events": { "events": [{ "type": kind }] } } });
+        assert!(is_death_or_respawn(&frame("GAME_EVENT_TYPE_ACTOR_DEAD")));
+        assert!(!is_death_or_respawn(&frame(
+            "GAME_EVENT_TYPE_QUANTUM_ARRIVED"
+        )));
+    }
 }

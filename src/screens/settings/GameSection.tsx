@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { open } from '@tauri-apps/plugin-dialog'
-import { channelsIn, mainChannel, type Channel } from '../../api'
+import { channelsIn, type Channel } from '../../api'
+import { mainChannel } from '../../channel'
 import { useSettings } from '../../store'
 import { Icon, type T } from '../../ui'
 import { RepairTexts } from './RepairTexts'

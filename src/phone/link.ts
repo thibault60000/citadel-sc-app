@@ -7,6 +7,11 @@ import { mockIPC, mockWindows } from '@tauri-apps/api/mocks'
 
 export const PHONE = !('__TAURI_INTERNALS__' in window)
 
+const address = new URLSearchParams(location.hash.slice(1))
+// The widget to show alone, for a streaming program (see Obs.tsx).
+export const OBS = PHONE ? address.get('obs') : null
+export const OBS_SKIN = address.get('skin') ?? ''
+
 const KEY = 'cit.phone.key'
 const RETRY_MS = 3000
 
@@ -53,6 +58,8 @@ function api(path: string, body?: unknown) {
 
 function keepKey(k: string) {
   key = k
+  // Its address holds everything, and its key must not replace that of a phone page opened on this PC.
+  if (OBS) return
   try {
     if (k) localStorage.setItem(KEY, k)
     else localStorage.removeItem(KEY)
@@ -128,16 +135,17 @@ async function connect() {
   const es = new EventSource(`/api/stream?k=${encodeURIComponent(key)}`)
   stream = es
   const pass = (name: string) => es.addEventListener(name, (e) => void emit(name, JSON.parse((e as MessageEvent<string>).data)))
-  ;['telemetry-status', 'telemetry-frames', 'party'].forEach(pass)
+  ;['telemetry-status', 'telemetry-frames', 'party', 'session'].forEach(pass)
   // Sent when the language, permissions, device name or pages change on the PC.
   es.addEventListener('hello', () => void greet())
   es.onopen = () => {
     put({ on: true })
     // Catch up on what changed while the stream was down.
-    void api('party')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((p) => p && emit('party', p))
-      .catch(() => {})
+    for (const name of ['party', 'session'])
+      void api(name)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((p) => p && emit(name, p))
+        .catch(() => {})
   }
   es.onerror = () => {
     put({ on: false })
@@ -175,6 +183,10 @@ async function native(cmd: string, a: Record<string, unknown>): Promise<unknown>
       return []
     case 'party_state':
       return api('party').then((r) => (r.ok ? r.json() : null))
+    case 'session_state':
+      return api('session').then((r) => (r.ok ? r.json() : null))
+    case 'session_edit':
+      return api('session', a.edit).then((r) => (r.ok ? r.json() : null))
     case 'cache_read':
       return api(`cache/${encodeURIComponent(String(a.name))}`).then((r) => (r.ok ? r.text() : null))
     // Site data comes from the PC's cached copy.
@@ -188,9 +200,9 @@ async function native(cmd: string, a: Record<string, unknown>): Promise<unknown>
 export async function bootPhone() {
   mockWindows('phone')
   mockIPC((cmd, args) => native(cmd, (args ?? {}) as Record<string, unknown>), { shouldMockEvents: true })
-  const q = new URLSearchParams(location.hash.slice(1))
+  const q = address
   try {
-    key = q.get('k') ?? localStorage.getItem(KEY) ?? ''
+    key = q.get('k') ?? (OBS ? null : localStorage.getItem(KEY)) ?? ''
   } catch {
     key = q.get('k') ?? ''
   }
