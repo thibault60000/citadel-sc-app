@@ -4,6 +4,7 @@ import { createWarningTracker, evaluateWarnings, topThreat, type WarningId } fro
 import { Glyph, type GlyphName } from '../glyphs'
 import { fireCockpitAction } from './action'
 import { Idle, pad3, pct } from './flight'
+import { shipName } from './money'
 import type { Room, WCtx } from './types'
 import { useFlash } from './useFlash'
 
@@ -162,6 +163,8 @@ const EVENT_LABEL: Record<string, string> = {
   failed: 'Contract failed',
   withdrawn: 'Contract withdrawn',
   blueprint: 'Blueprint received',
+  kill: 'Ship destroyed',
+  lost: 'Ship lost',
   invite: 'Party invite',
   atc: 'ATC call logged',
 }
@@ -176,7 +179,11 @@ export function EventLog({ c }: { c: WCtx; room: Room }) {
         return (
           <li key={`${e.at}-${i}`} className={`wd-ev wd-ev--${e.kind}`}>
             <time>{tm}</time>
-            <span>{[EVENT_LABEL[e.kind] && c.t(EVENT_LABEL[e.kind]), e.text].filter(Boolean).join(': ')}</span>
+            <span>
+              {[EVENT_LABEL[e.kind] && c.t(EVENT_LABEL[e.kind]), e.kind === 'kill' || e.kind === 'lost' ? shipName(c, e.text) : e.text]
+                .filter(Boolean)
+                .join(': ')}
+            </span>
           </li>
         )
       })}

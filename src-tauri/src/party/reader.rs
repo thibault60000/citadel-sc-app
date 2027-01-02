@@ -1,17 +1,23 @@
-use super::{HeldContract, Invite, LogEvent, Party, Seen};
+use super::{HeldContract, Invite, LogEvent, Party, Seen, Stage};
 use crate::game_text::{after, between, number_after, split_line, strip_tags};
 use crate::gear::Gear;
+use crate::session::{Fact, Trade, What};
 use crate::wounds::Wounds;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 const MAX_SEEN: usize = 8;
 const MAX_CONTRACTS: usize = 24;
 const MAX_EVENTS: usize = 40;
+const MAX_CREW: usize = 12;
 /// Identical events closer than this are one event logged twice.
 const SAME_EVENT_MS: u64 = 2000;
 pub(super) const INVITE_MS: u64 = 3 * 60 * 1000;
 /// A log silent for this long means the game crashed without writing its quit line.
 pub(super) const SILENT_MS: u64 = 10 * 60 * 1000;
+/// Nothing is written while the player stays in the main menu.
+const MENU_SILENT_MS: u64 = 30 * 60 * 1000;
+/// A loading screen that lasts longer closed without a line the app knows.
+const LOADING_MS: u64 = 5 * 60 * 1000;
 /// After a server change the group markers come back within a minute or two.
 pub(super) const REJOIN_MS: u64 = 3 * 60 * 1000;
 
@@ -33,6 +39,51 @@ pub(super) struct Reader {
     pub(super) last_at: u64,
     pub(super) wounds: Wounds,
     gear: Gear,
+    /// When this game was launched: the first line of its log.
+    pub(super) first_at: u64,
+    /// What the session journal has not read yet.
+    pub(super) facts: Vec<Fact>,
+    /// The game reports the end of a contract or a vehicle several times. Contracts by id, with their title.
+    ended: HashMap<String, String>,
+    destroyed: HashSet<String>,
+}
+
+/// The blueprint a log line announces.
+pub fn blueprint_in(line: &str) -> Option<String> {
+    let body = after(line, NOTIFICATION)?.split("\" [").next()?;
+    let name = notice_detail(body.strip_prefix("Received Blueprint:")?);
+    (!name.is_empty()).then_some(name)
+}
+
+/// A figure such as `86400.000000` or `64`.
+fn figure(s: &str, open: &str) -> Option<f64> {
+    between(s, open, ']')?
+        .split_whitespace()
+        .next()?
+        .parse()
+        .ok()
+}
+
+/// An order sent to a commodity counter. Nothing says whether it was accepted.
+fn trade(s: &str, buy: bool) -> Option<Trade> {
+    let amount = figure(s, if buy { "price[" } else { "amount[" })?;
+    let quantity = figure(s, " quantity[")?;
+    let centi = between(s, " quantity[", ']')?.contains("cSCU");
+    let boxed: f64 = s
+        .split("boxSize[")
+        .skip(1)
+        .filter_map(|part| {
+            let size: f64 = part.split(']').next()?.parse().ok()?;
+            Some(size * figure(part, "unitAmount[")?)
+        })
+        .sum();
+    let scu = if centi { quantity / 100.0 } else { quantity };
+    Some(Trade {
+        buy,
+        amount: amount.round() as i64,
+        // Sales sometimes give a number of boxes as the quantity.
+        scu: if boxed > 0.0 { boxed } else { scu }.round() as u32,
+    })
 }
 
 fn is_handle(s: &str) -> bool {
@@ -66,6 +117,9 @@ impl Reader {
             return;
         };
         self.last_at = at;
+        if self.first_at == 0 {
+            self.first_at = at;
+        }
 
         if let Some(name) = between(s, "Handle[", ']').or_else(|| between(s, "nickname=\"", '"')) {
             self.set_handle(name);
@@ -93,19 +147,53 @@ impl Reader {
             }
         } else if s.contains("<CPartyMarkerComponent") {
             if let Some(id) = number_after(s, "TrackedEntityId:") {
-                if s.contains("Streaming out") {
+                // Going back to the menu removes every marker, but not the group.
+                if self.party.stage == Stage::Menu {
+                    return;
+                }
+                let out = s.contains("Streaming out");
+                if out {
                     self.markers.remove(&id);
                 } else {
                     self.markers.insert(id);
                 }
-                self.update_group(at);
+                self.update_group(out, at);
             }
         } else if s.contains("<Join PU>") {
             self.party.playing = true;
+            self.party.stage = Stage::Loading;
+            self.party.monitored = None;
+            self.party.private = false;
             self.party.near = 0;
             self.markers.clear();
             self.joined_at = at;
             self.set_shard(between(s, "shard[", ']'));
+        } else if s.starts_with("Requesting game mode Frontend_Main") {
+            self.party.playing = false;
+            self.party.stage = Stage::Menu;
+            self.party.near = 0;
+            self.party.crew.clear();
+            self.markers.clear();
+        } else if s.starts_with("Loading screen for ") && !s.contains(" Frontend_Main ") {
+            self.party.stage = Stage::Playing;
+        } else if s.contains("<EndMission>") {
+            let outcome = match between(s, "CompletionType[", ']') {
+                Some("Complete") => "complete",
+                Some("Abandon") => "withdrawn",
+                _ => "failed",
+            };
+            self.contract_ended(outcome, String::new(), mission_id(s), at);
+        } else if s.contains("<Vehicle Destroyed>") {
+            self.vehicle_destroyed(s, at);
+        } else if s.contains("<Quantum Drive Arrived - Arrived at Final Destination>") {
+            self.facts.push(Fact {
+                at,
+                what: What::Jump,
+            });
+        } else if s.contains("::SendCommodityBuyRequest>") {
+            self.traded(s, true, at);
+        } else if s.contains("::SendCommoditySellRequest>") {
+            self.traded(s, false, at);
         } else if let Some(rest) = after(s, "New Shard Id: ") {
             self.set_shard(rest.split_whitespace().next());
         } else if s.contains("communication partner AImodule_ATC_") {
@@ -122,6 +210,8 @@ impl Reader {
         } else if s.contains("<SystemQuit>") {
             *self = Reader {
                 last_at: at,
+                first_at: self.first_at,
+                facts: std::mem::take(&mut self.facts),
                 ..Reader::default()
             };
         } else {
@@ -132,7 +222,11 @@ impl Reader {
 
     /// The state at `now`. `dead_at` is the player's last death, which only the telemetry reports.
     pub(super) fn now(&self, now: u64, dead_at: u64) -> Party {
-        if now.saturating_sub(self.last_at) > SILENT_MS {
+        let silent = match self.party.stage {
+            Stage::Menu => MENU_SILENT_MS,
+            _ => SILENT_MS,
+        };
+        if now.saturating_sub(self.last_at) > silent {
             return Party::default();
         }
         let mut party = self.party.clone();
@@ -142,7 +236,12 @@ impl Reader {
         party.invite = party
             .invite
             .filter(|i| now.saturating_sub(i.at) < INVITE_MS);
+        if party.stage == Stage::Loading && now.saturating_sub(self.joined_at) > LOADING_MS {
+            party.stage = Stage::Playing;
+        }
+        // Markers only exist in the game world.
         if party.grouped
+            && party.playing
             && self.markers.is_empty()
             && now.saturating_sub(self.joined_at) > REJOIN_MS
         {
@@ -184,7 +283,73 @@ impl Reader {
         self.party.events.truncate(MAX_EVENTS);
     }
 
+    fn vehicle_destroyed(&mut self, s: &str, at: u64) {
+        let (Some(name), Some(class)) =
+            (between(s, "Vehicle '", '\''), between(s, "class '", '\''))
+        else {
+            return;
+        };
+        let owner = between(s, "owner player [", ']').unwrap_or_default();
+        let mine = self.my_id.as_deref() == Some(owner);
+        let by_me = self
+            .my_name
+            .as_deref()
+            .is_some_and(|me| between(s, "killer '", '\'') == Some(me));
+        let fought = between(s, "reason [", ']') == Some("Combat");
+        if !(mine || by_me && fought) || !self.destroyed.insert(name.to_string()) {
+            return;
+        }
+        let class = class.to_string();
+        self.push_event(at, if mine { "lost" } else { "kill" }, class.clone());
+        let what = if mine {
+            What::Lost { class }
+        } else {
+            What::Kill { class }
+        };
+        self.facts.push(Fact { at, what });
+    }
+
+    fn traded(&mut self, s: &str, buy: bool, at: u64) {
+        if let Some(t) = trade(s, buy) {
+            self.facts.push(Fact {
+                at,
+                what: What::Trade(t),
+            });
+        }
+    }
+
+    fn set_grouped(&mut self, on: bool, at: u64) {
+        if on != self.party.grouped {
+            self.party.grouped = on;
+            self.party.since = on.then_some(at);
+            if !on {
+                self.party.invited_by = None;
+            }
+        }
+    }
+
+    /// Second line of `New Member Joined` and `Member Left`, about the crew channel of a ship.
+    fn crew_notice(&mut self, first: &str, line: &str) {
+        let Some(name) = line.split_whitespace().next().filter(|n| is_handle(n)) else {
+            return;
+        };
+        if self.my_name.as_deref() == Some(name) {
+            return;
+        }
+        self.party.crew.retain(|x| x != name);
+        if first.starts_with("New Member") {
+            self.party.crew.insert(0, name.to_string());
+            self.party.crew.truncate(MAX_CREW);
+        }
+    }
+
     fn second_notice_line(&mut self, name: &str, line: &str, at: u64) {
+        if name.starts_with("New Member Joined") || name.starts_with("Member Left") {
+            return self.crew_notice(name, line);
+        }
+        if (name == "You have joined" || name == "You have created") && line.starts_with("party:") {
+            return self.set_grouped(true, at);
+        }
         if !is_handle(name) {
             return;
         }
@@ -203,6 +368,10 @@ impl Reader {
     fn notification(&mut self, text: &str, line: &str, at: u64) {
         self.wounds.notice(text, at);
         self.contract_notice(text, line, at);
+        self.zone_notice(text);
+        if text.starts_with("Party Disbanded") || text.starts_with("You have left the party") {
+            self.set_grouped(false, at);
+        }
         if let Some((ship, name)) = ship_channel(text) {
             if self.my_name.as_ref() != Some(&name) {
                 self.push_event(at, "board", format!("{ship} ({name})"));
@@ -212,6 +381,18 @@ impl Reader {
             }
         } else if !text.contains("\" [") {
             self.pending_notice = Some(text.to_string());
+        }
+    }
+
+    fn zone_notice(&mut self, text: &str) {
+        if text.starts_with("Entered Monitored Space") {
+            self.party.monitored = Some(true);
+        } else if text.starts_with("Exited Monitored Space") {
+            self.party.monitored = Some(false);
+        } else if text.starts_with("Entering Private Property") {
+            self.party.private = true;
+        } else if text.starts_with("Leaving Private Property") {
+            self.party.private = false;
         }
     }
 
@@ -227,11 +408,12 @@ impl Reader {
             self.contract_ended("failed", notice_detail(rest), mission_id(line), at);
         } else if let Some(rest) = body.strip_prefix("Contract Withdrawn:") {
             self.contract_ended("withdrawn", notice_detail(rest), mission_id(line), at);
-        } else if let Some(rest) = body.strip_prefix("Received Blueprint:") {
-            let name = notice_detail(rest);
-            if !name.is_empty() {
-                self.push_event(at, "blueprint", name);
-            }
+        } else if let Some(name) = blueprint_in(line) {
+            self.facts.push(Fact {
+                at,
+                what: What::Blueprint(name.clone()),
+            });
+            self.push_event(at, "blueprint", name);
         }
     }
 
@@ -240,6 +422,7 @@ impl Reader {
             return;
         }
         let id = mission.unwrap_or_else(|| format!("t:{}", title.to_lowercase()));
+        self.ended.remove(&id);
         let contracts = &mut self.party.contracts;
         let known = contracts
             .iter_mut()
@@ -282,14 +465,43 @@ impl Reader {
         self.push_event(at, "objective", objective);
     }
 
-    fn contract_ended(&mut self, outcome: &str, title: String, mission: Option<String>, at: u64) {
+    fn contract_ended(
+        &mut self,
+        outcome: &'static str,
+        title: String,
+        mission: Option<String>,
+        at: u64,
+    ) {
+        let held = self
+            .party
+            .contracts
+            .iter()
+            .find(|c| Some(&c.id) == mission.as_ref());
+        let title = match held {
+            Some(c) if title.is_empty() => c.title.clone(),
+            _ => title,
+        };
+        if let Some(id) = &mission {
+            let known = self.ended.get(id);
+            if known.is_some_and(|t| title.is_empty() || *t == title) {
+                return;
+            }
+            self.ended.insert(id.clone(), title.clone());
+        }
+        self.facts.push(Fact {
+            at,
+            what: What::Contract {
+                title: title.clone(),
+                outcome,
+            },
+        });
         self.party.contracts.retain(|c| {
             mission.as_deref() != Some(c.id.as_str()) && !c.title.eq_ignore_ascii_case(&title)
         });
         self.push_event(at, outcome, title);
     }
 
-    fn update_group(&mut self, at: u64) {
+    fn update_group(&mut self, out: bool, at: u64) {
         // The player has a marker too while grouped. Without a known id, any marker will do.
         let own_marker = self.my_id.as_ref().map(|id| self.markers.contains(id));
         let grouped = own_marker.unwrap_or(!self.markers.is_empty());
@@ -298,12 +510,9 @@ impl Reader {
         } else {
             0
         };
-        if grouped != self.party.grouped {
-            self.party.grouped = grouped;
-            self.party.since = grouped.then_some(at);
-            if !grouped {
-                self.party.invited_by = None;
-            }
+        // The player's own marker can come in after the others.
+        if grouped || out {
+            self.set_grouped(grouped, at);
         }
     }
 }

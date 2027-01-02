@@ -47,7 +47,9 @@ export interface StarMapSceneInput {
   focusBodyId: string | null
   focusStationId: string | null
   hereBodyId: string | null
+  // Coordinates the player read in the game. Without them, the marker sits on the place.
   hereLatLon: { lat: number; lon: number } | null
+  herePoiId: string | null
   targetBodyId: string | null
   targetPoiId: string | null
   routeLegs: RouteLeg[]
@@ -130,6 +132,14 @@ export async function createStarMap3D(
   let targetPitch = pitch
   let targetDist = dist
   let disposed = false
+  // The spot the globe was turned to. It stops spinning there, or the spot would go round to the far side.
+  let held: { lat: number; lon: number; body: string | null } | null = null
+
+  const aimAt = (lat: number, lon: number) => {
+    const [x, y, z] = latLonToVec3(lat, lon, 1)
+    targetYaw = Math.atan2(x, z)
+    targetPitch = Math.max(-1.1, Math.min(1.1, Math.asin(Math.max(-1, Math.min(1, y)))))
+  }
 
   const clearWorld = () => {
     buildGen++
@@ -167,6 +177,8 @@ export async function createStarMap3D(
     targetPitch = res.targetPitch
     targetYaw = res.targetYaw
     qtPulsePath = res.qtPulsePath
+    if (held && held.body === inp.focusBodyId && !inp.focusStationId) aimAt(held.lat, held.lon)
+    else held = null
   }
 
   let themeSig = ''
@@ -249,7 +261,7 @@ export async function createStarMap3D(
     last = nowMs
     const t = nowMs / 1000
 
-    if (!dragging) targetYaw += dt * VIEWS[viewOf(curInput)].spin
+    if (!dragging && !held) targetYaw += dt * VIEWS[viewOf(curInput)].spin
     const k = 1 - Math.exp(-dt * (dragging ? 18 : 11))
     yaw += (targetYaw - yaw) * k
     pitch += (targetPitch - pitch) * k
@@ -293,9 +305,8 @@ export async function createStarMap3D(
       }
     },
     focusLatLon(lat, lon) {
-      const [x, y, z] = latLonToVec3(lat, lon, 1)
-      targetYaw = Math.atan2(x, z)
-      targetPitch = Math.max(-1.1, Math.min(1.1, Math.asin(Math.max(-1, Math.min(1, y)))))
+      held = { lat, lon, body: curInput?.focusBodyId ?? null }
+      aimAt(lat, lon)
     },
     resetView() {
       const view = VIEWS[viewOf(curInput)]

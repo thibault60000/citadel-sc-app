@@ -49,12 +49,21 @@ const hours = (p: Party) => (p.since ? Math.max(0, (Date.now() - p.since) / 1000
 export function Group({ c, room }: { c: WCtx; room: Room }) {
   const p = c.party
   if (p?.invite) return <Invite c={c} from={p.invite.from} room={room} />
-  if (!p || (!p.grouped && !p.seen.length)) return <Idle glyph="g-group" />
-  const near = <Stat glyph="g-group" value={p.grouped ? `+${p.near}` : '—'} lv={p.grouped ? 'good' : 'off'} />
+  if (!p || (!p.playing && !p.grouped)) return <Idle glyph="g-group" />
+  if (!p.grouped && !p.seen.length && !p.crew?.length)
+    return (
+      <div className="wd-alone">
+        <Glyph name="g-person" size={room.h < 90 ? 18 : 28} />
+        <strong>{c.t('You are alone')}</strong>
+        {room.h >= 110 && <small>{c.t('Not in a group')}</small>}
+      </div>
+    )
+  const near = <Stat glyph={p.grouped ? 'g-group' : 'g-person'} value={p.grouped ? `+${p.near}` : c.t('Solo')} lv={p.grouped ? 'good' : 'off'} />
   if (room.tier === 's' || room.h < 90) return near
   const since = hours(p)
   const known = new Set(p.seen.map((x) => x.name))
   const mates: FitItem[] = p.seen.map((x, i) => ({ key: x.name, rank: 9 - i, node: <Mate c={c} name={x.name} ship={x.ship} /> }))
+  for (const name of p.crew ?? []) if (!known.has(name) && name !== p.invitedBy) mates.push({ key: name, rank: 0, node: <Mate c={c} name={name} /> })
   if (p.invitedBy && !known.has(p.invitedBy)) mates.unshift({ key: p.invitedBy, rank: 10, node: <Mate c={c} name={p.invitedBy} /> })
   return (
     <div className="wd-stack wd-stack--group">

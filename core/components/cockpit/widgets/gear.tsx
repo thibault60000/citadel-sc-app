@@ -111,7 +111,12 @@ export function Gear({ c, room }: { c: WCtx; room: Room }) {
     },
   ]
 
-  const extraWeapons = load.slots.filter((s) => !s.held).slice(0, 4)
+  // Guns first: the log lists them in any order, and the tools would fill the list.
+  const order = (slot: string) => (slot.startsWith('wep_stocked') ? 0 : slot === 'wep_sidearm' ? 1 : 2)
+  const extraWeapons = load.slots
+    .filter((s) => !s.held)
+    .sort((a, b) => order(a.slot) - order(b.slot))
+    .slice(0, room.h >= 300 ? 6 : 4)
   const showSlots = room.h >= 175 && extraWeapons.length > 0
 
   return (

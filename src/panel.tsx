@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { invoke } from '@tauri-apps/api/core'
 import { subscribe } from './events'
-import { Icon, Tag, type State, type T } from './ui'
+import { Tag, type State, type T } from './ui'
 import './styles/panel.css'
 
 interface PanelStatus {
@@ -56,27 +56,4 @@ export function useAsleep(streaming: boolean): boolean {
     return () => clearTimeout(id)
   }, [streaming])
   return asleep
-}
-
-export function Standby({ loc, name, w, h, k }: { loc: string; name: string; w: number; h: number; k: number }) {
-  const [now, setNow] = useState(() => new Date())
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000)
-    return () => clearInterval(id)
-  }, [])
-  const time = now.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' })
-  const date = now.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' })
-  return (
-    <div className="pnl-rest" style={{ width: w * k, height: h * k, fontSize: h * k }}>
-      <div className="pnl-brand">
-        <Icon name="i-logo" size={Math.round(h * k * 0.24)} />
-        <strong>{name}</strong>
-      </div>
-      <time className="pnl-time">{time}</time>
-      <div className="pnl-date">
-        <span>{date}</span>
-        <i style={{ '--s': now.getSeconds() / 59 }} />
-      </div>
-    </div>
-  )
 }

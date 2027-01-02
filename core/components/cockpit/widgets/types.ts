@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import type { Placed } from '../../../lib/board'
-import type { DesktopShip } from '../../../lib/pack'
+import type { DesktopBlueprint, DesktopMission, DesktopPlace, DesktopShip } from '../../../lib/pack'
 import type { Party } from '../../../lib/party'
+import type { SessionEdit, SessionState } from '../../../lib/session'
 import type { TelemetryView } from '../../../lib/telemetry'
 import type { GlyphName } from '../glyphs'
 import type { Fmt } from '../format'
@@ -76,6 +77,11 @@ export type WidgetId =
   | 'groundArmor'
   | 'groundControls'
   | 'groundMining'
+  | 'session'
+  | 'wallet'
+  | 'ledger'
+  | 'history'
+  | 'drops'
 
 export type Family = 'flight' | 'ship' | 'ground' | 'person' | 'session'
 
@@ -86,11 +92,19 @@ export interface WCtx {
   loc: string
   v: TelemetryView
   // Ship data and gear names, keyed by class name.
-  bundle: { ships?: DesktopShip[]; gear?: Record<string, string> } | null
+  bundle: {
+    ships?: DesktopShip[]
+    gear?: Record<string, string>
+    missions?: DesktopMission[]
+    blueprints?: DesktopBlueprint[]
+    places?: DesktopPlace[]
+  } | null
   keys: ShipKey[]
   commands: boolean
   tel?: Telemetry
   party?: Party | null
+  // Missing on the website and until the app has sent it.
+  session?: SessionState | null
   host: Host
 }
 
@@ -104,6 +118,8 @@ export interface Host {
   // By class name first, then by its path on the site.
   shipBytes: (cls: string | null, path: string | null) => Promise<ArrayBuffer | null>
   bodyUrl: string
+  // Marks a blueprint as owned. Missing where the page only reads.
+  sessionEdit?: (edit: SessionEdit) => void
   // Resolves to whether the text was copied.
   copy?: (text: string) => Promise<boolean>
   site?: string

@@ -1,6 +1,7 @@
 // Draws every widget at every size it must hold (src/preview/lab.tsx) and fails when something leaves its box or a
 // scroll bar shows. Needs Playwright and its Chromium.
 //   --skins=neon,arcade --data=live --port=1432   only a part, to run several at once
+//   --only=zone,wallet                           these widgets only
 //   --shots                                       keeps screenshots in .lab/
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
@@ -22,6 +23,7 @@ const PORT = Number(arg('port') ?? 1431)
 const LANGS = ['fr', 'en', 'de', 'es', 'it']
 const DATA = arg('data')?.split(',') ?? ['max', 'live', 'none']
 const SKINS = arg('skins')?.split(',') ?? ['glass', 'hud', 'warbird', 'brass', 'phosphor', 'neon', 'arcade', 'blueprint']
+const ONLY = arg('only')
 const shots = process.argv.includes('--shots')
 
 const server = spawn(process.execPath, [`${root}node_modules/vite/bin/vite.js`, '--config', 'vite.preview.config.ts', '--port', String(PORT), '--strictPort'], {
@@ -84,7 +86,7 @@ try {
   for (const skin of SKINS)
     for (const data of DATA)
       for (const lang of LANGS) {
-        await page.goto(`http://localhost:${PORT}/preview.html?window=lab&lang=${lang}&data=${data}&skin=${skin}&t0=25`)
+        await page.goto(`http://localhost:${PORT}/preview.html?window=lab&lang=${lang}&data=${data}&skin=${skin}&t0=25${ONLY ? `&only=${ONLY}` : ''}`)
         await page.waitForSelector('.lab[data-ready]', { timeout: 20000 })
         await page.evaluate(() => document.fonts.ready)
         // Live data needs a moment to fill the lists.

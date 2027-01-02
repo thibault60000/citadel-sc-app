@@ -5,7 +5,8 @@ import type { Host } from '@core/components/cockpit/widgets/types'
 import type { ShipFunction } from '@core/lib/telemetry'
 import { siteBytes, siteSocial } from './api'
 import { cachedModel, keepModel } from './holo/cache'
-import { PHONE } from './phone/link'
+import { OBS, PHONE } from './phone/link'
+import { editSession } from './session'
 import { useSettings } from './store'
 import { useActions, useShipKeys, type Telemetry } from './telemetry'
 
@@ -76,6 +77,7 @@ export function useHost(): Host {
       site,
       socialPost: (payload) => siteSocial(site, payload),
       warnPrefs: { lowFly: !!s.voice?.lowFly, rrrCheck: s.voice?.rrrCheck !== false },
+      ...(OBS ? {} : { sessionEdit: editSession }),
       // Copying and key presses only make sense on the PC that runs the game.
       ...(PHONE
         ? {}

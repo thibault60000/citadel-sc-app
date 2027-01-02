@@ -42,6 +42,7 @@ export function defaultTabsFor(screen: Size, cols: number = DENSITIES.medium, _o
     { id: 'salvage', name: 'Salvage', scene: templateFor('salvage', screen, cols) },
     { id: 'mining', name: 'Mining', scene: templateFor('mining', screen, cols) },
     { id: 'social', name: 'Social', scene: templateFor('social', screen, cols) },
+    { id: 'stats', name: 'Stats', scene: templateFor('stats', screen, cols) },
   ]
 }
 

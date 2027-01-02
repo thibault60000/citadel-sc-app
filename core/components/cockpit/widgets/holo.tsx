@@ -85,18 +85,7 @@ export function BodyHolo({ c, it, room }: { c: WCtx; it: Placed; room: Room }) {
   const handSlot = load?.slots.find((x) => x.held)
   const handName = handSlot ? (c.bundle?.gear?.[handSlot.cls.toLowerCase()] ?? handSlot.cls.split('_').slice(0, 3).join(' ')) : null
   const mod = moduleLabel(handSlot?.parts)
-  const gear = {
-    helmet: helmetWhere,
-    armor: {
-      undersuit: load?.undersuit ?? null,
-      helmet: load?.armor.helmet?.cls ?? null,
-      torso: load?.armor.torso?.cls ?? null,
-      arms: load?.armor.arms?.cls ?? null,
-      legs: load?.armor.legs?.cls ?? null,
-      backpack: load?.backpack?.cls ?? null,
-    },
-    weapons: (load?.slots ?? []).map((s) => ({ slot: s.slot, cls: s.cls, held: s.held })),
-  }
+  const gear = c.party?.gear?.length ? { helmet: helmetWhere, worn: c.party.gear } : null
 
   const holo = (
     <Holo

@@ -44,7 +44,7 @@
     "quad": "four gauges health",
     "env": "air oxygen temperature gravity",
     "readout": "atmosphere pressure environment",
-    "zone": "armistice crimestat law",
+    "zone": "armistice crimestat law jurisdiction gang hostiles loot monitored ores",
     "starMap": "star map 3d stanton pyro nyx route quantum",
     "whereami": "location position planet moon",
     "contract": "mission objective tracked",
@@ -65,7 +65,12 @@
     "groundStrip": "vehicle rover tank gravity temperature air headlights nvg",
     "groundArmor": "turret shields hull tank nova storm ballista weapons",
     "groundControls": "vehicle headlights night vision ramp doors lock ping",
-    "groundMining": "roc atls gems crystals hadanite aphorite janalite rs"
+    "groundMining": "roc atls gems crystals hadanite aphorite janalite rs",
+    "session": "kpi stats gains earnings hour kills deaths",
+    "wallet": "money balance auec credits",
+    "ledger": "journal log income expenses transactions",
+    "history": "past sessions totals week month chart",
+    "drops": "blueprint drop chance odds loot reward"
   },
   "fr": {
     "speed": "vitesse scm nav m/s",
@@ -112,7 +117,7 @@
     "quad": "quatre jauges santé vie",
     "env": "environnement air oxygène température gravité",
     "readout": "relevé environnement atmosphère pression",
-    "zone": "zone armistice crimestat loi",
+    "zone": "zone armistice crimestat loi juridiction gang hostiles butin surveillée minerais",
     "starMap": "carte stellaire 3d stanton pyro nyx route quantum",
     "whereami": "où je suis lieu position planète lune",
     "contract": "contrat suivi mission objectif",
@@ -133,6 +138,11 @@
     "groundStrip": "bandeau véhicule terrestre sol rover tank gravité température air phares nvg",
     "groundArmor": "blindage tourelle boucliers coque tank nova storm ballista armes",
     "groundControls": "commandes véhicule terrestre phares vision nuit rampe portes verrouiller ping",
-    "groundMining": "console roc atls minage sol gemmes cristaux hadanite aphorite janalite rs"
+    "groundMining": "console roc atls minage sol gemmes cristaux hadanite aphorite janalite rs",
+    "session": "kpi stats gains revenus heure kills morts",
+    "wallet": "argent solde auec crédits portefeuille",
+    "ledger": "journal revenus dépenses transactions historique",
+    "history": "sessions passées totaux semaine mois graphique",
+    "drops": "blueprint drop chance probabilité butin récompense"
   }
 }

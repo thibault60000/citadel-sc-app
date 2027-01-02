@@ -570,7 +570,7 @@ dependencies = [
 
 [[package]]
 name = "citadel"
-version = "1.5.3"
+version = "1.6.0"
 dependencies = [
  "axum",
  "base64 0.22.1",

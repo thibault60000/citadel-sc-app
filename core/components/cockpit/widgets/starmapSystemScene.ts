@@ -123,9 +123,17 @@ export function buildSystemScene(ctx: SceneBuildCtx, inp: StarMapSceneInput): Sc
   addPlanets(ctx, sysBodies)
 
   for (const p of POIS) {
-    if (p.sys !== inp.sys || p.body !== null || p.x === undefined || p.z === undefined) continue
+    if (p.sys !== inp.sys || p.body !== null) continue
+    const at = resolveNode(p.id)!
     if (p.kind === 'station' && !inp.filters.stations) continue
-    mountStation3D(ctx, p.id, p.kind === 'gate' ? 'gate' : 'station', [p.x * SYSTEM_SCALE, 0.28, p.z * SYSTEM_SCALE], p.kind === 'gate' ? 0.78 : 0.62, false)
+    mountStation3D(
+      ctx,
+      p.id,
+      p.kind === 'gate' ? 'gate' : 'station',
+      [at.vx * SYSTEM_SCALE, 0.28, at.vz * SYSTEM_SCALE],
+      p.kind === 'gate' ? 0.78 : 0.62,
+      false,
+    )
   }
 
   const color = inp.inQt ? pal.cyan : pal.green

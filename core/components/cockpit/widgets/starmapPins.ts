@@ -1,5 +1,5 @@
 import type { Group, PerspectiveCamera, Vector3 } from 'three'
-import { BODIES, findBody, latLonToVec3, OM_POINTS, POIS, type CelestialBody, type MapPoi } from '../../../lib/mapdata'
+import { BODIES, findBody, latLonToVec3, OM_POINTS, POIS, resolveNode, type CelestialBody, type MapPoi } from '../../../lib/mapdata'
 import type { Three } from '../holo/engine'
 import type { MapMarkerPin, StarMapSceneInput } from './starmap3d'
 import { SYSTEM_SCALE } from './starmapSceneParts'
@@ -71,9 +71,11 @@ export function createPinProjector(THREE: Three, camera: PerspectiveCamera) {
       const pr = project(m.group.position, w, h, false)
       if (pr.visible) pins.push({ id: `moon-${m.body.id}`, label: m.body.name, kind: 'moon', targetBodyId: m.body.id, ...pr, priority: 8 })
     }
+    // The player's marker carries the name of the place, so the place needs no pin of its own.
+    const herePoi = inp.hereLatLon ? null : POIS.find((p) => p.id === inp.herePoiId && p.body === body.id && p.lat !== undefined)
     for (const poi of POIS) {
       if (poi.body !== body.id) continue
-      if (hiddenBy(poi.kind, inp.filters)) continue
+      if (hiddenBy(poi.kind, inp.filters) || poi === herePoi) continue
       const [x, y, z] = latLonToVec3(poi.lat ?? 0, poi.lon ?? 0, 1.04 + (poi.orbitAlt ?? 0))
       const pr = project(pinTmp.set(x, y, z), w, h, !poi.orbitAlt)
       if (!pr.visible) continue
@@ -90,12 +92,14 @@ export function createPinProjector(THREE: Three, camera: PerspectiveCamera) {
       })
     }
     if (inp.hereBodyId === body.id) {
-      const lat = inp.hereLatLon?.lat ?? 6
-      const lon = inp.hereLatLon?.lon ?? -12
-      const [x, y, z] = latLonToVec3(lat, lon, 1.04)
-      const pr = project(pinTmp.set(x, y, z), w, h, false)
+      // With only the body known, the marker goes above its pole rather than on a made-up spot.
+      const lat = inp.hereLatLon?.lat ?? herePoi?.lat ?? 90
+      const lon = inp.hereLatLon?.lon ?? herePoi?.lon ?? 0
+      const known = !!(inp.hereLatLon || herePoi)
+      const [x, y, z] = latLonToVec3(lat, lon, known ? 1.04 + (herePoi?.orbitAlt ?? 0) : 1.2)
+      const pr = project(pinTmp.set(x, y, z), w, h, known && !herePoi?.orbitAlt)
       if (pr.visible) {
-        const label = inp.hereLatLon ? `YOU (${lat.toFixed(1)}°, ${lon.toFixed(1)}°)` : `YOU · ${body.name.toUpperCase()}`
+        const label = inp.hereLatLon ? `YOU (${lat.toFixed(1)}°, ${lon.toFixed(1)}°)` : `YOU · ${(herePoi?.name ?? body.name).toUpperCase()}`
         pins.push({ id: 'you-pin', label, kind: 'you', ...pr, dim: false, priority: 20 })
       }
     }
@@ -137,9 +141,10 @@ export function createPinProjector(THREE: Three, camera: PerspectiveCamera) {
       })
     }
     for (const p of POIS) {
-      if (p.sys !== inp.sys || p.body !== null || p.x === undefined || p.z === undefined) continue
+      if (p.sys !== inp.sys || p.body !== null) continue
+      const at = resolveNode(p.id)!
       if (p.kind === 'station' && !inp.filters.stations) continue
-      const pr = project(pinTmp.set(p.x * SYSTEM_SCALE, 0.55, p.z * SYSTEM_SCALE), w, h, false)
+      const pr = project(pinTmp.set(at.vx * SYSTEM_SCALE, 0.55, at.vz * SYSTEM_SCALE), w, h, false)
       if (!pr.visible) continue
       const isSt = p.kind === 'station' || p.kind === 'gate'
       pins.push({ id: p.id, label: p.name, kind: p.kind, poiId: p.id, stationPoiId: isSt ? p.id : undefined, ...pr, priority: p.kind === 'gate' ? 9 : 6 })

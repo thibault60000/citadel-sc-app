@@ -1,0 +1,185 @@
+/* sized in em from the height set by Waiting.tsx */
+.wt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05em;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, rgba(var(--cyan-rgb), 0.09), transparent 62%), var(--bg-2);
+  color: var(--ink);
+  font-family: var(--font-display);
+}
+.wt--strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.12em;
+  padding: 0 0.12em;
+}
+.wt-side {
+  display: grid;
+  justify-items: center;
+  gap: 0.05em;
+  min-width: 0;
+  max-width: 100%;
+}
+.wt--strip .wt-side {
+  justify-items: start;
+}
+.wt--strip .wt-side--end {
+  justify-items: end;
+  text-align: right;
+}
+.wt-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.03em;
+  color: var(--cyan);
+}
+.wt-brand strong {
+  color: var(--ink);
+  font-size: 0.085em;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wt-time {
+  font-size: 0.66em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.wt-date {
+  display: grid;
+  justify-items: inherit;
+  max-width: 100%;
+}
+.wt-date span {
+  color: var(--ink-2);
+  font-size: 0.1em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.wt-date span::first-letter {
+  text-transform: uppercase;
+}
+.wt-date i {
+  width: 1em;
+  max-width: 100%;
+  height: 0.012em;
+  margin-top: 0.04em;
+  background: linear-gradient(90deg, var(--cyan) calc(var(--s) * 100%), var(--line-2) 0);
+}
+
+.wt-badge {
+  --tone: var(--ink-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  max-width: 100%;
+  padding: 0.32em 0.7em;
+  border: 0.06em solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 20%, var(--bg-2));
+  color: var(--ink);
+  font-size: 0.07em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wt-badge i {
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.wt-badge.is-menu {
+  --tone: var(--violet);
+}
+.wt-badge.is-loading {
+  --tone: var(--amber);
+}
+.wt-badge.is-loading i {
+  animation: wt-blink 1.2s ease-in-out infinite;
+}
+@keyframes wt-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wt-badge.is-loading i {
+    animation: none;
+  }
+}
+
+.wt-crew {
+  display: grid;
+  justify-items: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+.wt-crew b {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--ink);
+  font-size: 0.065em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.wt-crew b svg {
+  width: 1.3em;
+  height: 1.3em;
+  color: var(--green);
+}
+.wt-crew span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--ink-2);
+  font: 600 0.055em / 1.3 var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.wt-card {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  max-width: 340px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--bg-2) 86%, transparent);
+  color: var(--ink);
+  font-family: var(--font-display);
+  text-align: right;
+}
+.wt-card .wt-badge {
+  font-size: 12px;
+}
+.wt-card time {
+  font-size: 46px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+}
+.wt-card small {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.wt-card small::first-letter {
+  text-transform: uppercase;
+}
+.wt-card .wt-crew b {
+  font-size: 13px;
+}
+.wt-card .wt-crew span {
+  font-size: 12.5px;
+}

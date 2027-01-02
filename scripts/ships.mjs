@@ -29,6 +29,16 @@ if (process.argv.includes('--check')) {
     process.exit(1)
   }
   console.log(`public/ships/ holds ${n} ship models`)
+  // Without them the app falls back on a plain figure and plain stations, and nothing else tells.
+  for (const dir of ['pilot', 'map']) {
+    if (existsSync(`${root}public/${dir}/index.json`)) continue
+    console.error(`public/${dir}/index.json is missing: copy the folder from the private models before building the installer.`)
+    process.exit(1)
+  }
+  if (JSON.parse(readFileSync(`${root}public/pilot/index.json`, 'utf8')).version !== 2) {
+    console.error('public/pilot/ holds the old character models, which the app no longer reads.')
+    process.exit(1)
+  }
   process.exit(0)
 }
 

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { locationOf } from '../../../lib/mapdata'
 import { Bar, LV, lvOf, Pulse, Stat, type Lv } from '../dials'
 import { Glyph, type GlyphName } from '../glyphs'
 import { Fit } from './fit'
@@ -148,11 +149,12 @@ export function Contract({ c, room }: { c: WCtx; room: Room }) {
         <strong>{main.title}</strong>
         {room.tier !== 's' && main.objectives.length > 0 && (
           <ul className="ct-objs">
-            {main.objectives.slice(0, room.tier === 'l' ? 4 : 2).map((obj, idx) => {
-              const isCurrent = obj === main.objective || idx === main.objectives.length - 1
+            {/* Several can be open at once, and the log does not say which ones are done. */}
+            {main.objectives.slice(room.tier === 'l' ? -4 : -2).map((obj, idx) => {
+              const isCurrent = obj === main.objective
               return (
-                <li key={idx} className={isCurrent ? 'is-now' : 'is-done'}>
-                  <Glyph name={isCurrent ? 'g-pin' : 'g-check'} size={11} />
+                <li key={idx} className={isCurrent ? 'is-now' : undefined}>
+                  <Glyph name="g-pin" size={11} />
                   <span>{obj}</span>
                 </li>
               )
@@ -195,8 +197,11 @@ export function WhereAmI({ c, room }: { c: WCtx; room: Room }) {
   const loc = c.v.player?.location
   const path = loc?.path ?? []
   if (!loc || !path.length) return <Idle glyph="g-map" />
-  const name = path[path.length - 1]
-  const above = path.slice(0, -1).reverse()
+  const last = path[path.length - 1]
+  const place = locationOf(loc).poi?.name
+  const named = !place || path.some((x) => x.toLowerCase().includes(place.toLowerCase()))
+  const name = named ? last : place
+  const above = (named ? path.slice(0, -1) : [...path]).reverse()
   return (
     <div className="pl">
       <strong style={{ '--len': Math.max(8, Math.min(18, name.length)) }}>{name}</strong>

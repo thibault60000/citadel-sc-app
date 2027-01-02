@@ -1,4 +1,6 @@
 import { BODY_PARTS, demoParty, type Party } from '@core/lib/party'
+import type { DesktopBlueprint, DesktopMission, DesktopPlace, DesktopShip } from '@core/lib/pack'
+import { demoSession, type SessionState } from '@core/lib/session'
 import type { TelemetryView } from '@core/lib/telemetry'
 
 export const NONE: TelemetryView = {
@@ -180,3 +182,68 @@ export const EXTRA_ACTIONS = ['mining', 'salvage', 'scan', 'vr', 'helmet'].flatM
     holdable: false,
   })),
 )
+
+// What the site knows about the tracked contract, the ship and the system, all invented.
+export function labSite(title: string, max: boolean, cls = 'AEGS_Sample') {
+  const name = (i: number) => (max ? `${LONG} ${i}` : `Sample Blueprint ${i}`)
+  const blueprints: DesktopBlueprint[] = Array.from({ length: max ? 64 : 9 }, (_, i) => ({ slug: `s${i}`, name: name(i), shown: name(i), aliases: [] }))
+  const ships = Array.from({ length: 4 }, (_, i) => (max ? `${LONG} ${i}` : `Sample Fighter ${i}`))
+  const faction = max ? LONG : 'Sample Gang'
+  const mission: DesktopMission = {
+    id: 'm',
+    key: 'm',
+    title,
+    en: title,
+    type: 'Sample',
+    tags: {} as DesktopMission['tags'],
+    kind: 'combat' as DesktopMission['kind'],
+    reward: [null, null],
+    rep: null,
+    blueprints: blueprints.map((b) => b.name),
+    systems: ['Stanton'],
+    difficulty: null,
+    enemies: { min: 2, max: max ? 888 : 5, ships, faction },
+    illegal: false,
+    shareable: true,
+    minutes: null,
+    texts: [],
+  }
+  const ship: DesktopShip = {
+    cls,
+    slug: 'sample',
+    name: max ? LONG : 'Sample Hauler',
+    image: null,
+    role: null,
+    size: 3,
+    cargo: max ? 696 : 96,
+  }
+  const places: DesktopPlace[] = ['Stanton', 'Hurston', 'Crusader', 'microTech', 'ArcCorp', LONG].map((place) => ({
+    slug: place,
+    name: place,
+    system: 'Stanton',
+    hostiles: Array.from({ length: max ? 5 : 2 }, (_, i) => ({ faction: `${faction} ${i}`, ships, contracts: 99 })),
+    ores: Array.from({ length: 6 }, (_, i) => (max ? LONG : `Ore ${i}`)),
+  }))
+  return { missions: [mission], blueprints, ships: [ship], places }
+}
+
+export function maxSession(now: number): SessionState {
+  const demo = demoSession(now)
+  const big = { earned: 888_888_888, spent: 999_999_999, contracts: 888, kills: 888, deaths: 888, blueprints: 88, jumps: 888, lost: 88, failed: 88 }
+  const entries = Array.from({ length: 60 }, (_, i) => ({
+    at: now - i * 60_000,
+    kind: i % 2 ? 'contract' : 'lost',
+    text: LONG,
+    amount: i % 3 ? -888_888_888 : 888_888_888,
+  }))
+  return {
+    ...demo,
+    current: { ...demo.current!, ...big, entries },
+    past: Array.from({ length: 40 }, (_, i) => ({
+      ...demo.past[i % demo.past.length],
+      ...(i % 2 ? big : {}),
+      started: now - (i + 1) * 3_600_000 * 5,
+      ended: now - (i + 1) * 3_600_000 * 5 + 1e7,
+    })),
+  }
+}

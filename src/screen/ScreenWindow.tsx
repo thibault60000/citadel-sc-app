@@ -12,8 +12,9 @@ import { activeTabOf, OVERLAY_ID, tabsOf, type Screen } from '@core/lib/scene'
 import { subscribe } from '../events'
 import { useHost } from '../host'
 import { fmt } from '../instruments'
-import { Standby, useAsleep, usePanel } from '../panel'
+import { useAsleep, usePanel } from '../panel'
 import { useParty } from '../party'
+import { useSession } from '../session'
 import { APP_NAME, useSettings, useT } from '../store'
 import { useShipKeys, useTelemetry } from '../telemetry'
 import { Icon } from '../ui'
@@ -26,6 +27,7 @@ import { useArrival } from './useArrival'
 import { useAudioAlerts, useNativeOptions, useOverlayState } from './useOverlay'
 import { useSwipeTabs } from './useSwipeTabs'
 import { useTabFollow } from './useTabFollow'
+import { Waiting, WaitingCard } from './Waiting'
 
 const fold = () => invoke('overlay_set', { expanded: false })
 
@@ -80,11 +82,18 @@ export function ScreenWindow({ id, panel = false }: { id: string; panel?: boolea
   end.current = done
   const host = useHost()
   const party = useParty()
+  const session = useSession()
+  // The widgets come back on a tap, until the player goes somewhere else.
+  const stage = party?.stage ?? 'off'
+  const [peek, setPeek] = useState(false)
+  useEffect(() => setPeek(false), [stage])
+  const between = stage === 'menu' || stage === 'loading'
+  const waiting = s.menuClock !== false && !peek && (between || (asleep && stage !== 'playing'))
   const arrival = useMemo(() => arrivalPrefs(s.arrival), [s.arrival])
   const [arrived, onArrived] = useArrival(overlay && !!screen?.shown && s.telemetry && arrival.on, arrival, bundle?.places)
 
   useNativeOptions(overlay)
-  useAudioAlerts(overlay, tel.view, party, t)
+  useAudioAlerts(overlay, tel.view, party)
 
   const social = useSocial(
     s.site,
@@ -96,7 +105,7 @@ export function ScreenWindow({ id, panel = false }: { id: string; panel?: boolea
     host.socialPost,
   )
 
-  useTabFollow(screen, tel.view, put)
+  useTabFollow(screen, tel.view, put, stage)
 
   const screenTabs = screen ? tabsOf(screen) : []
   const currentTabId = screen ? activeTabOf(screen).id : 'main'
@@ -104,7 +113,7 @@ export function ScreenWindow({ id, panel = false }: { id: string; panel?: boolea
     if (screen) put((all) => patchScreen(all, screen.id, withTab(screen, tabId)))
   }
   const swipe = useSwipeTabs({
-    enabled: !!screen && !arrange && !panel && (!overlay || expanded),
+    enabled: !!screen && !arrange && !panel && (overlay || !waiting) && (!overlay || expanded),
     tabs: screenTabs,
     activeId: currentTabId,
     onSwitch: pickTab,
@@ -112,7 +121,7 @@ export function ScreenWindow({ id, panel = false }: { id: string; panel?: boolea
 
   if (!screen || (overlay && !screen.shown)) return null
 
-  const c: WCtx = { t, f: fmt(s.lang), loc: LANG_INFO[s.lang].intl, v: tel.view, bundle, keys, commands: s.commands, tel, party, host }
+  const c: WCtx = { t, f: fmt(s.lang), loc: LANG_INFO[s.lang].intl, v: tel.view, bundle, keys, commands: s.commands, tel, party, session, host }
   const setScreen = (next: Screen) =>
     put((all) => patchScreen(all, screen.id, { scene: next.scene, look: next.look, tabs: next.tabs, activeTab: next.activeTab }))
   const leaveHint = hotkey ? t('{key} or Esc to go back to the game', { key: hotkey }) : t('Esc to go back to the game')
@@ -143,16 +152,16 @@ export function ScreenWindow({ id, panel = false }: { id: string; panel?: boolea
   if (panel)
     return (
       <div className={`scn-live scr-window scr-window--display${!!status?.turned !== !!screen.flip ? ' scr-window--turned' : ''}`}>
-        {asleep ? <Standby loc={c.loc} name={APP_NAME} w={screen.w} h={screen.h} k={k} /> : view}
+        {waiting || asleep ? <Waiting t={t} loc={c.loc} stage={stage} party={party} w={screen.w * k} h={screen.h * k} /> : view}
       </div>
     )
 
   if (!overlay)
     return (
       <div className="scn-live scr-window scr-window--display" onPointerDown={swipe.onPointerDown}>
-        {view}
+        {waiting ? <Waiting t={t} loc={c.loc} stage={stage} party={party} w={room.w} h={room.h} onDismiss={() => setPeek(true)} /> : view}
         {swipeCue}
-        <LiveTabBar t={t} screen={screen} variant="float" onSelect={pickTab} onEdit={() => setArrange(true)} />
+        {!waiting && <LiveTabBar t={t} screen={screen} variant="float" onSelect={pickTab} onEdit={() => setArrange(true)} />}
         <HoldCorners label={t('Hold a finger here for a second to edit this screen')} onHold={() => setArrange(true)} />
       </div>
     )
@@ -170,7 +179,7 @@ export function ScreenWindow({ id, panel = false }: { id: string; panel?: boolea
   if (!expanded)
     return (
       <div className="scn-live scr-window scn-live--through">
-        {view}
+        {waiting && between ? <WaitingCard t={t} loc={c.loc} stage={stage} party={party} /> : view}
         {title}
         {socialBanner}
       </div>

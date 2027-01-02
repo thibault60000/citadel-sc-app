@@ -1,0 +1,488 @@
+/* session, wallet, journal, past sessions, zone and blueprint chances */
+.wd-kpi {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  min-width: 0;
+  padding: 2px 7px;
+  border-left: 2px solid var(--line-2);
+  overflow: hidden;
+}
+.wd-kpi small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-2);
+  font: 600 calc(clamp(10px, 17cqh, 14px) * var(--ts, 1)) / 1.25 var(--font-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wd-kpi small svg {
+  flex: none;
+}
+.wd-kpi b {
+  color: var(--lv);
+  font: 800 min(48cqh, calc(138cqw / var(--len))) / 1.05 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wd-kpi b i {
+  margin-left: 0.25em;
+  color: var(--ink-3);
+  font-size: 0.5em;
+  font-style: normal;
+}
+
+.wd-wallet {
+  display: grid;
+  grid-template-rows: minmax(30px, 1.2fr) auto;
+  grid-auto-rows: minmax(0, auto);
+  gap: 4px;
+  height: 100%;
+  padding: 4px 8px;
+}
+.wd-wallet:has(.wd-line) {
+  grid-template-rows: minmax(30px, 1fr) auto minmax(0, 1.2fr);
+}
+.wd-wallet p {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  color: var(--ink-2);
+  font: 600 calc(13px * var(--ts, 1)) / 1.3 var(--font-body);
+  white-space: nowrap;
+}
+.wd-wallet p span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wd-wallet-last {
+  justify-content: space-between !important;
+}
+.wd-line {
+  position: relative;
+  min-height: 0;
+}
+.wd-line svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wd-line path {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.wd-line path.is-area {
+  fill: color-mix(in srgb, var(--cyan) 13%, transparent);
+  stroke: none;
+}
+.wd-line rect {
+  fill: transparent;
+}
+.wd-line rect:hover {
+  fill: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.wd-line small {
+  position: absolute;
+  left: 0;
+  padding: 0 3px;
+  background: color-mix(in srgb, var(--bg-2) 70%, transparent);
+  color: var(--ink-2);
+  font: 600 10px / 1.3 var(--font-mono);
+  pointer-events: none;
+}
+.wd-line small:nth-of-type(1) {
+  top: 0;
+}
+.wd-line small:nth-of-type(2) {
+  bottom: 0;
+}
+
+.wd-ledger {
+  display: grid;
+  grid-auto-rows: 26px;
+  align-content: start;
+  gap: 3px;
+  height: 100%;
+  margin: 0;
+  padding: 0 6px;
+  list-style: none;
+  overflow: hidden;
+}
+.wd-ledger li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font: 600 calc(13px * var(--ts, 1)) / 1.2 var(--font-body);
+}
+.wd-ledger time {
+  flex: none;
+  color: var(--ink-3);
+  font: 600 calc(11.5px * var(--ts, 1)) / 1 var(--font-mono);
+}
+.wd-ledger svg {
+  flex: none;
+  color: var(--ink-2);
+}
+.wd-ledger span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wd-ledger b {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.wd-hist {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 5px;
+  height: 100%;
+  padding: 2px 6px 4px;
+}
+.wd-hist:has(.wd-bars) {
+  grid-template-rows: auto minmax(0, 1.5fr) minmax(0, 1fr);
+}
+.wd-hist-tabs {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+.wd-hist-tabs button {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 4px;
+  border: 1px solid var(--line-2);
+  background: none;
+  color: var(--ink-2);
+  font: 700 calc(11.5px * var(--ts, 1)) / 1.2 var(--font-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wd-hist-tabs button[aria-pressed='true'] {
+  border-color: var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 16%, transparent);
+  color: var(--ink);
+}
+.wd-bars {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  min-height: 0;
+}
+.wd-bars span {
+  position: relative;
+  flex: 1;
+  max-width: 26px;
+}
+.wd-bars span:hover {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.wd-bars span i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  min-height: 1px;
+  border-radius: 3px 3px 0 0;
+  background: var(--cyan);
+}
+.wd-bars span i.is-loss {
+  border-radius: 0 0 3px 3px;
+  background: var(--amber);
+}
+.wd-bars-zero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line-2);
+}
+
+.zn {
+  --zone: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 5px 8px;
+}
+.zn--small {
+  flex-direction: row;
+  align-items: stretch;
+  padding: 3px 5px;
+}
+.zn-state {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 11px;
+  border-left: 4px solid var(--zone);
+  background: color-mix(in srgb, var(--zone) 17%, transparent);
+  overflow: hidden;
+}
+.zn:has(.zn-known) .zn-state {
+  flex: 0 0 auto;
+  padding-block: 8px;
+}
+.zn-state--safe {
+  --zone: var(--green);
+}
+.zn-state--watched,
+.zn-state--open {
+  --zone: var(--amber);
+}
+.zn-state--lawless {
+  --zone: var(--red);
+}
+.zn-state > svg {
+  flex: none;
+  color: var(--zone);
+}
+.zn-state span {
+  min-width: 0;
+}
+.zn-state strong,
+.zn-state small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zn-state strong {
+  color: var(--zone);
+  font: 800 calc(18px * var(--ts, 1)) / 1.15 var(--font-display);
+}
+.zn--small .zn-state strong {
+  font-size: calc(14px * var(--ts, 1));
+  line-height: 1.1;
+  white-space: normal;
+}
+.zn-state small {
+  margin-top: 2px;
+  color: var(--ink);
+  font: 600 calc(13px * var(--ts, 1)) / 1.25 var(--font-body);
+}
+.zn-crime {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-3);
+}
+.zn-crime small {
+  font: 600 calc(11px * var(--ts, 1)) / 1 var(--font-body);
+}
+.zn-crime b {
+  color: var(--ink-2);
+  font: 800 calc(15px * var(--ts, 1)) / 1 var(--font-display);
+}
+.zn-crime.is-wanted small,
+.zn-crime.is-wanted b {
+  color: var(--red);
+}
+.zn-private {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--amber);
+  font: 600 calc(12px * var(--ts, 1)) / 1 var(--font-body);
+}
+.wd-alone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  color: var(--ink-2);
+  text-align: center;
+}
+.wd-alone strong {
+  color: var(--ink);
+  font: 700 calc(16px * var(--ts, 1)) / 1.2 var(--font-display);
+}
+.wd-alone small {
+  font: 600 calc(12.5px * var(--ts, 1)) / 1.3 var(--font-body);
+}
+.zn-law {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--cyan);
+}
+.zn-law > svg {
+  flex: none;
+}
+.zn-law strong {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font: 700 calc(15px * var(--ts, 1)) / 1.2 var(--font-display);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zn-known {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  overflow: hidden;
+}
+.zn-known p {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  color: var(--ink-2);
+  font: 600 calc(12.5px * var(--ts, 1)) / 1.3 var(--font-body);
+}
+.zn-known p svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ink-3);
+}
+.zn-known p.is-contract svg {
+  color: var(--red);
+}
+.zn-known p span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zn-known p small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 0.9em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zn-known b {
+  color: var(--ink);
+}
+.zn-from {
+  color: var(--ink-3);
+  font: 600 calc(11px * var(--ts, 1)) / 1.3 var(--font-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dr {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 100%;
+  padding: 4px 8px;
+}
+.dr--none {
+  justify-content: center;
+}
+.dr-head {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  color: var(--ink-2);
+  font: 600 calc(12px * var(--ts, 1)) / 1.2 var(--font-body);
+  white-space: nowrap;
+}
+.dr-head b {
+  color: var(--ink);
+  font: 800 calc(21px * var(--ts, 1)) / 1.1 var(--font-display);
+}
+.dr-head small {
+  flex: 1;
+  min-width: 0;
+  font-size: inherit;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+}
+.dr-bar {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  height: 5px;
+}
+.dr-bar i {
+  flex: 1;
+  background: var(--line-2);
+}
+.dr-bar i.is-on {
+  background: var(--green);
+}
+.dr ul {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+.dr li {
+  height: 27px;
+}
+.dr li button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  height: 25px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 calc(13px * var(--ts, 1)) / 1.2 var(--font-body);
+  text-align: left;
+}
+.dr li button:not(:disabled) {
+  cursor: pointer;
+}
+.dr li button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--cyan) 12%, transparent);
+}
+.dr li svg {
+  flex: none;
+  color: var(--cyan);
+}
+.dr li span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dr li.is-owned button {
+  color: var(--ink-3);
+}
+.dr li.is-owned svg {
+  color: var(--green);
+}
+.dr-more {
+  padding-left: 24px;
+  color: var(--ink-3);
+  font: 600 calc(12px * var(--ts, 1)) / 27px var(--font-mono);
+}

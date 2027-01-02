@@ -6,6 +6,7 @@
 //   &invite=1             a pending party invite
 import { DEMO_SCHEMA, demoActions, demoFrame, demoTrigger } from '@core/components/cockpit/demo'
 import { demoParty } from '@core/lib/party'
+import { demoSession } from '@core/lib/session'
 
 const q = new URLSearchParams(location.search)
 const started = Date.now() - Number(q.get('t0') ?? 25) * 1000
@@ -54,6 +55,8 @@ function answer(path: string, body: Record<string, unknown>): Response {
       return new Response(null, { status: 204 })
     case 'party':
       return json(party())
+    case 'session':
+      return json(demoSession(Date.now()))
     case 'actions':
       return json({ actions: demoActions(), at: Date.now(), build: DEMO_SCHEMA.build, refused: [] })
     case 'trigger':

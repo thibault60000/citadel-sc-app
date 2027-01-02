@@ -10,17 +10,19 @@ import { isLang, LANG_INFO } from '@core/i18n/languages'
 import type { Placed } from '@core/lib/board'
 import { DEMO_NAMES } from '@core/lib/gear'
 import { demoParty } from '@core/lib/party'
+import { demoSession } from '@core/lib/session'
 import { useHost } from '../host'
 import { fmt } from '../instruments'
 import { hydrate, readSettings } from '../store'
 import { useShipKeys, useTelemetry, type Telemetry } from '../telemetry'
-import { EXTRA_ACTIONS, LONG, maxParty, maxView, NONE } from './lab-data'
+import { EXTRA_ACTIONS, labSite, LONG, maxParty, maxSession, maxView, NONE } from './lab-data'
 import '../fonts.css'
 import '../styles/index.css'
 
 const q = new URLSearchParams(location.search)
 const data = q.get('data') ?? 'live'
 const skin = q.get('skin') ?? 'glass'
+const only = q.get('only')?.split(',')
 
 function sizes(min: [number, number], start: [number, number]): [string, number, number][] {
   const h = Math.max(min[1], 120)
@@ -34,18 +36,21 @@ function sizes(min: [number, number], start: [number, number]): [string, number,
 }
 
 const MAX = maxView(Number(q.get('health') ?? 0.04))
+const DEMO_SESSION = demoSession(Date.now())
+const MAX_SESSION = maxSession(Date.now())
 const MAX_PARTY = maxParty(skin === 'hud', q.get('wounds'))
 
-function caseData({ view, catalog }: Telemetry): Pick<WCtx, 'v' | 'party'> & Pick<Telemetry, 'catalog'> {
-  if (data === 'none') return { v: NONE, party: null, catalog: null }
-  if (data === 'max') return { v: MAX, party: MAX_PARTY, catalog: catalog && { ...catalog, actions: [...catalog.actions, ...EXTRA_ACTIONS] } }
-  return { v: view, party: demoParty(Date.now()), catalog }
+function caseData({ view, catalog }: Telemetry): Pick<WCtx, 'v' | 'party' | 'session'> & Pick<Telemetry, 'catalog'> {
+  if (data === 'none') return { v: NONE, party: null, session: null, catalog: null }
+  if (data === 'max')
+    return { v: MAX, party: MAX_PARTY, session: MAX_SESSION, catalog: catalog && { ...catalog, actions: [...catalog.actions, ...EXTRA_ACTIONS] } }
+  return { v: view, party: demoParty(Date.now()), session: DEMO_SESSION, catalog }
 }
 
 function Lab() {
   const s = readSettings()
   const live = useTelemetry({ enabled: true, commands: true, sensitive: false, passive: true })
-  const { v, party, catalog } = caseData(live)
+  const { v, party, session, catalog } = caseData(live)
   const tel: Telemetry = { ...live, view: v, catalog }
   const keys = useShipKeys(tel, true, false)
   const t: WCtx['t'] = (x, p) => translate(s.lang, x, p)
@@ -55,17 +60,21 @@ function Lab() {
     f: fmt(s.lang),
     loc: LANG_INFO[s.lang].intl,
     v,
-    bundle: { gear: data === 'max' ? { volt_rifle_energy_01: LONG } : DEMO_NAMES },
+    bundle: {
+      gear: data === 'max' ? { volt_rifle_energy_01: LONG } : DEMO_NAMES,
+      ...labSite(v.player?.contract?.title ?? '', data === 'max', v.ship?.className ?? undefined),
+    },
     keys,
     commands: true,
     tel: data === 'none' ? undefined : tel,
     party,
+    session,
     host,
   }
   const noop = () => {}
   return (
     <div className={`lab scn bd-grid bd-grid--${skin}`} data-ready={live.view.ship || data !== 'live' ? '' : undefined}>
-      {WIDGETS.map((w) =>
+      {WIDGETS.filter((w) => !only || only.includes(w.id)).map((w) =>
         sizes(w.min, w.start).map(([name, bw, bh]) => {
           const it: Placed = {
             key: `${w.id}-${name}`,

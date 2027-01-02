@@ -23,6 +23,7 @@ use tokio::sync::{broadcast, oneshot};
 const DEFAULT_PORT: u16 = 2946;
 const FILE: &str = "phones.json";
 const MAX_DEVICES: usize = 8;
+const OBS_NAME: &str = "OBS";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct Device {
@@ -38,6 +39,9 @@ struct Device {
     tall: Option<Room>,
     #[serde(default)]
     wide: Option<Room>,
+    /// Browser sources of a streaming program: they only read.
+    #[serde(default)]
+    obs: bool,
 }
 
 /// In CSS pixels.
@@ -82,6 +86,7 @@ struct DeviceInfo {
     name: String,
     seen: u64,
     connected: bool,
+    obs: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -223,6 +228,7 @@ impl Phones {
                     id: d.id,
                     name: d.name,
                     seen: d.seen,
+                    obs: d.obs,
                 })
                 .collect(),
             addresses,
@@ -281,7 +287,16 @@ impl Phones {
     pub async fn pair(app: &AppHandle) -> Result<Status, String> {
         let me = app.state::<Phones>();
         let _turn = me.turn.lock().await;
-        if me.cfg.lock().unwrap().devices.len() >= MAX_DEVICES {
+        if me
+            .cfg
+            .lock()
+            .unwrap()
+            .devices
+            .iter()
+            .filter(|d| !d.obs)
+            .count()
+            >= MAX_DEVICES
+        {
             return Err("FULL".into());
         }
         let until = now_ms() + CODE_MS;
@@ -304,6 +319,52 @@ impl Phones {
             }
         });
         Ok(me.status())
+    }
+
+    /// The address of the browser sources, `http://127.0.0.1:<port>/#k=<key>`. Starts the server if it was off.
+    pub async fn obs_link(app: &AppHandle) -> Result<String, String> {
+        let me = app.state::<Phones>();
+        let _turn = me.turn.lock().await;
+        let known = {
+            let cfg = me.cfg.lock().unwrap();
+            cfg.devices
+                .iter()
+                .find(|d| d.obs)
+                .map(|d| format!("{}.{}", d.id, d.key))
+        };
+        let key = match known {
+            Some(key) => key,
+            None => {
+                let (id, key) = (pairing::random::<6>()?, pairing::random::<24>()?);
+                let d = Device {
+                    id: pairing::hex(&id),
+                    name: OBS_NAME.into(),
+                    key: pairing::hex(&key),
+                    seen: 0,
+                    layout: Value::Null,
+                    tall: None,
+                    wide: None,
+                    obs: true,
+                };
+                let key = format!("{}.{}", d.id, d.key);
+                me.cfg.lock().unwrap().devices.push(d);
+                key
+            }
+        };
+        let port = {
+            let mut cfg = me.cfg.lock().unwrap();
+            cfg.enabled = true;
+            cfg.port
+        };
+        me.save();
+        if !me.running() {
+            me.start(app).await;
+        }
+        let error = me.changed(app).error;
+        match error {
+            Some(e) => Err(e),
+            None => Ok(format!("http://127.0.0.1:{port}/#k={key}")),
+        }
     }
 
     pub async fn pair_stop(app: &AppHandle) -> Status {

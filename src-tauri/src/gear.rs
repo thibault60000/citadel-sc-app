@@ -43,16 +43,17 @@ const MENU_ID: &str = "2000000002";
 
 const HAND: &str = "weapon_attach_hand_";
 
-const WEAPON_PARTS: [&str; 5] = [
+const WEAPON_PARTS: [&str; 6] = [
     "optics_attach",
     "underbarrel_attach",
     "barrel_attach",
     "magazine_attach",
     "module_attach",
+    "canister_attach",
 ];
 
 // `magazine_attach` is the magazine in the gun. Spare ones are numbered (`magazine_attach_1`).
-const KEPT_PREFIXES: [&str; 8] = [
+const KEPT_PREFIXES: [&str; 12] = [
     "Armor_",
     "Backpack_",
     "wep_",
@@ -61,10 +62,16 @@ const KEPT_PREFIXES: [&str; 8] = [
     "magazine_attach_",
     "medPen_attach_",
     "oxyPen_attach_",
+    "grenade_attach_",
+    "gadget_attach_",
+    "Clothing_",
+    "helmethook",
 ];
 
 fn is_kept(port: &str) -> bool {
-    port == "backpack" || KEPT_PREFIXES.iter().any(|p| port.starts_with(p))
+    port == "backpack"
+        || port == "Hair_ItemPort"
+        || KEPT_PREFIXES.iter().any(|p| port.starts_with(p))
 }
 
 fn is_weapon_port(port: &str) -> bool {
@@ -274,9 +281,32 @@ mod tests {
                 "Armor_Helmet",
                 "medPen_attach_1",
                 "wep_stocked_3",
-                "magazine_attach_1"
+                "magazine_attach_1",
+                "Hair_ItemPort"
             ]
         );
+    }
+
+    #[test]
+    fn keeps_clothes_and_grenades() {
+        let mut g = dressed();
+        mine(&mut g, "gsb_boots_03_01_01", "20", "Clothing_Feet");
+        mine(&mut g, "behr_gren_frag_01", "21", "grenade_attach_1");
+        mine(
+            &mut g,
+            "Shared_Scalp_Unified",
+            "22",
+            "Universal_Scalp_ItemPort",
+        );
+        assert_eq!(
+            at(&g, "Clothing_Feet").as_deref(),
+            Some("gsb_boots_03_01_01")
+        );
+        assert_eq!(
+            at(&g, "grenade_attach_1").as_deref(),
+            Some("behr_gren_frag_01")
+        );
+        assert_eq!(at(&g, "Universal_Scalp_ItemPort"), None);
     }
 
     #[test]
@@ -356,6 +386,7 @@ mod tests {
             "helmethook_attach",
         );
         assert_eq!(at(&g, "Armor_Helmet"), None);
+        assert!(at(&g, "helmethook_attach").is_some());
         assert_eq!(g.helmet_where(), HelmetWhere::Hook);
         mine(&mut g, "fta_medium_helmet_01_05_11", "1", "Armor_Helmet");
         assert_eq!(g.helmet_where(), HelmetWhere::On);
@@ -364,7 +395,7 @@ mod tests {
             at(&g, "Armor_Helmet").as_deref(),
             Some("cds_armor_heavy_helmet_01")
         );
-        assert_eq!(g.now().len(), 4);
+        assert_eq!(g.now().len(), 5);
     }
 
     #[test]
@@ -412,7 +443,7 @@ mod tests {
             format!("[Notice] <Adding non kept item [CSCActorCorpseUtils::PopulateItemPortForItemRecoveryEntitlement]> Item 'body_01_noMagicPocket_{id} - Class(body_01_noMagicPocket)'")
         };
         g.line(&corpse("7"), ME);
-        assert_eq!(g.now().len(), 4);
+        assert_eq!(g.now().len(), 5);
         g.line(&corpse("989612511064"), ME);
         assert!(g.now().is_empty());
         let mut g = dressed();

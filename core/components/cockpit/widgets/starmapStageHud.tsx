@@ -234,8 +234,8 @@ export function StarMapStage(p: StarMapStageProps) {
             }}
           >
             <i className="mp-dot" />
-            <span>{pin.label}</span>
-            {pin.sub && <em>{pin.sub}</em>}
+            <span>{pin.kind === 'you' ? pin.label.replace('YOU', t('YOU')) : pin.label}</span>
+            {pin.sub && <em>{t(pin.sub)}</em>}
           </button>
         ))}
       </div>
